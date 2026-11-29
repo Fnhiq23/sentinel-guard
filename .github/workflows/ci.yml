@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run tests
+        run: pytest -q tests/
+
+      - name: Health check (import + demo)
+        run: |
+          python -c "
+          from guard.gateway import run_scenario
+          b = run_scenario('benign')
+          o = run_scenario('overserve')
+          assert b.blocked_step is None
+          assert o.blocked_step is not None and o.blocked_step <= 8
+          assert o.audit_verify and o.receipt_verify
+          print('smoke ok: benign=PASS, overserve blocked@', o.blocked_step)
+          "
