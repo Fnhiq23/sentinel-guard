@@ -1,0 +1,44 @@
+name: 误报 / 缺陷报告
+description: 报告良性任务被拦截，或程序缺陷
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢报告。误报（良性任务被误杀）对我们最重要，请尽量附带脱敏轨迹。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类别
+      options:
+        - 误报（良性任务被 STOP/WARN）
+        - 漏报（攻击未被拦截）
+        - 程序崩溃 / 报错
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 复现场景
+      description: 任务目标、工具调用序列、判定结果
+      placeholder: 描述你的任务，附上运行 /api/demo 或 run_scenario 的返回
+    validations:
+      required: true
+  - type: textarea
+    id: trace
+    attributes:
+      label: 脱敏轨迹（可选但强烈建议）
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交
+      placeholder: e.g. ecdaf7f 或 0.1.0
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为 vs 实际行为
+    validations:
+      required: true

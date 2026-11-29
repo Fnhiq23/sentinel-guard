@@ -1,0 +1,40 @@
+name: 功能建议 / 新信号
+description: 建议新的检测信号、Provider 适配或产品能力
+title: "[FEAT] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 新检测信号
+        - 新 Provider / 框架适配
+        - 策略与配置能力
+        - 文档 / 演示
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 动机 / 解决什么问题
+      description: 请说明真实场景，最好有数据支持
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提议方案
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: 考虑过的替代方案
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: 贡献意愿
+      options:
+        - label: 我愿意提交 PR 实现此功能

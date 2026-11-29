@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞（请私密报告）
+    url: https://github.com/Fnhiq23/sentinel-guard/blob/main/SECURITY.md
+    about: 不要在公开 issue 中报告安全漏洞
+  - name: 在线演示
+    url: https://a76652e4e46f3005f.app.workbuddy.host/?sharecode=GHCUDXGJQZ
+    about: 打开即玩，先看演示再提 issue
