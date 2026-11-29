@@ -1,8 +1,15 @@
 # SENTINEL（哨兵）
 
+![CI](https://github.com/Fnhiq23/sentinel-guard/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+
 > 一句话定位：**Agent 运行时"完成判定 + 资源放大防护"网关——在任务真正完成的那一刻硬停，让 OverServe 攻击无法把账单放大 93.88 倍。**
 
 面向 SaaS Agent 运营方的运行时防护网关。竞品只做预算限额或事后观测，SENTINEL 在**语义层**判断"该不该继续"，而不是只限制"还能花多少钱"。
+
+> 🚀 **在线演示（无需安装，打开即玩）**：<https://a76652e4e46f3005f.app.workbuddy.host/?sharecode=GHCUDXGJQZ>
+> 点击「一键对比双轨迹」即可看到良性任务放行 vs OverServe 攻击在第 6 步被硬停，17.7× 成本放大被阻止。
 
 ---
 
