@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 5fc8a16b38b2b5fc
+-->
+
 # SENTINEL 增长物料包（Outreach Kit）
 
 > 用途：0 资金冷启动。所有物料均可直接使用，数据来自 SENTINEL 真实实测，URL 均为真实地址。

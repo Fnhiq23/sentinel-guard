@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 418013d5392204eb
+
 """框架无关 Adapter 抽象与注册机制。
 
 任意 Agent 框架（paperclip / crewai / autogen / langgraph / mcp）只要实现

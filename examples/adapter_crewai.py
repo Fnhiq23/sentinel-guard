@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: fe018e4cb6b65ad2
+
 """CrewAI 接入 —— 包装 tool 调用，在调用前后 emit。
 
 原生事件用 dict 模拟：伪代码示意，需替换 CrewAI tool 回调的原生字段；

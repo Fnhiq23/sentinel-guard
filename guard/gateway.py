@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 506599560990e1ab
+
 """拦截网关：预算硬停 + 语义完成判定 + 不可篡改审计。"""
 from __future__ import annotations
 

@@ -1,0 +1,33 @@
+SENTINEL — Copyright and Licensing Notice
+=========================================
+
+Copyright (c) 2026 Fnhiq23
+SPDX-FileCopyrightText: 2026 Fnhiq23
+SPDX-License-Identifier: MIT
+
+Project: https://github.com/Fnhiq23/sentinel-guard
+Originator: Fnhiq23 (https://github.com/Fnhiq23)
+Contact: 80306495@qq.com
+
+The SENTINEL reference implementation and source code are licensed under
+the MIT License (SPDX identifier: MIT). The full text is in the LICENSE
+file at the root of this repository. See also:
+https://opensource.org/license/mit
+
+The Completion Truthiness Semantics (CTS) specification text is licensed
+under Creative Commons Attribution 4.0 International (CC-BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Required attribution: "Completion Truthiness Semantics (CTS) v0.1, Fnhiq23".
+
+"SENTINEL" and "CTS" are unregistered project marks of Fnhiq23. No
+trademark rights are granted by the MIT License or by CC-BY 4.0. Neither
+mark may be used to imply endorsement of, or identity with, this project.
+No trademark application has been filed as of this notice; nothing herein
+represents a registered trademark.
+
+Patent: the project publishes a draft patent non-assertion pledge in
+docs/ip/PATENT-PLEDGE.md. It is a statement of intent, not a legal
+instrument. No patent application has been filed as of this notice.
+
+Online demo: https://a76652e4e46f3005f.app.workbuddy.host/?sharecode=GHCUDXGJQZ
+CTS protocol page: https://a76652e4e46f3005f.app.workbuddy.host/protocol?sharecode=GHCUDXGJQZ

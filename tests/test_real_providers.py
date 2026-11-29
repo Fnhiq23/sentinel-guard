@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 746576859a9755ba
+
 """真实 Provider 适配层离线测试：构造/import 不触网、降级、轨迹转换与计费。"""
 import io
 import json

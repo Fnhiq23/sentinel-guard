@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 97523e46964c7272
+-->
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENTINEL · 经济体与知识产权</title>
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#161f30; --line:#223049;
+    --txt:#e6edf7; --muted:#8b9bb4; --cyan:#22d3ee; --green:#34d399;
+    --amber:#fbbf24; --red:#f87171; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:0 0 60px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0d1421,#0a0e17);padding:26px 0 22px;margin-bottom:34px}
+  .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand h1{font-size:26px;letter-spacing:.5px}
+  .brand h1 span{color:var(--cyan)}
+  .logo{width:38px;height:38px;border:2px solid var(--cyan);border-radius:9px;display:grid;place-items:center;font-weight:800;color:var(--cyan);font-size:19px;box-shadow:0 0 18px rgba(34,211,238,.25)}
+  .badge{font-size:12px;color:var(--cyan);border:1px solid var(--line);background:var(--panel);padding:4px 11px;border-radius:20px}
+  .nav{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+  .nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;transition:.2s}
+  .nav a:hover{color:var(--cyan);border-color:var(--cyan)}
+  h2{font-size:19px;margin:36px 0 14px;padding-left:11px;border-left:3px solid var(--cyan)}
+  h3{font-size:15px;margin:18px 0 8px;color:var(--txt)}
+  p{color:var(--muted);font-size:14px;margin:8px 0}
+  .lead{color:var(--txt);font-size:15px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px}
+  .card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .card .v{font-size:26px;font-weight:700;margin:6px 0;color:var(--cyan)}
+  .card .d{font-size:13px;color:var(--muted)}
+  .redline{background:linear-gradient(135deg,#2a1418,#1a1016);border-color:#5b2530}
+  .redline .v{color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;border-radius:5px}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:5px;margin:2px 4px 2px 0;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+  .tag.g{color:var(--green);border-color:#1e4d3c}
+  .tag.a{color:var(--amber);border-color:#5b4620}
+  .tag.v{color:var(--violet);border-color:#3f3262}
+  .btn{display:inline-block;background:var(--cyan);color:#04121a;border:none;padding:9px 18px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;transition:.2s}
+  .btn:hover{filter:brightness(1.12)}
+  .btn.sec{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
+  input[type=number]{background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:8px 10px;border-radius:7px;width:130px;font-size:14px}
+  .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+  pre{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:14px;overflow:auto;font-size:12px;color:#a9c7e8;max-height:330px}
+  .ok{color:var(--green);font-weight:700}
+  .hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--violet);word-break:break-all}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
+  a.inline{color:var(--cyan);text-decoration:none}
+  .note{background:var(--panel2);border-left:3px solid var(--amber);padding:10px 14px;font-size:13px;color:var(--muted);border-radius:0 7px 7px 0;margin:10px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">
+    <div class="logo">S</div>
+    <h1>SENTINEL <span>经济体 & 知识产权</span></h1>
+    <span class="badge">v0.4.0 · CC-BY 4.0 规范 / MIT 实现</span>
+  </div>
+  <div class="nav">
+    <a href="/?sharecode=GHCUDXGJQZ">← 防护控制台</a>
+    <a href="/protocol?sharecode=GHCUDXGJQZ">CTS 协议</a>
+    <a href="https://github.com/Fnhiq23/sentinel-guard" target="_blank">GitHub ↗</a>
+    <a href="/waitlist?sharecode=GHCUDXGJQZ">设计伙伴</a>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <h2>第一性原理：IP 与经济体是同一个问题</h2>
+  <p class="lead">知识产权的本质不是"藏起来"，而是<strong>可证明的优先权 + 可执行的权利 + 可预期的收益</strong>。经济体的本质不是发币，而是<strong>让贡献价值的人获得法币回报，形成正反馈</strong>。</p>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><div class="k">可证明的优先权</div><div class="v" style="font-size:17px">SPDX + Merkle</div><div class="d">每文件水印头 + 全仓 hash merkle root + git 时间戳，构成"此时我已拥有"的证据链。</div></div>
+    <div class="card"><div class="k">可执行的权利</div><div class="v" style="font-size:17px">MIT + CC-BY + 双许可</div><div class="d">核心开源最大化采纳；规范 CC-BY 要求署名；商业版卖 SLA 与赔偿，商标不随许可转让。</div></div>
+    <div class="card"><div class="k">可预期的收益</div><div class="v" style="font-size:17px">积分 + 法币分成</div><div class="d">贡献积分公开记账，季度法币分成，规则先公开后执行。</div></div>
+  </div>
+
+  <h2>三条合规红线（不可逾越）</h2>
+  <div class="grid g3">
+    <div class="card redline"><div class="k">红线 1</div><div class="v">绝无代币</div><div class="d">不发行 token / 不做 ICO / 不公开募资。积分只是内部记账单位。</div></div>
+    <div class="card redline"><div class="k">红线 2</div><div class="v">不可交易提现</div><div class="d">积分不可交易、不可提现、不承诺增值，不具有财产属性。</div></div>
+    <div class="card redline"><div class="k">红线 3</div><div class="v">规则先公开</div><div class="d">分配规则公开在先、执行在后；以法币结算，依法纳税。</div></div>
+  </div>
+  <div class="note">中国大陆个人主体不得发币或公开募资。本经济体刻意设计为"内部积分账本 + 法币分账计算工具"，从结构上避开上述行为。这是约束，也是诚实——不画饼。</div>
+
+  <h2>收益来源 → 分配框架</h2>
+  <p>五条真实收入来源：托管版订阅、商业双许可（SLA/赔偿/私有部署）、专业服务（压测/集成/审计）、赞助与设计伙伴、认证培训。免费开源层与付费层边界清晰。</p>
+  <div class="card" style="margin-top:12px">
+    <table id="splitsTable"><thead><tr><th>档位</th><th>比例</th><th>说明</th><th style="width:30%">可视化</th></tr></thead><tbody><tr><td colspan="4" style="color:var(--muted)">加载中…</td></tr></tbody></table>
+  </div>
+
+  <h2>贡献积分：四维评分 × 反 AI 灌水分层</h2>
+  <p>积分 = 基础分 × 维度权重 × 反 AI 分层系数。四维：技术 30% / 社区 30% / 持久性 25% / 生态 15%。分层：AI-proof ×1.0 / AI-assisted ×0.6 / AI-easy ×0.2；纯 AI 无审阅不计分。</p>
+  <div class="grid g2">
+    <div class="card"><h3>权重与阈值</h3><div id="weightsBox" style="font-size:13px;color:var(--muted)">加载中…</div></div>
+    <div class="card"><h3>积分表（节选）</h3><div id="pointsBox" style="font-size:13px;color:var(--muted)">加载中…</div></div>
+  </div>
+
+  <h2>分账模拟器</h2>
+  <p>输入季度收入，实时计算整数分账结果（最大余数法，各档之和精确等于净额）。这是<strong>意向模型演示</strong>，非合同承诺。</p>
+  <div class="controls">
+    <label>毛收入 (USD) <input type="number" id="gross" value="4000" min="1" step="100"></label>
+    <label>退款 (USD) <input type="number" id="refunds" value="0" min="0" step="10"></label>
+    <button class="btn" onclick="runSim()">计算分账</button>
+  </div>
+  <div id="simResult"></div>
+
+  <h2>水印优先权证明</h2>
+  <p>全仓库源文件已注入 SPDX 版权水印头；MANIFEST.json 记录每文件 File-ID 并计算 merkle root。该 root 可发布到 GitHub commit 或第三方时间戳，形成可验证的"首次公开"证据。</p>
+  <div class="card" style="margin-top:12px" id="wmBox"><span style="color:var(--muted)">加载中…</span></div>
+
+  <h2>三方获利路径</h2>
+  <div class="grid g3">
+    <div class="card"><h3 style="color:var(--cyan)">本项目团队</h3><p>核心维护档 25% + 运营档覆盖基础设施；托管订阅、商业许可、专业服务构成持续收入。承担维护责任，获得可持续回报。</p></div>
+    <div class="card"><h3 style="color:var(--green)">贡献者</h3><p>贡献者池 15%，按加权积分占比法币分成；季度公开账本、7 天申诉窗口；$20 支付阈值，未达递延合并。</p></div>
+    <div class="card"><h3 style="color:var(--violet)">第三方</h3><p>adapter 开发者 bounty、推荐分成、白标/集成伙伴、研究机构联合基准、平台生态基金——生态参与者按其创造的采纳获利。</p></div>
+  </div>
+
+  <div class="note" style="margin-top:20px">完整方案见仓库：<a class="inline" href="https://github.com/Fnhiq23/sentinel-guard/tree/main/docs/ip" target="_blank">docs/ip/</a>（IP 战略 / 商标 / DCO-CLA / 专利承诺）与 <a class="inline" href="https://github.com/Fnhiq23/sentinel-guard/tree/main/docs/economy" target="_blank">docs/economy/</a>（宪章 / 执行细则）。联系：<a class="inline" href="mailto:80306495@qq.com">80306495@qq.com</a></div>
+</div>
+
+<footer>SENTINEL · 让 Agent 在任务真正完成时停下 · 知识产权与经济体方案 v0.4.0</footer>
+
+<script>
+const API = '';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colors = ['#22d3ee','#34d399','#fbbf24','#a78bfa','#f87171'];
+
+async function loadConfig(){
+  try{
+    const d = await (await fetch(API+'/api/economy/config')).json();
+    const tb = document.querySelector('#splitsTable tbody');
+    tb.innerHTML = Object.entries(d.splits).map(([k,v],i)=>
+      `<tr><td>${esc(k)}</td><td class="num">${v}%</td><td style="color:var(--muted)">法币分成档位</td>`+
+      `<td><div class="bar"><i style="width:${v*2}%;background:${colors[i%5]}"></i></div></td></tr>`).join('');
+    document.getElementById('weightsBox').innerHTML =
+      Object.entries(d.dimension_weights).map(([k,v])=>`<span class="tag">${esc(k)}: ${Math.round(v*100)}%</span>`).join('')+
+      `<p style="margin-top:10px">反 AI 分层：`+
+      Object.entries(d.anti_ai_tiers).map(([k,v])=>`<span class="tag v">${esc(k)}: ×${v}</span>`).join('')+`</p>`+
+      `<p style="margin-top:8px">支付阈值：$${d.payout_threshold_usd}</p>`;
+    document.getElementById('pointsBox').innerHTML =
+      Object.entries(d.points_table).slice(0,10).map(([k,v])=>`<span class="tag g">${esc(k)}: ${v}</span>`).join('');
+  }catch(e){console.error(e)}
+}
+
+async function runSim(){
+  const g = parseFloat(document.getElementById('gross').value)||0;
+  const r = parseFloat(document.getElementById('refunds').value)||0;
+  const box = document.getElementById('simResult');
+  box.innerHTML = '<p style="color:var(--muted)">计算中…</p>';
+  try{
+    const d = await (await fetch(API+`/api/economy/simulate?gross_usd=${g}&refunds_usd=${r}`)).json();
+    const rows = Object.entries(d.splits).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">$${(v/100).toFixed(2)}</td></tr>`).join('');
+    const pay = d.contributor_payouts.map(p=>`<tr><td>${esc(p.contributor)}</td><td class="num">${p.points_share||''}</td><td class="num">$${(p.cents/100).toFixed(2)}</td></tr>`).join('');
+    const def = d.deferred.map(p=>`<span class="tag a">${esc(p.contributor)}: $${(p.cents/100).toFixed(2)}</span>`).join('');
+    box.innerHTML = `<div class="grid g2">
+      <div class="card"><h3>五档分配（净额 $${(d.net_cents/100).toFixed(2)}）</h3>
+        <table><thead><tr><th>档位</th><th class="num">金额</th></tr></thead><tbody>${rows}</tbody></table>
+        <p style="font-size:12px;color:var(--muted)">舍入回填 ${d.rounding_residual} 分 · 账本校验 <span class="ok">${d.ledger_verify?'PASS':'FAIL'}</span></p>
+      </div>
+      <div class="card"><h3>贡献者法币分成</h3>
+        <table><thead><tr><th>贡献者</th><th>积分占比</th><th class="num">金额</th></tr></thead><tbody>${pay||'<tr><td colspan=3 style="color:var(--muted)">无达标支付</td></tr>'}</tbody></table>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px">递延（未达 $20）：${def||'无'}</p>
+      </div></div>
+      <div class="note" style="margin-top:12px">${esc(d.note)}</div>`;
+  }catch(e){box.innerHTML='<p style="color:var(--red)">计算失败：'+esc(e.message)+'</p>'}
+}
+
+async function loadWatermark(){
+  try{
+    const d = await (await fetch(API+'/api/ip/watermark')).json();
+    const box = document.getElementById('wmBox');
+    if(!d.available){box.innerHTML=`<span style="color:var(--muted)">${esc(d.message)}</span>`;return}
+    box.innerHTML = `<div class="grid g2">
+      <div><p><strong>工具</strong>：${esc(d.tool)} v${esc(d.version)}</p>
+      <p><strong>协议标记</strong>：${esc(d.protocol)}</p>
+      <p><strong>受管文件</strong>：${d.file_count} 个 · 生成于 ${esc(d.generated_at)}</p></div>
+      <div><p><strong>Merkle Root（优先权证明）</strong></p><p class="hash">${esc(d.merkle_root)}</p></div>
+    </div>`;
+  }catch(e){console.error(e)}
+}
+
+loadConfig(); loadWatermark(); runSim();
+</script>
+</body>
+</html>

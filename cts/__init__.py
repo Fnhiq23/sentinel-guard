@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: f8ffd8102b9a4a91
+
 """CTS（Completion Truthiness Semantics）协议 SDK。
 
 框架无关的“一行接入”入口::

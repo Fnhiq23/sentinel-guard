@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: aeb36895d4f52890
+
 """CTS 标准事件模型、JSON 序列化与 schema 校验。
 
 对齐 docs/infrastructure/CTS-SPEC.md 第 3、4 节：

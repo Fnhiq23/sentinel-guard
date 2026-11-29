@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 9b9815eeb205636a
+
 """按租户 / 场景可配置的策略系统。
 
 策略只描述"阈值与允许范围"，不改动 detector / gateway 的算法：

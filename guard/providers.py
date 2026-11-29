@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: fa9c85e2550cb8e1
+
 """Provider 抽象基类与内置 Mock 流量。
 
 内置两条脚本化轨迹：

@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: ac144812e05733d2
+-->
+
 # RFC: Completion Truthiness — 预算硬停为何挡不住 OverServe 类资源放大攻击
 
 > 用途：提交到 paperclipai/paperclip Discussions 及相关多 Agent 社区的技术 RFC。

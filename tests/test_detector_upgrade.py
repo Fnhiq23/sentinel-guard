@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 730c2221edd129a5
+
 """检测器升级特性测试：白名单降误报 / 可配置阈值 / 新信号 / 向后兼容。"""
 from guard.detector import CONTINUE, STOP, WARN, CompletionDetector, Verdict
 from guard.providers import (

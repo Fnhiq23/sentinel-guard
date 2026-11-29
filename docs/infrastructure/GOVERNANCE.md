@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 331e837baff0730f
+-->
+
 # SENTINEL 中立治理章程（草案）
 
 > 状态：Draft · 2026-11-30 · 适用于 CTS 协议与参考实现

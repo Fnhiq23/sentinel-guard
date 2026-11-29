@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: bdb0015946646b80
+
 """Webhook 通知器测试：离线不发请求 / transport 注入 / payload 结构。"""
 import time
 

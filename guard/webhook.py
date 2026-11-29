@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: dd413c8380584b19
+
 """告警输出：Webhook 通知器。
 
 仅使用标准库 urllib 发 POST JSON，不引入第三方依赖。

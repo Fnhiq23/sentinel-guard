@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 4a0ada13814c977b
+
 """LangGraph 接入 —— 在节点前后 emit。
 
 原生事件用 dict 模拟：伪代码示意，需替换 LangGraph 回调中的 state / 节点输出；

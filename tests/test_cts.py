@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: d42b06ee07309b3d
+
 """CTS 协议 SDK 离线测试：序列化 / 校验 / 转换 / OTel / Adapter / 无网络。
 
 运行：``PYTHONPATH=. python -m pytest -q tests/``

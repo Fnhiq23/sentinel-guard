@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: d1d1d193c96ceaae
+-->
+
 # 从产品到默认基础设施
 
 > SENTINEL 战略文档 v0.1 · 2026-11-30 · <https://github.com/Fnhiq23/sentinel-guard>

@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 69ad9db4d489d118
+
 """SENTINEL 核心回归测试。
 
 覆盖：良性放行 / OverServe 攻击硬停 / 审计链与凭证校验 / 预算硬停 / 放大倍数。

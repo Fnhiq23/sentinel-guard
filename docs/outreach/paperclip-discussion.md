@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 72d3ffb3f23e5c49
+-->
+
 # RFC: Completion Truthiness — why budget hard-stops can't stop the 93× polling trap
 
 I'd like to propose a runtime primitive for completion detection, and get feedback from maintainers before writing any code. I'm aware paperclip already has budget hard-stops and approval gates; this is meant to sit on top of them, not replace them.

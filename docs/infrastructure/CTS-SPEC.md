@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: d500d21e802595b0
+-->
+
 # Completion Truthiness Semantics (CTS) v0.1
 
 > 状态：Draft · 2026-11-30 · 规范文本 CC-BY 4.0

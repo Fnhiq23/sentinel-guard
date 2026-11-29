@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: ac63e395a54d0d6f
+
 """核心检测器：完成判定 / 状态轮询陷阱（OverServe）语义级防护。
 
 关键思想：预算限额只限制"花多少"，本检测器判断"该不该继续"。

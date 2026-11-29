@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 4ac633ed1af28c66
+
 """OTel span 导出器：纯标准库实现，不依赖 opentelemetry-sdk。
 
 - :func:`to_otel_span` 把一条 CTS 事件 + 判定映射成 span dict；

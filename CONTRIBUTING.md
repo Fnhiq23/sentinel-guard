@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 89ddbfdd97582882
+-->
+
 # 贡献指南
 
 感谢你愿意改进 SENTINEL。本项目处于早期阶段，任何形式的贡献都有价值——报告误报、补充对抗轨迹、改进检测信号、接入新的 Agent 框架。

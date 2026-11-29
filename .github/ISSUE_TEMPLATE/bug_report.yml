@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: bb2d15632f8ef023
+
 name: 误报 / 缺陷报告
 description: 报告良性任务被拦截，或程序缺陷
 title: "[BUG] "

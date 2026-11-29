@@ -1,0 +1,506 @@
+{
+  "tool": "sentinel-watermark",
+  "version": "1.0.0",
+  "generated_at": "2026-11-29T19:45:44+00:00",
+  "protocol": "SENTINEL-CREATIVE-2026-FNHIQ23",
+  "merkle_root": "4c4fec47caa247369401078bcefb1815fadc26de567338012abd0e1189428b34",
+  "file_count": 62,
+  "files": [
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "file_id": "bb2d15632f8ef023",
+      "size": 1376,
+      "sha256": "0d535c1acd3f44339bcd55ddbbe8bdbc124011772c0d0b722350348ab6d62f9c",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "file_id": "fc81ffeac9ea34dd",
+      "size": 543,
+      "sha256": "56a5a637cafade77d38a4c952e75636429afe18faf42b85855618b1250961267",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "file_id": "14aa170023d87f8e",
+      "size": 1143,
+      "sha256": "00859ddd49e15c2a286f7a1103f1f2b39134c232e55abdde42751dcc6dd6ca92",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "file_id": "1296eef08482528e",
+      "size": 834,
+      "sha256": "5ca63350df61f8c9246b86852d514956bed16be1c11397bf9ecc1165e54803d6",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "file_id": "823b25b9630d50d7",
+      "size": 1396,
+      "sha256": "ae924280422694ca10f892e68f42971984389f33ce73414cf9e362a798880441",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "file_id": "89ddbfdd97582882",
+      "size": 1910,
+      "sha256": "9db10adfc85d15135ef15b000f0d5516d18ad22fba7540d6a3b3d894edcdc4f8",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "README.md",
+      "file_id": "69f897c5f45930c9",
+      "size": 6767,
+      "sha256": "9ce5fecfbec562b6d5189755d4230745bb758685de390be497bd02e822d34aed",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "SECURITY.md",
+      "file_id": "e8fe255641e949e1",
+      "size": 1456,
+      "sha256": "b092a399717e35c213529a3bb7ef607ebaa7478d5173ddc69f5f1ee6abb3f550",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "app.py",
+      "file_id": "538a60b5a2340dae",
+      "size": 13110,
+      "sha256": "648d670bc092f62bdf6a2aa8fa40b0a695079a05eb0d7b40ebe33e960b5428d5",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "cts/__init__.py",
+      "file_id": "f8ffd8102b9a4a91",
+      "size": 1828,
+      "sha256": "10a71b16a5581a45612f2c9a8044c7ebaed31926c1c5f103acb6fe2d7714b92a",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "cts/adapter.py",
+      "file_id": "418013d5392204eb",
+      "size": 8172,
+      "sha256": "3369fbd6d98a1d114e5a46fa9270300e2202b42c2a2a8b195413df47f2e19414",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "cts/events.py",
+      "file_id": "aeb36895d4f52890",
+      "size": 20253,
+      "sha256": "396d3e87806264c6d66bb1e0aab3b2b0ccfffffb5433d1606a12119eb0adca97",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "cts/otel.py",
+      "file_id": "4ac633ed1af28c66",
+      "size": 7175,
+      "sha256": "5e73f393125875d7b16468986d6339d9c197effb2f55cebf2464204c5173b2ad",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/RFC-completion-truthiness.md",
+      "file_id": "ac144812e05733d2",
+      "size": 4493,
+      "sha256": "59de05df035a06868dd6fd7a87ba0bf926444748a8d4ce0e611a1be4f24ef5af",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/economy/ECONOMY-CONSTITUTION.md",
+      "file_id": "27cccf67da861397",
+      "size": 6719,
+      "sha256": "4962bd06c083a980bb7246b6d2e97953d60b54b1c1ab2b489c0939f564d208cf",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/economy/REVENUE-SHARE.md",
+      "file_id": "bfa5981beaefadc0",
+      "size": 4606,
+      "sha256": "d752686a229158fac49c4dc3ee8d95498b3523a4d385ed20c73214b3f3e17490",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/infrastructure/CTS-SPEC.md",
+      "file_id": "d500d21e802595b0",
+      "size": 9297,
+      "sha256": "4019df6174c7fd2056b3e39e8b49bb1c92841319ddb806b2a0135057abb9702a",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/infrastructure/GOVERNANCE.md",
+      "file_id": "331e837baff0730f",
+      "size": 2771,
+      "sha256": "70eeb10ad6b5e85d4b06ad9ab0acf6d204ad1a8bb182eaa28d6303aa24ab5fa4",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/infrastructure/STRATEGY.md",
+      "file_id": "d1d1d193c96ceaae",
+      "size": 5365,
+      "sha256": "03e9bb64a9877134f8d43a11c8516f9fb638206d977619b6c0d1a35a1bdc4535",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/ip/CLA-DCO.md",
+      "file_id": "14253e96561b5d74",
+      "size": 3570,
+      "sha256": "912fdf85d0afa7680af5acfd94d0683501bbd4b99181a0000ae008196765d73a",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/ip/IP-STRATEGY.md",
+      "file_id": "9c7726467c2494c4",
+      "size": 6791,
+      "sha256": "d054cf47db2b670e5a189dfa179bf5ba68cb6edd290a1421fdbd6ad16b56dd3e",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/ip/PATENT-PLEDGE.md",
+      "file_id": "261f0fc541200f83",
+      "size": 3255,
+      "sha256": "276209d078ff7631ce0c36e0f33706c6a62e54406d1573d016f3ec0de993df2a",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/ip/TRADEMARK.md",
+      "file_id": "5edde6dac8d21786",
+      "size": 3888,
+      "sha256": "7f950784197b5e52f9a3345c14f53592340f100552ef37687ffb35cbe1f9c153",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/outreach/README.md",
+      "file_id": "5fc8a16b38b2b5fc",
+      "size": 2421,
+      "sha256": "6970930ef38a3f621a91b63105d9d4dc8c8754b20c895b49c2c86d240521d631",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/outreach/design-partner-email.md",
+      "file_id": "b9c7583a625052f0",
+      "size": 2354,
+      "sha256": "4af2b38ea7bfe454d45ea8147887b6c00f81d94632ea68a77f8ec011d3e36470",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/outreach/issue-probe-template.md",
+      "file_id": "1d56b72dacc1f780",
+      "size": 3552,
+      "sha256": "bd7c153ae292a2535a93182d9724481fb6fd389d3d9546b19d40e8d0b6468bd9",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/outreach/paperclip-discussion.md",
+      "file_id": "72d3ffb3f23e5c49",
+      "size": 3142,
+      "sha256": "26461da340f496ff5e9db16979404377898eddd3bcc257e3e4dd28c0f1b49e09",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/outreach/show-hn.md",
+      "file_id": "1394f2e26883a685",
+      "size": 3689,
+      "sha256": "ace135779b2363fa15f5ad570e2ffb766e0737492bd18123e0e7b877d8da8659",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "economy/__init__.py",
+      "file_id": "be74c33e25559109",
+      "size": 1779,
+      "sha256": "e5edecc386acce0820570e3f132ac26bc7102ba3d97db1ec69d76060fad6c1d2",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "economy/attestation.py",
+      "file_id": "897f5d8ff496080d",
+      "size": 5594,
+      "sha256": "883116a19fcd58f240a59fc84b5f829f5c05542c5923c172cd8905a56405aa45",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "economy/ledger.py",
+      "file_id": "b6deec2d39558677",
+      "size": 8870,
+      "sha256": "043cbb40f75bf05443312f208bf9cbfbd1db212f76899dfdd4e1509d96817372",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "economy/revenue.py",
+      "file_id": "cbc1cbabc07bab77",
+      "size": 9590,
+      "sha256": "a9537c6fff299bda3998e30e67996fb0f302372822e632567af66002835b47d3",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "examples/README.md",
+      "file_id": "28f76aac200ce1ac",
+      "size": 4481,
+      "sha256": "941e96e11830ec56c6114fc0747cf9b20a6d8ac0737ee08bf51dab085e7b99f3",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "examples/adapter_autogen.py",
+      "file_id": "a8c79a0635fa68fc",
+      "size": 3437,
+      "sha256": "f89dc7c1434a9cdecb171a44019721cb78f6c876826106514b4e4f18fb9fdf12",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "examples/adapter_crewai.py",
+      "file_id": "fe018e4cb6b65ad2",
+      "size": 3852,
+      "sha256": "a0eacff832144aa0ee98898ef4626528abe21e7b1b8e4e00734ef52726a77104",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "examples/adapter_langgraph.py",
+      "file_id": "4a0ada13814c977b",
+      "size": 3891,
+      "sha256": "bec3be583a60d47bc1f7e7016222ee4199bd623ec36cd209fc998447c2baac51",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "examples/adapter_mcp.py",
+      "file_id": "b484f528bba7bde3",
+      "size": 3797,
+      "sha256": "9407f21e5d69bc983972d6cef59eec7d2e702d32aaace08b38e1660702ccc113",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "examples/adapter_paperclip.py",
+      "file_id": "5fc4790787020ba8",
+      "size": 3809,
+      "sha256": "3900766304b98e59959c5dfcc39124d9f932860c444be1432bfd7f656b56e48e",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "guard/__init__.py",
+      "file_id": "9fefefde2ced5991",
+      "size": 257,
+      "sha256": "f96628f0031acefbe07d74f1843593251e6ecb7062720ef4c38451f1e647757e",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "guard/audit.py",
+      "file_id": "43dace5d2cc0f5ee",
+      "size": 5225,
+      "sha256": "086221f1522a9b3d3885e6200c167107fdb6f8109a93fef745f0766c9f3c177d",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "guard/detector.py",
+      "file_id": "ac63e395a54d0d6f",
+      "size": 11250,
+      "sha256": "62920157c9c307590b1ed0376e5563b88df38b2acd1fcc67c52728bf38fd9c08",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "guard/gateway.py",
+      "file_id": "506599560990e1ab",
+      "size": 7133,
+      "sha256": "96e55ca28422a8eadd8bf2872d3896c6a4174b3d8ff16ce023c3f9b05947be1b",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "guard/policy.py",
+      "file_id": "9b9815eeb205636a",
+      "size": 9979,
+      "sha256": "49ca6665de6dd8c933aa275e1e79ca4a0020280291cc81314ea2e2d7bb543b11",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "guard/providers.py",
+      "file_id": "fa9c85e2550cb8e1",
+      "size": 9528,
+      "sha256": "5976400720c8f5f7f51d3d83a615e9523fd98a58c44df67774325b9514140594",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "guard/real_providers.py",
+      "file_id": "8166470904efa602",
+      "size": 13294,
+      "sha256": "d95f87e9e5c84b945392a86cd0d8560d8a3dfef7f92d6381d1410979aa4dc966",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "guard/webhook.py",
+      "file_id": "dd413c8380584b19",
+      "size": 4299,
+      "sha256": "8db922c02fc9c435bb179b7f8caaf27c211322c1762a1c62dbe901236ec2e35d",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tests/test_cts.py",
+      "file_id": "d42b06ee07309b3d",
+      "size": 13901,
+      "sha256": "08634a6d28fb7385083e46d2abb5b2fb782a0372b57359680fe3cfcd970831b1",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tests/test_detector_upgrade.py",
+      "file_id": "730c2221edd129a5",
+      "size": 6021,
+      "sha256": "3f779b2d1609c3d18c3a648692e6aeac3b999486bb3556f7697bf8babc6630e5",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tests/test_economy.py",
+      "file_id": "289e9971fc181265",
+      "size": 15938,
+      "sha256": "ae83a228f2def9b5b83d5af2d390ac6408bbbe08eb3e0d5a1d1768be5bdb1301",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tests/test_policy.py",
+      "file_id": "0439ba95a33f3474",
+      "size": 4630,
+      "sha256": "3dc7e5d50eeb5c73ee6075106dc63fc9082bcab4256b51fef031dd1cbf416c98",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tests/test_real_providers.py",
+      "file_id": "746576859a9755ba",
+      "size": 7382,
+      "sha256": "163e0d1392da7833478528d49b335e5f125532bf7e93c1bfa577d89b07a31f54",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tests/test_sentinel.py",
+      "file_id": "69ad9db4d489d118",
+      "size": 2615,
+      "sha256": "e9a4073cf7354513aed38ed3ff07933c1b7ba33f91fbaba1391f42ee1e21d030",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tests/test_watermark.py",
+      "file_id": "00e9934c0bfd9539",
+      "size": 9870,
+      "sha256": "9fe3d526a86d9ed9b65d2956a61132cf7d1e975ba6d6b5693a9669e229e06457",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tests/test_webhook.py",
+      "file_id": "bdb0015946646b80",
+      "size": 3806,
+      "sha256": "30b72dc5950c28de20199d5983e80d6064a9bd133ec7fee8d7c36d99d25923ff",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tools/README.md",
+      "file_id": "08e6253d72cd3f38",
+      "size": 5584,
+      "sha256": "60e013a7e4776dc53604dcf05fe7387c00981a68d0f61a562c5f29d882ced31e",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tools/__init__.py",
+      "file_id": "f241fdbaadd0df3b",
+      "size": 567,
+      "sha256": "9fbad0239d76a618072eb0e3bb85931542c59e6a64ec990a1625f26feecbb1a3",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tools/watermark.py",
+      "file_id": "2af9917c28c115a5",
+      "size": 27792,
+      "sha256": "30a0d4629fbe78253f8308d8aacd7df98b789c9dc6b4c8df952c9b26706c1bb7",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "web/economy.html",
+      "file_id": "97523e46964c7272",
+      "size": 14484,
+      "sha256": "582afd3337eec3b9c50ec5b9a885a321607e926ccde23117e97465f7fab93d06",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "web/index.html",
+      "file_id": "04c0d6f97b46ca89",
+      "size": 34794,
+      "sha256": "065877432bdd1b60f9b816a9fee6b7bded3b47404538a0ddd4fd3de5ccf9ec29",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "web/protocol.html",
+      "file_id": "316a06a2321f7c10",
+      "size": 34529,
+      "sha256": "92ed778d7195a4d0631d1e32df53ff4a6106838d828d98bec7903015531b36ef",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "web/waitlist.html",
+      "file_id": "c63e31c848c93e50",
+      "size": 24557,
+      "sha256": "4bf077ea92cbedc7804b72e92292779f75368079cbc82258d4f22353982e83e7",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "立项书.md",
+      "file_id": "7500ee7a38f5a405",
+      "size": 11175,
+      "sha256": "bcceeb37826f6957aea07732c86da706d62cb30bab82d9daf2a9f85882c1300e",
+      "license": "MIT",
+      "watermarked": true
+    }
+  ]
+}

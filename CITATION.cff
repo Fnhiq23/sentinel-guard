@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use SENTINEL, please cite it as below."
+title: "SENTINEL"
+abstract: "SENTINEL is an agent-runtime completion-truthiness and resource-amplification guard gateway implementing the Completion Truthiness Semantics (CTS) protocol."
+authors:
+  - family-names: "Fnhiq23"
+    alias: "Fnhiq23 (GitHub)"
+    website: "https://github.com/Fnhiq23"
+version: "0.3.0"
+date-released: 2026-11-30
+license: MIT
+repository-code: "https://github.com/Fnhiq23/sentinel-guard"
+url: "https://a76652e4e46f3005f.app.workbuddy.host/?sharecode=GHCUDXGJQZ"
+keywords:
+  - agent-security
+  - completion-truthiness
+  - cts
+  - overserve
+  - llm-gateway
+  - runtime-guard
+  - audit-chain
+  - hash-chain

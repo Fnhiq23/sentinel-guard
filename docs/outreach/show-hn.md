@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 1394f2e26883a685
+-->
+
 # Show HN / Lobsters / V2EX launch templates
 
 ## English (Show HN / Lobsters)

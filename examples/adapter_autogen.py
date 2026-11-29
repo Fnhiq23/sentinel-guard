@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: a8c79a0635fa68fc
+
 """AutoGen 接入 —— 在事件 hook 处 emit。
 
 原生事件用 dict 模拟：伪代码示意，需替换 AutoGen 事件 hook 的真实 payload；

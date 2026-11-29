@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 1296eef08482528e
+-->
+
 ## 改动动机
 
 <!-- 关联 issue，如 Closes #12。说明为什么需要这个改动。 -->

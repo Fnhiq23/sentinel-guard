@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 28f76aac200ce1ac
+-->
+
 # CTS 生态接入示例
 
 > Completion Truthiness Semantics (CTS) v0.1 · 参考实现 `cts/` · 规范：<https://github.com/Fnhiq23/sentinel-guard/blob/main/docs/infrastructure/CTS-SPEC.md>

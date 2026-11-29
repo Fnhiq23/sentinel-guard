@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 538a60b5a2340dae
+
 """SENTINEL FastAPI 服务：完成判定 + 资源放大防护网关的演示控制台。"""
 from __future__ import annotations
 
@@ -57,6 +62,13 @@ def protocol() -> FileResponse:
     return FileResponse(WEB_DIR / "protocol.html", media_type="text/html; charset=utf-8")
 
 
+@app.get("/economy", include_in_schema=False)
+@app.get("/economy.html", include_in_schema=False)
+def economy_page() -> FileResponse:
+    """经济体与知识产权可视化页面。"""
+    return FileResponse(WEB_DIR / "economy.html", media_type="text/html; charset=utf-8")
+
+
 # 三个账户的规范化配置（服务端单一事实来源；前端页面与文档与之保持一致）
 ACCOUNTS = {
     "github": "https://github.com/Fnhiq23/sentinel-guard",
@@ -77,7 +89,7 @@ def health() -> Dict[str, Any]:
     return {
         "status": "ok",
         "service": "SENTINEL",
-        "version": "0.2.0",
+        "version": "0.4.0",
         "price_table_loaded": True,
         "stored_traces": len(AUDIT_STORE),
         "accounts_configured": sorted(ACCOUNTS.keys()),
@@ -235,3 +247,94 @@ def cts_demo(scenario: str = Query("overserve", pattern="^(benign|overserve)$"))
         "otel_span": spans[0] if spans else None,
         "otlp_payload": json.loads(export_otlp_json(spans)) if spans else None,
     }
+
+
+# --------------------------------------------------------------------------- #
+# 经济体 / 知识产权 API（合规：仅内部记账与法币分账计算，无代币/转账/募资）
+# --------------------------------------------------------------------------- #
+@app.get("/api/economy/config")
+def economy_config() -> Dict[str, Any]:
+    """经济体公开配置：分配比例、积分权重、阈值——规则先公开后执行。"""
+    from economy import (
+        DIMENSION_WEIGHT,
+        PAYOUT_THRESHOLD_CENTS,
+        POINTS_TABLE,
+        SPLIT_LABELS,
+        SPLIT_POLICY,
+        TIER_MULTIPLIER,
+    )
+
+    return {
+        "splits": {SPLIT_LABELS.get(k, k): v for k, v in SPLIT_POLICY.items()},
+        "dimension_weights": DIMENSION_WEIGHT,
+        "anti_ai_tiers": TIER_MULTIPLIER,
+        "points_table": POINTS_TABLE,
+        "payout_threshold_usd": PAYOUT_THRESHOLD_CENTS / 100,
+        "currency": "USD (cents)",
+        "compliance": "内部记账 + 法币分账；积分不可交易/不可提现；无代币/ICO/募资",
+    }
+
+
+@app.get("/api/economy/simulate")
+def economy_simulate(
+    gross_usd: float = Query(4000.0, gt=0),
+    refunds_usd: float = Query(0.0, ge=0),
+) -> Dict[str, Any]:
+    """用示例贡献者账本模拟一次季度分账，展示整数分账与整数精确性。"""
+    from economy import Contribution, ContributionLedger, RevenuePool, allocate
+
+    ledger = ContributionLedger()
+    samples = [
+        ("alice", "rfc", "technical", 100, "完成判定 RFC，经社区采纳"),
+        ("alice", "security_critical", "technical", 200, "真实误报修复，含复现"),
+        ("bob", "adapter", "ecosystem", 80, "CrewAI adapter，经真机验证"),
+        ("carol", "research", "durability", 60, "OverServe 复现基准报告"),
+        ("dave", "docs", "community", 10, "入门文档"),
+    ]
+    for i, (who, kind, dim, pts, desc) in enumerate(samples):
+        ledger.append(Contribution(
+            id=f"SIM-{i+1}", contributor=who, kind=kind, dimension=dim,
+            base_points=pts, description=desc, evidence_url="", ts=1700000000.0 + i,
+            signed_off=True,
+        ))
+    pool = RevenuePool(
+        quarter="2026-Q4-demo",
+        gross_usd_cents=int(round(gross_usd * 100)),
+        refunds_usd_cents=int(round(refunds_usd * 100)),
+    )
+    allocation = allocate(pool, ledger)
+    return {
+        "quarter": allocation.quarter,
+        "gross_usd": gross_usd,
+        "net_cents": allocation.net_cents,
+        "splits": allocation.splits,
+        "contributor_payouts": allocation.contributor_payouts,
+        "deferred": allocation.deferred,
+        "rounding_residual": allocation.rounding_residual,
+        "ledger_verify": ledger.verify(),
+        "ledger_head": ledger.head,
+        "report": allocation.to_report_markdown(),
+        "note": "演示数据；分配为意向模型，非合同承诺；以法币结算，依法纳税。",
+    }
+
+
+@app.get("/api/ip/watermark")
+def ip_watermark() -> Dict[str, Any]:
+    """返回全仓库水印优先权证明摘要（MANIFEST.json 的 merkle root）。"""
+    manifest_path = BASE_DIR / "MANIFEST.json"
+    if not manifest_path.exists():
+        return {"available": False, "message": "MANIFEST.json 尚未生成"}
+    try:
+        with manifest_path.open("r", encoding="utf-8") as fh:
+            m = json.load(fh)
+        return {
+            "available": True,
+            "tool": m.get("tool"),
+            "version": m.get("version"),
+            "protocol": m.get("protocol"),
+            "generated_at": m.get("generated_at"),
+            "merkle_root": m.get("merkle_root"),
+            "file_count": m.get("file_count"),
+        }
+    except Exception as exc:  # noqa: BLE001
+        return {"available": False, "message": f"读取失败：{exc}"}

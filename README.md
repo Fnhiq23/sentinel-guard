@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 69f897c5f45930c9
+-->
+
 # SENTINEL（哨兵）
 
 ![CI](https://github.com/Fnhiq23/sentinel-guard/actions/workflows/ci.yml/badge.svg)
@@ -13,6 +20,9 @@
 
 > 📐 **CTS 开放协议（v0.1）**：<https://a76652e4e46f3005f.app.workbuddy.host/protocol?sharecode=GHCUDXGJQZ>
 > SENTINEL 的目标不是做一个框架，而是定义 Agent **完成判定**的开放语义约定——MCP/A2A/ACP 只解决"连接"，OTel GenAI 语义约定仍无"完成判定"属性。CTS 填补这一层，框架无关、与 OTel 互补。5 个框架 adapter 示例见 [`examples/`](examples/)。
+
+> 💰 **经济体与知识产权**：<https://a76652e4e46f3005f.app.workbuddy.host/economy?sharecode=GHCUDXGJQZ>
+> 贡献积分（内部记账，非代币）+ 法币季度分成；分配规则先公开后执行。全仓 62 文件已注入 SPDX 水印，`MANIFEST.json` 的 merkle root 提供可验证的优先权证明。方案见 [`docs/ip/`](docs/ip/) 与 [`docs/economy/`](docs/economy/)。
 
 ---
 

@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 5fc4790787020ba8
+
 """paperclip 控制平面接入 —— 在 heartbeat / activity hook 处 emit。
 
 原生事件用 dict 模拟：伪代码示意，需替换 paperclip SDK 的真实事件源；

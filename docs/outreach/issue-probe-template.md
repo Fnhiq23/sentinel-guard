@@ -1,3 +1,10 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 1d56b72dacc1f780
+-->
+
 # Value-driven issue reply templates
 
 Rule first: these are for *responding to an existing issue with a useful technical observation*, not for advertising. Never pitch a paid product, never post donation/payment links, and never open a new issue just to drop a link. If the reply doesn't stand on its own as helpful without the link, don't post it. When you do share a link, disclose your relationship to it in one short line.

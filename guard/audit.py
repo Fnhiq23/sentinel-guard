@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 43dace5d2cc0f5ee
+
 """不可篡改审计链：SHA256 hash-chain + HMAC 拒绝凭证。
 
 hash = SHA256(prev_hash || canonical_json(event))

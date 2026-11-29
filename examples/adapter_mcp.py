@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: b484f528bba7bde3
+
 """MCP 网关接入 —— 在 tools/call 代理处 emit，STOP 时阻断转发。
 
 原生事件用 JSON-RPC 风格的 dict 模拟：伪代码示意，需替换为真实网关转发层；

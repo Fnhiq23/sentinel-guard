@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+# SPDX-License-Identifier: MIT
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+# File-ID: 8166470904efa602
+
 """真实 LLM Provider 适配层：把 OpenAI 兼容端点的一次或多次调用转成 GuardEvent 序列。
 
 设计约束：
