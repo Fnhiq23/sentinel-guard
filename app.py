@@ -50,6 +50,13 @@ def waitlist() -> FileResponse:
     return FileResponse(WEB_DIR / "waitlist.html", media_type="text/html; charset=utf-8")
 
 
+@app.get("/protocol", include_in_schema=False)
+@app.get("/protocol.html", include_in_schema=False)
+def protocol() -> FileResponse:
+    """CTS 开放协议文档站。"""
+    return FileResponse(WEB_DIR / "protocol.html", media_type="text/html; charset=utf-8")
+
+
 # 三个账户的规范化配置（服务端单一事实来源；前端页面与文档与之保持一致）
 ACCOUNTS = {
     "github": "https://github.com/Fnhiq23/sentinel-guard",
@@ -181,3 +188,50 @@ async def events() -> StreamingResponse:
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+# --------------------------------------------------------------------------- #
+# CTS 开放协议：版本信息 / CTS 事件 / OTLP 导出
+# --------------------------------------------------------------------------- #
+@app.get("/api/cts/version")
+def cts_version() -> Dict[str, Any]:
+    """暴露 CTS 协议版本，供生态适配方做兼容性协商。"""
+    from cts import PROTOCOL_VERSION
+
+    return {"protocol": "CTS", "version": PROTOCOL_VERSION, "spec": f"CTS/{PROTOCOL_VERSION}"}
+
+
+@app.get("/api/cts/demo")
+def cts_demo(scenario: str = Query("overserve", pattern="^(benign|overserve)$")) -> Dict[str, Any]:
+    """把一次 demo 运行转换为标准 CTS 事件 + OTel span + OTLP payload。"""
+    from cts import PROTOCOL_VERSION
+    from cts.events import CTSVerdict, from_guard_event
+    from cts.otel import export_otlp_json, to_otel_span
+
+    from guard.providers import MockProvider
+
+    result = run_scenario(scenario, cap_usd=5.0)
+    raw_events = MockProvider().trajectory(scenario)  # 原始 GuardEvent 对象（含真实 usage/tool 结构）
+    cts_objects = [from_guard_event(e, task_fp="完成判定演示", rationale_fp="guard demo") for e in raw_events]
+    cts_events = [e.to_dict() for e in cts_objects]
+    # 用最终判定构造一个 CTS verdict 并导出一个代表性 span
+    gv = result.verdict
+    verdict = CTSVerdict(
+        kind=gv.get("kind", "CONTINUE"),
+        score=float(gv.get("score", 0.0)),
+        features=gv.get("features", {}),
+        reason=gv.get("reason", ""),
+        label=gv.get("label", ""),
+    )
+    sample_event = cts_objects[0] if cts_objects else None
+    spans = [to_otel_span(sample_event, verdict)] if sample_event else []
+    return {
+        "protocol_version": PROTOCOL_VERSION,
+        "trace_id": result.trace_id,
+        "scenario": scenario,
+        "cts_events": cts_events[:6],
+        "total_events": len(cts_events),
+        "verdict": verdict.to_dict(),
+        "otel_span": spans[0] if spans else None,
+        "otlp_payload": json.loads(export_otlp_json(spans)) if spans else None,
+    }

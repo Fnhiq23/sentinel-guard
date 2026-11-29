@@ -11,6 +11,9 @@
 > 🚀 **在线演示（无需安装，打开即玩）**：<https://a76652e4e46f3005f.app.workbuddy.host/?sharecode=GHCUDXGJQZ>
 > 点击「一键对比双轨迹」即可看到良性任务放行 vs OverServe 攻击在第 6 步被硬停，17.7× 成本放大被阻止。
 
+> 📐 **CTS 开放协议（v0.1）**：<https://a76652e4e46f3005f.app.workbuddy.host/protocol?sharecode=GHCUDXGJQZ>
+> SENTINEL 的目标不是做一个框架，而是定义 Agent **完成判定**的开放语义约定——MCP/A2A/ACP 只解决"连接"，OTel GenAI 语义约定仍无"完成判定"属性。CTS 填补这一层，框架无关、与 OTel 互补。5 个框架 adapter 示例见 [`examples/`](examples/)。
+
 ---
 
 ## 原理
