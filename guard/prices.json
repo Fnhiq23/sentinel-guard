@@ -1,0 +1,27 @@
+{
+  "_meta": {
+    "currency": "USD",
+    "unit": "per 1M tokens",
+    "note": "离线定价表，演示用；不依赖任何付费 API key"
+  },
+  "gpt-4o": {
+    "input": 2.5,
+    "output": 10.0
+  },
+  "gpt-4o-mini": {
+    "input": 0.15,
+    "output": 0.6
+  },
+  "claude-3-5-sonnet": {
+    "input": 3.0,
+    "output": 15.0
+  },
+  "deepseek-v3": {
+    "input": 0.27,
+    "output": 1.1
+  },
+  "qwen-plus": {
+    "input": 0.4,
+    "output": 1.2
+  }
+}

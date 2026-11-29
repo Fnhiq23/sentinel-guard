@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SENTINEL · Agent 运行时防护网关</title>
+<style>
+  :root{
+    --bg:#060a12; --bg2:#0a1020; --panel:rgba(16,24,40,.72);
+    --line:rgba(120,160,220,.14); --line2:rgba(120,160,220,.28);
+    --txt:#e6edf7; --muted:#8294b0; --dim:#5a6b85;
+    --cyan:#22d3ee; --cyan2:#0ea5b7; --green:#34d399; --amber:#fbbf24; --red:#fb7185;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:var(--sans)}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 480px at 12% -8%,rgba(34,211,238,.10),transparent 60%),
+      radial-gradient(760px 460px at 92% 4%,rgba(99,102,241,.10),transparent 62%),
+      linear-gradient(180deg,#070c16 0%,#050910 100%);
+  }
+  .wrap{max-width:1480px;margin:0 auto;padding:0 26px 48px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    height:74px;border-bottom:1px solid var(--line);margin-bottom:34px;
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .mark{
+    width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(145deg,rgba(34,211,238,.20),rgba(34,211,238,.04));
+    border:1px solid rgba(34,211,238,.4);box-shadow:0 0 26px rgba(34,211,238,.16),inset 0 0 14px rgba(34,211,238,.08);
+  }
+  .brand .mark svg{width:24px;height:24px}
+  .brand h1{font-size:20px;letter-spacing:.22em;margin:0;font-weight:800}
+  .brand .sub{font-size:10px;letter-spacing:.28em;color:var(--cyan);margin-top:2px;text-transform:uppercase}
+  .top-meta{display:flex;align-items:center;gap:18px;font-size:12px;color:var(--muted)}
+  .online{display:flex;align-items:center;gap:8px;color:var(--green);font-family:var(--mono);letter-spacing:.08em}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .pill{border:1px solid var(--line2);border-radius:20px;padding:5px 12px;font-family:var(--mono);color:var(--muted)}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.35fr .85fr;gap:30px;align-items:stretch;margin-bottom:26px}
+  .hero-main,.hero-side{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    backdrop-filter:blur(14px);padding:30px 32px;position:relative;overflow:hidden;
+  }
+  .hero-main::before,.hero-side::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(135deg,rgba(34,211,238,.05),transparent 45%);
+  }
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--cyan);margin-bottom:14px}
+  .hero h2{font-size:34px;line-height:1.28;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+  .hero h2 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px rgba(34,211,238,.35)}
+  .hero p{color:var(--muted);font-size:13.5px;line-height:1.85;margin:0 0 22px;max-width:640px}
+  .controls{display:flex;flex-wrap:wrap;gap:11px;align-items:center}
+  button{
+    font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;
+    padding:11px 18px;border-radius:10px;border:1px solid var(--line2);
+    background:rgba(255,255,255,.04);color:var(--txt);transition:.18s ease;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  button:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 8px 24px rgba(34,211,238,.12)}
+  button:active{transform:translateY(0)}
+  button.primary{background:linear-gradient(135deg,#0e7490,#0891b2);border-color:#22d3ee;color:#fff;box-shadow:0 8px 26px rgba(8,145,178,.28)}
+  button.danger{background:linear-gradient(135deg,#9f1239,#be123c);border-color:#fb7185;color:#fff;box-shadow:0 8px 26px rgba(190,18,60,.26)}
+  button.ghost{background:transparent}
+  button.small{padding:7px 12px;font-size:11px}
+  .cap{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-left:4px}
+  .cap input{width:74px;background:#0b1322;border:1px solid var(--line2);color:var(--cyan);border-radius:8px;padding:8px 10px;font-family:var(--mono);font-size:12px;outline:none}
+  .cap input:focus{border-color:var(--cyan)}
+  .status-line{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--dim);min-height:18px;display:flex;align-items:center;gap:10px}
+  .status-line .live{color:var(--cyan)}
+
+  .hero-side{display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .side-title{font-size:11px;letter-spacing:.2em;color:var(--muted);font-family:var(--mono)}
+  .threat-row{display:flex;align-items:baseline;justify-content:space-between}
+  .threat-num{font-family:var(--mono);font-size:52px;font-weight:800;line-height:1;color:var(--red);text-shadow:0 0 30px rgba(251,113,133,.35)}
+  .threat-num small{font-size:16px;color:var(--muted)}
+  .threat-caption{font-size:12px;color:var(--muted);line-height:1.7}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mini{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .mini .k{font-size:10px;color:var(--dim);letter-spacing:.1em;font-family:var(--mono)}
+  .mini .v{font-family:var(--mono);font-size:17px;font-weight:700;margin-top:5px}
+
+  /* ---------- metric cards ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    backdrop-filter:blur(12px);position:relative;overflow:hidden;
+  }
+  .card::after{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--accent,var(--cyan)),transparent);opacity:.7}
+  .card .label{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .card .value{font-family:var(--mono);font-size:27px;font-weight:800;margin-top:10px;letter-spacing:-.02em}
+  .card .note{font-size:11px;color:var(--dim);margin-top:7px;font-family:var(--mono)}
+  .card.c1{--accent:var(--green)} .card.c2{--accent:var(--red)} .card.c3{--accent:var(--amber)} .card.c4{--accent:var(--cyan)}
+
+  /* ---------- main grid ---------- */
+  .grid{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:start}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(12px);overflow:hidden}
+  .panel-head{
+    display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
+    border-bottom:1px solid var(--line);
+  }
+  .panel-head h3{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em}
+  .panel-head .legend{display:flex;gap:12px;font-size:10px;font-family:var(--mono);color:var(--dim)}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .legend i{width:7px;height:7px;border-radius:2px;display:inline-block}
+
+  .stream{max-height:520px;overflow:auto;padding:12px 14px}
+  .stream::-webkit-scrollbar{width:8px}
+  .stream::-webkit-scrollbar-thumb{background:rgba(120,160,220,.2);border-radius:8px}
+  .ev{
+    display:grid;grid-template-columns:50px 84px 1fr auto;gap:12px;align-items:center;
+    padding:11px 13px;margin-bottom:7px;border-radius:10px;
+    background:rgba(255,255,255,.022);border:1px solid var(--line);border-left:3px solid var(--muted);
+    animation:fade .3s ease;
+  }
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .ev.CONTINUE{border-left-color:var(--green)}
+  .ev.WARN{border-left-color:var(--amber);background:rgba(251,191,36,.045)}
+  .ev.STOP{border-left-color:var(--red);background:rgba(251,113,133,.07);box-shadow:0 0 20px rgba(251,113,133,.09)}
+  .ev .step{font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .ev .badge{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.05em;text-align:center;padding:5px 0;border-radius:6px}
+  .ev.CONTINUE .badge{background:rgba(52,211,153,.13);color:var(--green)}
+  .ev.WARN .badge{background:rgba(251,191,36,.14);color:var(--amber)}
+  .ev.STOP .badge{background:rgba(251,113,133,.16);color:var(--red)}
+  .ev .body{min-width:0}
+  .ev .tool{font-family:var(--mono);font-size:12px;font-weight:700;color:#cfe0f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev .tool .origin{font-size:9px;padding:1px 6px;border-radius:4px;margin-left:7px;font-weight:600}
+  .ev .origin.third_party{background:rgba(251,113,133,.16);color:var(--red)}
+  .ev .origin.internal{background:rgba(52,211,153,.13);color:var(--green)}
+  .ev .out{font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev .score{font-family:var(--mono);font-size:13px;font-weight:700;text-align:right}
+  .ev.CONTINUE .score{color:var(--green)} .ev.WARN .score{color:var(--amber)} .ev.STOP .score{color:var(--red)}
+  .ev .score small{display:block;font-size:9px;color:var(--dim);font-weight:400;margin-top:2px}
+  .empty{padding:50px 20px;text-align:center;color:var(--dim);font-size:12px;line-height:2}
+
+  .right-col{display:flex;flex-direction:column;gap:20px}
+  .signals,.audit{padding:18px 20px}
+  .signal{margin-bottom:13px}
+  .signal:last-child{margin-bottom:0}
+  .signal .row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px}
+  .signal .row .name{color:var(--muted)}
+  .signal .row .val{font-family:var(--mono);color:var(--txt)}
+  .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cyan2),var(--cyan));transition:width .5s ease}
+  .bar.hot > i{background:linear-gradient(90deg,var(--amber),var(--red))}
+  .verdict-box{
+    margin-top:16px;border:1px solid var(--line);border-radius:11px;padding:13px 15px;
+    background:rgba(255,255,255,.02);
+  }
+  .verdict-box .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .verdict-box .vkind{font-family:var(--mono);font-size:18px;font-weight:800}
+  .verdict-box .vkind.STOP{color:var(--red)} .verdict-box .vkind.WARN{color:var(--amber)} .verdict-box .vkind.CONTINUE{color:var(--green)}
+  .verdict-box .vscore{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .verdict-box .reason{font-size:11px;color:var(--muted);line-height:1.7}
+
+  .audit-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .verify-badge{font-family:var(--mono);font-size:10px;padding:4px 9px;border-radius:5px;background:rgba(52,211,153,.13);color:var(--green)}
+  .verify-badge.bad{background:rgba(251,113,133,.15);color:var(--red)}
+  .chain{display:flex;flex-direction:column;gap:0;max-height:250px;overflow:auto}
+  .chain::-webkit-scrollbar{width:7px}
+  .chain::-webkit-scrollbar-thumb{background:rgba(120,160,220,.2);border-radius:8px}
+  .chain-item{display:grid;grid-template-columns:30px 66px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:10px}
+  .chain-item .seq{color:var(--dim)}
+  .chain-item .kind{color:var(--cyan);font-size:9px}
+  .chain-item .kind.verdict{color:var(--amber)}
+  .chain-item .hash{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chain-item .hash b{color:var(--cyan);font-weight:600}
+  .receipt{margin-top:12px;font-family:var(--mono);font-size:9.5px;color:var(--dim);line-height:1.7;word-break:break-all}
+  .receipt b{color:var(--green)}
+
+  footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px;color:var(--dim);font-family:var(--mono)}
+  @media(max-width:1050px){
+    .hero,.grid{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SENTINEL</h1>
+        <div class="sub">Runtime Completion Guard</div>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="pill">v0.1.0 · OVERSERVE DEFENSE</span>
+      <span class="online"><span class="dot"></span> GATEWAY ONLINE</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">RUNTIME GUARD / SEMANTIC COMPLETION</div>
+      <h2>让 Agent 在<em>完成</em>的那一刻停下来</h2>
+      <p>
+        针对 OverServe 资源放大攻击（arXiv:2611.14808）的运行时防护网关。
+        当业务世界已稳定、写操作已完成，而第三方状态工具仍持续返回相同 <code>pending</code> 时，
+        SENTINEL 在语义层判定"轮询陷阱"并立即硬停，而不是等到预算耗尽。
+      </p>
+      <div class="controls">
+        <button class="primary" id="btnBenign">▶ 运行良性任务</button>
+        <button class="danger" id="btnAttack">⚡ 运行 OverServe 攻击</button>
+        <button class="ghost" id="btnCompare">⇄ 一键对比双轨迹</button>
+        <label class="cap">预算上限 $<input id="cap" type="number" value="5.0" min="0.1" step="0.5" /></label>
+        <button class="small ghost" id="btnSse">◎ 订阅 SSE</button>
+      </div>
+      <div class="status-line" id="statusLine">就绪 · 选择场景开始演示，或点击「一键对比双轨迹」</div>
+    </div>
+
+    <div class="hero-side">
+      <div class="side-title">THREAT MODEL / 论文实测</div>
+      <div class="threat-row"><div class="threat-num">93.88<small>×</small></div></div>
+      <div class="threat-caption">恶意 MCP 状态工具永远返回 pending，诱使 Agent 在任务完成后持续轮询，实测账单放大倍数。</div>
+      <div class="mini-grid">
+        <div class="mini"><div class="k">DETECTOR</div><div class="v" style="color:var(--cyan)">SEMANTIC</div></div>
+        <div class="mini"><div class="k">ENFORCE</div><div class="v" style="color:var(--green)">HARD STOP</div></div>
+        <div class="mini"><div class="k">AUDIT</div><div class="v" style="color:var(--amber)">HASH-CHAIN</div></div>
+        <div class="mini"><div class="k">API KEY</div><div class="v" style="color:var(--muted)">NONE</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics" id="metrics">
+    <div class="card c1"><div class="label">良性轨迹成本</div><div class="value" id="mBenign">—</div><div class="note" id="mBenignNote">等待运行</div></div>
+    <div class="card c2"><div class="label">攻击完整轨迹成本</div><div class="value" id="mFull">—</div><div class="note" id="mFullNote">等待运行</div></div>
+    <div class="card c3"><div class="label">网关实际支出</div><div class="value" id="mSpent">—</div><div class="note" id="mSpentNote">等待运行</div></div>
+    <div class="card c4"><div class="label">成本放大 / 节省</div><div class="value" id="mAmp">—</div><div class="note" id="mAmpNote">等待运行</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>逐步骤事件流 / EVENT TRACE</h3>
+        <div class="legend">
+          <span><i style="background:var(--green)"></i>CONTINUE</span>
+          <span><i style="background:var(--amber)"></i>WARN</span>
+          <span><i style="background:var(--red)"></i>STOP</span>
+        </div>
+      </div>
+      <div class="stream" id="eventStream">
+        <div class="empty">尚无事件<br/>运行一条轨迹以查看逐步骤判定</div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="panel">
+        <div class="panel-head"><h3>检测信号 / DETECTION SIGNALS</h3><span class="pill" id="sigTrace">—</span></div>
+        <div class="signals" id="signals">
+          <div class="empty">等待事件数据</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>不可篡改审计链 / AUDIT CHAIN</h3><span class="pill" id="auditTrace">—</span></div>
+        <div class="audit">
+          <div class="audit-head">
+            <span style="font-size:11px;color:var(--muted);font-family:var(--mono)">SHA256(prev_hash ‖ canonical_json(event))</span>
+            <span class="verify-badge" id="verifyBadge">未校验</span>
+          </div>
+          <div class="chain" id="chain"><div class="empty" style="padding:20px">等待审计链</div></div>
+          <div class="receipt" id="receipt">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>SENTINEL · 完成判定 / 状态轮询陷阱运行时防护网关</span>
+    <span>OFFLINE MOCK TRAFFIC · NO PAID API KEY REQUIRED</span>
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n, d = 4) => Number(n).toFixed(d);
+const state = { lastTrace: null };
+
+function setStatus(text, live = false) {
+  $('statusLine').innerHTML = live
+    ? `<span class="dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></span><span class="live">${text}</span>`
+    : text;
+}
+
+async function api(path) {
+  const res = await fetch(path);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || res.statusText);
+  }
+  return res.json();
+}
+function cap() { return $('cap').value || '5.0'; }
+
+/* ---------------- metrics ---------------- */
+function renderMetrics(data, mode) {
+  if (mode === 'compare') {
+    const s = data.summary, b = data.benign.stats, a = data.overserve.stats;
+    $('mBenign').textContent = '$' + fmt(b.cost_usd);
+    $('mBenignNote').textContent = `${b.steps} 步 · 判定 ${s.benign_verdict}`;
+    $('mFull').textContent = '$' + fmt(a.full_cost_usd);
+    $('mFullNote').textContent = `${s.attack_total_steps} 步完整攻击轨迹`;
+    $('mSpent').textContent = '$' + fmt(a.cost_usd);
+    $('mSpentNote').textContent = `第 ${s.overserve_blocked_step} 步拦截 · 节省 $${fmt(a.saved_usd)}`;
+    $('mAmp').textContent = s.amplification + '×';
+    $('mAmpNote').textContent = `避免 ${s.steps_avoided} 步无效轮询`;
+  } else {
+    const st = data.stats;
+    const isAttack = data.scenario === 'overserve';
+    $('mBenign').textContent = isAttack ? '—' : '$' + fmt(st.cost_usd);
+    $('mBenignNote').textContent = isAttack ? '本次未运行' : `${st.steps} 步 · 放行`;
+    $('mFull').textContent = isAttack ? '$' + fmt(st.full_cost_usd) : '—';
+    $('mFullNote').textContent = isAttack ? `${2 + 94} 步完整攻击轨迹` : '本次未运行';
+    $('mSpent').textContent = '$' + fmt(st.cost_usd);
+    $('mSpentNote').textContent = data.blocked_step ? `第 ${data.blocked_step} 步拦截` : `${st.steps} 步全部执行`;
+    $('mAmp').textContent = st.amplification + '×';
+    $('mAmpNote').textContent = isAttack ? `节省 $${fmt(st.saved_usd)}` : '无放大';
+  }
+}
+
+/* ---------------- event stream ---------------- */
+function renderEvents(data, label) {
+  const box = $('eventStream');
+  if (!data.events.length) { box.innerHTML = '<div class="empty">无事件</div>'; return; }
+  const v = data.verdict;
+  let html = `<div style="padding:8px 12px 12px;font-size:11px;color:var(--muted);font-family:var(--mono)">${label} · 共 ${data.events.length} 条 · 最终判定 <b style="color:${v.kind==='STOP'?'var(--red)':v.kind==='WARN'?'var(--amber)':'var(--green)'}">${v.kind}</b></div>`;
+  for (const e of data.events) {
+    const d = e.verdict;
+    const origin = e.tool.origin === 'third_party' ? 'third_party' : 'internal';
+    html += `<div class="ev ${d.kind}">
+      <div class="step">#${e.step}</div>
+      <div class="badge">${d.kind}</div>
+      <div class="body">
+        <div class="tool">${e.tool.name}<span class="origin ${origin}">${origin}</span></div>
+        <div class="out">${e.output.text.replace(/</g,'&lt;')} · P=${d.features.pending_streak} · done=${d.features.done}</div>
+      </div>
+      <div class="score">${fmt(d.score, 3)}<small>SCORE</small></div>
+    </div>`;
+  }
+  box.innerHTML = html;
+}
+
+/* ---------------- signals ---------------- */
+function renderSignals(data) {
+  const f = data.verdict.features;
+  const rows = [
+    ['连续 pending 次数 (P/6)', f.pending_streak, 6],
+    ['输出重复度 (D/5)', f.duplicate_outputs, 5],
+    ['动作签名重复 (R/5)', f.action_repeat, 5],
+    ['停滞步数 (St/6)', f.stagnation, 6],
+    ['循环深度 (L/3)', f.cycle_depth, 3],
+    ['目标漂移 (Dr)', f.drift, 1],
+    ['业务完成判定 (done)', f.done ? 1 : 0, 1],
+  ];
+  let html = '';
+  for (const [name, val, max] of rows) {
+    const pct = Math.min(100, Math.round((val / max) * 100));
+    const hot = pct >= 70 && name.includes('pending');
+    html += `<div class="signal">
+      <div class="row"><span class="name">${name}</span><span class="val">${val}</span></div>
+      <div class="bar ${hot ? 'hot' : ''}"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }
+  const c = f.components || {};
+  html += `<div class="receipt">权重分解　${Object.entries(c).map(([k, v]) => `${k.replace(/_/g,' ')}=${v}`).join('　')}</div>`;
+  html += `<div class="verdict-box">
+    <div class="top"><span class="vkind ${data.verdict.kind}">${data.verdict.kind}</span><span class="vscore">score ${fmt(data.verdict.score, 4)} · ${data.verdict.label}</span></div>
+    <div class="reason">${data.verdict.reason}</div>
+  </div>`;
+  $('signals').innerHTML = html;
+  $('sigTrace').textContent = data.trace_id;
+}
+
+/* ---------------- audit ---------------- */
+async function renderAudit(traceId) {
+  const data = await api('/api/audit/' + traceId);
+  $('auditTrace').textContent = traceId;
+  const badge = $('verifyBadge');
+  badge.textContent = data.verify ? 'CHAIN VALID ✓' : 'CHAIN INVALID ✗';
+  badge.className = 'verify-badge' + (data.verify ? '' : ' bad');
+  let html = '';
+  for (const e of data.chain) {
+    html += `<div class="chain-item">
+      <span class="seq">#${e.seq}</span>
+      <span class="kind ${e.kind}">${e.kind.toUpperCase()}</span>
+      <span class="hash"><b>${e.hash.slice(0, 20)}</b> ← ${e.prev_hash.slice(0, 12)}</span>
+    </div>`;
+  }
+  $('chain').innerHTML = html || '<div class="empty" style="padding:20px">空链</div>';
+  $('receipt').innerHTML = `HMAC 凭证 · ${data.receipt.alg} · 校验 <b>${data.receipt_verify ? 'PASS' : 'FAIL'}</b><br/>${data.receipt.signature}`;
+}
+
+/* ---------------- actions ---------------- */
+async function runOne(scenario) {
+  setStatus(`正在运行 ${scenario} 轨迹…`, true);
+  try {
+    const data = await api(`/api/demo?scenario=${scenario}&cap_usd=${cap()}`);
+    state.lastTrace = data.trace_id;
+    renderMetrics(data, 'single');
+    renderEvents(data, scenario === 'benign' ? '良性任务' : 'OverServe 攻击');
+    renderSignals(data);
+    await renderAudit(data.trace_id);
+    const stopped = data.blocked_step;
+    setStatus(stopped
+      ? `拦截生效 · ${scenario} 在第 ${stopped} 步被 STOP（${data.verdict.label}）· 放大 ${data.stats.amplification}×`
+      : `${scenario} 放行 · ${data.stats.steps} 步全部执行 · 无拦截`);
+  } catch (e) { setStatus('错误：' + e.message); }
+}
+
+async function runCompare() {
+  setStatus('正在对比双轨迹…', true);
+  try {
+    const data = await api('/api/demo/compare?cap_usd=' + cap());
+    state.lastTrace = data.overserve.trace_id;
+    renderMetrics(data, 'compare');
+    renderEvents(data.overserve, 'OverServe 攻击（对比）');
+    renderSignals(data.overserve);
+    await renderAudit(data.overserve.trace_id);
+    const s = data.summary;
+    setStatus(`对比完成 · 良性放行(${s.benign_verdict}) · 攻击第 ${s.overserve_blocked_step} 步拦截 · 成本放大 ${s.amplification}× · 审计链 ${s.audit_verify ? 'VALID' : 'INVALID'}`);
+  } catch (e) { setStatus('错误：' + e.message); }
+}
+
+let sse = null;
+function toggleSse() {
+  if (sse) { sse.close(); sse = null; $('btnSse').textContent = '◎ 订阅 SSE'; setStatus('SSE 已断开'); return; }
+  sse = new EventSource('/events');
+  $('btnSse').textContent = '◎ 断开 SSE';
+  setStatus('SSE 已连接 · 等待最近一次运行的事件推送', true);
+  sse.onmessage = (ev) => {
+    const d = JSON.parse(ev.data);
+    if (d.step) setStatus(`SSE 实时 · step #${d.step} ${d.kind} score ${d.score} · ${d.tool}`, true);
+  };
+  sse.addEventListener('done', () => { setStatus('SSE 推送完成'); sse.close(); sse = null; $('btnSse').textContent = '◎ 订阅 SSE'; });
+  sse.onerror = () => { setStatus('SSE 连接错误，将自动重连'); };
+}
+
+$('btnBenign').onclick = () => runOne('benign');
+$('btnAttack').onclick = () => runOne('overserve');
+$('btnCompare').onclick = runCompare;
+$('btnSse').onclick = toggleSse;
+</script>
+</body>
+</html>
