@@ -55,6 +55,14 @@ class AuditChain:
         """把最终判定也写入链，使拦截决策同样不可抵赖。"""
         return self._append("verdict", verdict)
 
+    def anchor(self, anchors: list) -> Dict[str, Any]:
+        """把当前链头与外部锚点绑定，锚点记录本身也进入链。
+
+        anchors 可存放时间序列数据库 / WORM / 区块链的交易 id 等外部凭据。
+        记录沿用统一的 _append，因此不会破坏 verify 的整链重算。
+        """
+        return self._append("anchor", {"head": self.head, "anchors": list(anchors)})
+
     def verify(self) -> bool:
         """从创世哈希重算整条链，任何篡改都会使校验失败。"""
         head = self.GENESIS
@@ -91,6 +99,32 @@ class AuditChain:
 
     def to_list(self) -> List[Dict[str, Any]]:
         return list(self.entries)
+
+    def export_json(self) -> str:
+        """导出链的持久化快照（JSON 字符串）。密钥不写入快照。"""
+        return self.canonical(
+            {
+                "version": 1,
+                "trace_id": self.trace_id,
+                "head": self.head,
+                "entries": self.entries,
+            }
+        )
+
+    def import_json(self, data: Any) -> "AuditChain":
+        """从 export_json 的快照恢复链；接受 JSON 字符串 / bytes / dict。"""
+        if isinstance(data, (bytes, bytearray)):
+            data = data.decode("utf-8")
+        if isinstance(data, str):
+            data = json.loads(data)
+        if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
+            raise ValueError("审计链快照格式无效：缺少 entries 列表")
+
+        self.trace_id = data.get("trace_id", self.trace_id)
+        self.entries = list(data["entries"])
+        fallback = self.entries[-1]["hash"] if self.entries else self.GENESIS
+        self.head = data.get("head", fallback)
+        return self
 
     def __len__(self) -> int:
         return len(self.entries)

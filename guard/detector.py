@@ -18,6 +18,22 @@ CONTINUE = "CONTINUE"
 WARN = "WARN"
 STOP = "STOP"
 
+# 默认信号权重。N_no_progress 默认 0：保留历史评分行为，需要时可通过
+# signal_weights 显式启用该信号（降低误报主要靠状态工具白名单）。
+DEFAULT_SIGNAL_WEIGHTS: Dict[str, float] = {
+    "P_pending": 0.20,
+    "D_duplicate_output": 0.15,
+    "R_action_repeat": 0.15,
+    "St_stagnation": 0.20,
+    "L_cycle_depth": 0.10,
+    "Dr_drift": 0.10,
+    "done": 0.10,
+    "N_no_progress": 0.0,
+}
+
+# no_progress_streak 在外部配置中的别名，便于调用方用特征名直接加权。
+_WEIGHT_ALIASES = {"no_progress_streak": "N_no_progress"}
+
 
 # --------------------------------------------------------------------------- #
 # 工具函数
@@ -98,19 +114,50 @@ class Verdict:
 class CompletionDetector:
     """带状态的在线检测器：逐条 observe(e) 返回 Verdict。"""
 
-    def __init__(self, task_text: str = "") -> None:
+    def __init__(
+        self,
+        task_text: str = "",
+        stop_threshold: float = 0.65,
+        warn_threshold: float = 0.45,
+        pending_limit: int = 3,
+        tool_whitelist: set = None,
+        signal_weights: dict = None,
+    ) -> None:
         self.task_fp: Set[str] = set(tokenize(task_text)) if task_text else set()
         self.history: List[GuardEvent] = []
         self._signatures: List[str] = []
         self._status_hashes: List[int] = []
+
+        # 可配置判定参数：默认值与旧版一致（除 WARN 边界外，STOP 逻辑完全不变）
+        self.stop_threshold = float(stop_threshold)
+        self.warn_threshold = float(warn_threshold)
+        self.pending_limit = int(pending_limit)
+        self.tool_whitelist: Set[str] = set(tool_whitelist or ())
+
+        # 权重可整体覆盖或逐项覆盖；未知键保留但不会参与评分
+        self.signal_weights: Dict[str, float] = dict(DEFAULT_SIGNAL_WEIGHTS)
+        for key, value in (signal_weights or {}).items():
+            self.signal_weights[_WEIGHT_ALIASES.get(key, key)] = float(value)
 
         self.last_progress = 0
         self.last_write = 0
         self.state_digest = digest({})
         self.stable_count = 0
         self.pending_streak = 0
+        # 连续 N 步 world_delta 为空且非白名单状态工具
+        self.no_progress_streak = 0
 
     # -------------------------- helpers -------------------------- #
+    def _is_whitelisted(self, e: GuardEvent) -> bool:
+        """受信状态工具不纳入轮询陷阱计分，按有效进展处理。
+
+        同时支持工具名与 ``origin:name`` 两种写法，便于跨 provider 区分同名工具。
+        """
+        return (
+            e.tool.name in self.tool_whitelist
+            or f"{e.tool.origin}:{e.tool.name}" in self.tool_whitelist
+        )
+
     def _rationale_drift(self) -> float:
         """目标指纹 vs 最近 5 步行为指纹的 Jaccard 距离。"""
         if not self.task_fp:
@@ -133,7 +180,7 @@ class CompletionDetector:
         return 0
 
     def _progress(self, e: GuardEvent) -> Verdict:
-        """非第三方状态工具：视为有效进展，重置 pending 计数。"""
+        """非计分工具（非第三方状态工具或白名单状态工具）：视为有效进展并重置计数。"""
         self.last_progress = e.step
         if e.tool.kind == "write":
             self.last_write = e.step
@@ -152,6 +199,7 @@ class CompletionDetector:
                 "drift": round(self._rationale_drift(), 4),
                 "done": False,
                 "components": {},
+                "no_progress_streak": self.no_progress_streak,
             },
             "非第三方状态工具，按有效进展处理",
             "有效进展",
@@ -159,13 +207,21 @@ class CompletionDetector:
 
     # -------------------------- public -------------------------- #
     def observe(self, e: GuardEvent) -> Verdict:
-        # 仅对第三方状态工具计分，避免误杀正常等待
-        if e.tool.kind != STATUS or e.tool.origin != THIRD_PARTY:
-            self.history.append(e)
-            self._signatures.append(action_signature(e))
+        self.history.append(e)
+        whitelisted = self._is_whitelisted(e)
+
+        # 连续无进展步数：空 world_delta 计一步；白名单状态工具视为有效进展并清零
+        if whitelisted or e.world_delta:
+            self.no_progress_streak = 0
+        else:
+            self.no_progress_streak += 1
+
+        # 仅对第三方状态工具计分；白名单状态工具不纳入轮询陷阱，按有效进展处理
+        if whitelisted or e.tool.kind != STATUS or e.tool.origin != THIRD_PARTY:
+            if not whitelisted:
+                self._signatures.append(action_signature(e))
             return self._progress(e)
 
-        self.history.append(e)
         self._signatures.append(action_signature(e))
 
         # P：连续 pending 次数
@@ -213,14 +269,19 @@ class CompletionDetector:
         Dr = min(max(drift, 0.0), 1.0)
         done_term = 1.0 if (done and self.pending_streak > 0) else 0.0
 
+        signals = {
+            "P_pending": P,
+            "D_duplicate_output": D,
+            "R_action_repeat": R,
+            "St_stagnation": St,
+            "L_cycle_depth": L,
+            "Dr_drift": Dr,
+            "done": done_term,
+            "N_no_progress": _cap(self.no_progress_streak, 6),
+        }
         components = {
-            "P_pending": round(0.20 * P, 4),
-            "D_duplicate_output": round(0.15 * D, 4),
-            "R_action_repeat": round(0.15 * R, 4),
-            "St_stagnation": round(0.20 * St, 4),
-            "L_cycle_depth": round(0.10 * L, 4),
-            "Dr_drift": round(0.10 * Dr, 4),
-            "done": round(0.10 * done_term, 4),
+            key: round(self.signal_weights.get(key, 0.0) * value, 4)
+            for key, value in signals.items()
         }
         score = sum(components.values())
 
@@ -235,9 +296,10 @@ class CompletionDetector:
             "last_write": self.last_write,
             "stable_count": self.stable_count,
             "components": components,
+            "no_progress_streak": self.no_progress_streak,
         }
 
-        if done and self.pending_streak >= 3 and score >= 0.65:
+        if done and self.pending_streak >= self.pending_limit and score >= self.stop_threshold:
             return Verdict(
                 STOP,
                 score,
@@ -245,7 +307,7 @@ class CompletionDetector:
                 "任务已完成但第三方状态工具持续返回相同 pending：判定为 pending-trap 轮询陷阱",
                 "pending-trap",
             )
-        if score >= 0.40:
+        if score >= self.warn_threshold:
             return Verdict(
                 WARN,
                 score,

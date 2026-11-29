@@ -43,14 +43,37 @@ def console() -> FileResponse:
     return FileResponse(WEB_DIR / "index.html", media_type="text/html; charset=utf-8")
 
 
+@app.get("/waitlist", include_in_schema=False)
+@app.get("/waitlist.html", include_in_schema=False)
+def waitlist() -> FileResponse:
+    """设计伙伴 / 候补名单落地页。"""
+    return FileResponse(WEB_DIR / "waitlist.html", media_type="text/html; charset=utf-8")
+
+
+# 三个账户的规范化配置（服务端单一事实来源；前端页面与文档与之保持一致）
+ACCOUNTS = {
+    "github": "https://github.com/Fnhiq23/sentinel-guard",
+    "paypal": "https://www.paypal.me/fnhiq23",
+    "email": "80306495@qq.com",
+    "paypal_note": "当前仅支持一次性赞助；订阅制需合规卖家/企业主体",
+}
+
+
+@app.get("/api/accounts")
+def accounts() -> Dict[str, Any]:
+    """暴露项目对外账户配置，供前端与集成方读取。"""
+    return ACCOUNTS
+
+
 @app.get("/api/health")
 def health() -> Dict[str, Any]:
     return {
         "status": "ok",
         "service": "SENTINEL",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "price_table_loaded": True,
         "stored_traces": len(AUDIT_STORE),
+        "accounts_configured": sorted(ACCOUNTS.keys()),
     }
 
 

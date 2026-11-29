@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SENTINEL · 早期访问候补名单</title>
+<style>
+  :root{
+    --bg:#060a12; --bg2:#0a1020; --panel:rgba(16,24,40,.72);
+    --line:rgba(120,160,220,.14); --line2:rgba(120,160,220,.28);
+    --txt:#e6edf7; --muted:#8294b0; --dim:#5a6b85;
+    --cyan:#22d3ee; --cyan2:#0ea5b7; --green:#34d399; --amber:#fbbf24; --red:#fb7185;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:var(--sans)}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 480px at 10% -8%,rgba(34,211,238,.10),transparent 60%),
+      radial-gradient(760px 460px at 92% 2%,rgba(99,102,241,.10),transparent 62%),
+      linear-gradient(180deg,#070c16 0%,#050910 100%);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 26px 48px}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;height:74px;border-bottom:1px solid var(--line);margin-bottom:38px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .mark{
+    width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(145deg,rgba(34,211,238,.20),rgba(34,211,238,.04));
+    border:1px solid rgba(34,211,238,.4);box-shadow:0 0 26px rgba(34,211,238,.16),inset 0 0 14px rgba(34,211,238,.08);
+  }
+  .brand .mark svg{width:24px;height:24px}
+  .brand h1{font-size:20px;letter-spacing:.22em;margin:0;font-weight:800}
+  .brand .sub{font-size:10px;letter-spacing:.28em;color:var(--cyan);margin-top:2px;text-transform:uppercase}
+  .top-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+  .nav-link,.nav-btn{
+    font-family:var(--mono);font-size:11px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:.18s ease;
+  }
+  .nav-link{color:var(--muted);padding:6px 2px;border-bottom:1px solid transparent}
+  .nav-link:hover{color:var(--cyan);border-bottom-color:var(--cyan)}
+  .nav-btn{color:var(--txt);padding:8px 13px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.04)}
+  .nav-btn:hover{border-color:var(--cyan);box-shadow:0 6px 18px rgba(34,211,238,.12);transform:translateY(-1px)}
+  .nav-btn.hot{background:linear-gradient(135deg,#0e7490,#0891b2);border-color:#22d3ee;color:#fff}
+  .nav-btn svg{width:14px;height:14px;flex:0 0 auto}
+
+  /* ---------- shared ---------- */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(12px)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--cyan);margin-bottom:14px}
+  .section-head{margin:46px 0 20px}
+  .section-head h2{font-size:27px;margin:0 0 9px;font-weight:800;letter-spacing:-.01em}
+  .section-head p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.85;max-width:780px}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.3fr .9fr;gap:22px;align-items:stretch}
+  .hero-main,.hero-side{padding:32px;position:relative;overflow:hidden}
+  .hero-main::before,.hero-side::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(135deg,rgba(34,211,238,.05),transparent 45%);
+  }
+  .hero h1{font-size:38px;line-height:1.25;margin:0 0 16px;font-weight:800;letter-spacing:-.015em}
+  .hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px rgba(34,211,238,.35)}
+  .hero p{color:var(--muted);font-size:13.5px;line-height:1.9;margin:0 0 24px;max-width:650px}
+  .hero p code{font-family:var(--mono);color:#cfe0f5;font-size:12px}
+  .controls{display:flex;flex-wrap:wrap;gap:11px;align-items:center}
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    font-size:13px;font-weight:700;padding:11px 18px;border-radius:10px;
+    border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--txt);transition:.18s ease;
+  }
+  .cta:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 8px 24px rgba(34,211,238,.12)}
+  .cta.primary-cta{background:linear-gradient(135deg,#0e7490,#0891b2);border-color:#22d3ee;color:#fff;box-shadow:0 8px 26px rgba(8,145,178,.28)}
+  .status-line{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .status-line .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:8px}
+
+  .hero-side{display:flex;flex-direction:column;justify-content:center;gap:16px}
+  .side-title{font-size:11px;letter-spacing:.2em;color:var(--muted);font-family:var(--mono)}
+  .big-num{font-family:var(--mono);font-size:70px;font-weight:800;line-height:1;color:var(--red);text-shadow:0 0 34px rgba(251,113,133,.35)}
+  .big-num small{font-size:22px;color:var(--muted)}
+  .side-caption{font-size:12px;color:var(--muted);line-height:1.8}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mini{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .mini .k{font-size:10px;color:var(--dim);letter-spacing:.1em;font-family:var(--mono)}
+  .mini .v{font-family:var(--mono);font-size:16px;font-weight:700;margin-top:5px}
+
+  /* ---------- proof metrics ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{padding:18px 20px;position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--accent,var(--cyan)),transparent);opacity:.75}
+  .card .label{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .card .value{font-family:var(--mono);font-size:27px;font-weight:800;margin-top:10px;letter-spacing:-.02em}
+  .card .note{font-size:11px;color:var(--dim);margin-top:7px;font-family:var(--mono);line-height:1.6}
+  .card.c1{--accent:var(--red)} .card.c2{--accent:var(--amber)} .card.c3{--accent:var(--green)} .card.c4{--accent:var(--cyan)}
+  .source{margin:13px 0 0;font-size:11px;color:var(--dim);line-height:1.8}
+
+  /* ---------- values ---------- */
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .value-card{padding:22px}
+  .value-card .num{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-bottom:12px}
+  .value-card h3{margin:0 0 9px;font-size:15px;font-weight:800}
+  .value-card p{margin:0;font-size:12px;color:var(--muted);line-height:1.9}
+
+  /* ---------- pricing table ---------- */
+  .table-wrap{overflow:auto;padding:4px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
+  th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:600;background:rgba(255,255,255,.02)}
+  td{color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  td.plan{color:var(--txt);font-weight:700;font-size:13.5px}
+  td.price{font-family:var(--mono);font-size:17px;color:var(--txt);font-weight:800;white-space:nowrap}
+  td.price span{font-size:11px;color:var(--dim);font-weight:400}
+  .tag{font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:20px;margin-left:8px;background:rgba(34,211,238,.14);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+  .table-cta{font-size:11.5px;padding:8px 12px}
+  .fineprint{margin:14px 0 0;font-size:11px;color:var(--dim);line-height:1.85}
+  .fineprint b{color:var(--amber);font-weight:600}
+
+  /* ---------- waitlist form ---------- */
+  .form-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  .form-panel{padding:26px}
+  .form-panel h3{margin:0 0 6px;font-size:18px;font-weight:800}
+  .form-panel .intro{margin:0 0 20px;font-size:12px;color:var(--muted);line-height:1.8}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:.04em}
+  .field label i{color:var(--red);font-style:normal}
+  input,textarea,select{
+    width:100%;background:#0b1322;border:1px solid var(--line2);color:var(--txt);
+    border-radius:9px;padding:11px 12px;font-family:var(--sans);font-size:12.5px;outline:none;transition:.18s ease;
+  }
+  textarea{resize:vertical;min-height:104px;line-height:1.7}
+  input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.08)}
+  input::placeholder,textarea::placeholder{color:var(--dim)}
+  .submit-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+  .submit-row button{font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;padding:11px 18px;border-radius:10px;border:1px solid #22d3ee;color:#fff;background:linear-gradient(135deg,#0e7490,#0891b2);box-shadow:0 8px 26px rgba(8,145,178,.28);transition:.18s ease}
+  .submit-row button:hover{transform:translateY(-1px)}
+  .submit-row .fallback{font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--line2)}
+  .submit-row .fallback:hover{color:var(--cyan);border-color:var(--cyan)}
+  .notice{margin-top:16px;padding:13px 15px;border-radius:10px;border:1px solid rgba(251,191,36,.28);background:rgba(251,191,36,.05);font-size:11.5px;color:var(--amber);line-height:1.8}
+  .notice b{color:#fde68a}
+  .form-status{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--dim);min-height:18px;line-height:1.7}
+  .aside{display:flex;flex-direction:column;gap:16px}
+  .aside .panel{padding:22px}
+  .aside h3{font-size:14px;margin:0 0 12px}
+  .aside ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+  .aside li{font-size:12px;color:var(--muted);line-height:1.75;display:flex;gap:9px}
+  .aside li::before{content:"✓";color:var(--green);font-family:var(--mono);font-weight:800;flex:0 0 auto}
+  .aside .mail{font-family:var(--mono);font-size:13px;color:var(--cyan);text-decoration:none;word-break:break-all}
+  .aside .mail:hover{text-decoration:underline}
+
+  footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--dim);font-family:var(--mono)}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--cyan)}
+  @media(max-width:1050px){
+    .hero,.form-grid{grid-template-columns:1fr}
+    .metrics,.values{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:680px){
+    .metrics,.values,.fields{grid-template-columns:1fr}
+    .hero h1{font-size:30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SENTINEL</h1>
+        <div class="sub">Runtime Completion Guard</div>
+      </div>
+    </div>
+    <div class="top-meta">
+      <a class="nav-link" href="index.html">← 返回控制台</a>
+      <a class="nav-btn" href="https://github.com/Fnhiq23/sentinel-guard" target="_blank" rel="noopener" title="在 GitHub 查看源码">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.22.7.83.58C20.56 22.29 24 17.8 24 12.5 24 5.87 18.63.5 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="panel hero-main">
+      <div class="eyebrow">EARLY ACCESS / WAITLIST</div>
+      <h1>在 Agent <em>完成</em>的那一刻<br/>硬停无效账单</h1>
+      <p>
+        SENTINEL 是面向 Agent 运行时的<strong>完成判定 + 资源放大防护网关</strong>。
+        当业务写入已经完成、第三方状态工具却不断返回 <code>pending</code> 时，
+        它在语义层识别"轮询陷阱"并立即硬停——不是等预算烧完才停，而是在预算之内把每一分钱守住。
+        哈希链审计让每一次判定都可复核、可追溯。
+      </p>
+      <div class="controls">
+        <a class="cta primary-cta" href="#waitlist">申请加入候补名单 ↓</a>
+        <a class="cta" href="index.html">查看在线演示</a>
+        <a class="cta" href="mailto:80306495@qq.com?subject=SENTINEL%20Early%20Access%20Inquiry">直接联系 →</a>
+      </div>
+      <div class="status-line"><span class="dot"></span>第一批早期访问候补开放中 · 无需信用卡 · 开源自托管可立即使用</div>
+    </div>
+    <div class="panel hero-side">
+      <div class="side-title">MEASURED / OVERSERVE 攻击实测</div>
+      <div class="big-num">17.7<small>×</small></div>
+      <div class="side-caption">本地对比演示中，未防护攻击轨迹成本 <code>$0.8299</code>，网关在第 6 步硬停后实际支出 <code>$0.0469</code>，成本放大被阻止。</div>
+      <div class="mini-grid">
+        <div class="mini"><div class="k">BLOCK AT</div><div class="v" style="color:var(--red)">STEP 6</div></div>
+        <div class="mini"><div class="k">SAVED / RUN</div><div class="v" style="color:var(--green)">$0.783</div></div>
+        <div class="mini"><div class="k">POLLS AVOIDED</div><div class="v" style="color:var(--amber)">90 STEPS</div></div>
+        <div class="mini"><div class="k">API KEY</div><div class="v" style="color:var(--muted)">NONE</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">THREAT MODEL / 为什么需要完成判定</div>
+      <h2>预算硬停挡不住 OverServe</h2>
+      <p>恶意 MCP 状态工具在业务写入完成后，仍持续返回相同的 <code>pending</code>，诱使 Agent 相信任务未完成而无限轮询。预算只保证"不会破产"，却保证不了"没被坑钱"——损失直接落在你的 LLM 账单上。</p>
+    </div>
+    <div class="metrics">
+      <div class="panel card c1"><div class="label">论文实测放大上限</div><div class="value" style="color:var(--red)">93.88×</div><div class="note">arXiv:2611.14808 · 请求放大</div></div>
+      <div class="panel card c2"><div class="label">本地复现 / 被阻止放大</div><div class="value" style="color:var(--amber)">17.7×</div><div class="note">$0.8299 → $0.0469</div></div>
+      <div class="panel card c3"><div class="label">单次运行节省</div><div class="value" style="color:var(--green)">$0.783</div><div class="note">避免 90 步无效轮询</div></div>
+      <div class="panel card c4"><div class="label">拦截位置</div><div class="value">第 6 步</div><div class="note">判定 pending-trap · STOP</div></div>
+    </div>
+    <p class="source">数据来源：SENTINEL 内置 demo 对比脚本（未防护完整轨迹 vs 网关拦截后轨迹）；93.88× 为论文公开实测上限，两者口径不同，不应直接比较。</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">DESIGN PRINCIPLES</div>
+      <h2>把判定放在运行时</h2>
+      <p>不替换你的 Agent 框架，只在调用边界上多一层语义判定与审计。</p>
+    </div>
+    <div class="values">
+      <div class="panel value-card">
+        <div class="num">01 / COMPLETION</div>
+        <h3>语义完成判定</h3>
+        <p>结合业务写入完成信号、连续 pending、输出重复度、动作签名重复、停滞步数与循环深度，识别"看似仍在进行、实则已经完成"的陷阱。</p>
+      </div>
+      <div class="panel value-card">
+        <div class="num">02 / ENFORCE</div>
+        <h3>预算内硬停</h3>
+        <p>在预算耗尽之前就切断无效轮询。不是限制损失上限，而是不让损失发生——判定为 STOP 时立即终止轨迹并给出可读理由。</p>
+      </div>
+      <div class="panel value-card">
+        <div class="num">03 / AUDIT</div>
+        <h3>不可篡改审计链</h3>
+        <p>每一步事件以 SHA256(prev_hash ‖ canonical_json(event)) 串联，附 HMAC 凭证，判定结果可复核、可对账、可交付给安全与财务团队。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">PRICING / EARLY ACCESS</div>
+      <h2>定价表</h2>
+      <p>先开源自托管，再按托管额度与生产 SLA 收费。以下为早期访问候选方案，最终条款以邮件确认的报价为准。</p>
+    </div>
+    <div class="panel table-wrap">
+      <table>
+        <thead>
+          <tr><th>方案</th><th>价格</th><th>额度</th><th>核心能力</th><th>下一步</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="plan">Free · 自托管</td>
+            <td class="price">$0 <span>/ 永久</span></td>
+            <td>无限 trace</td>
+            <td>完整判定引擎 · 本地哈希链审计 · 离线 Mock，无需付费 Key</td>
+            <td><a class="cta table-cta" href="https://github.com/Fnhiq23/sentinel-guard" target="_blank" rel="noopener">查看源码</a></td>
+          </tr>
+          <tr>
+            <td class="plan">Growth<span class="tag">EARLY ACCESS</span></td>
+            <td class="price">$99 <span>/ 月</span></td>
+            <td>5 个 Agent · $300 预算/月</td>
+            <td>托管网关 · 托管审计链与凭证校验 · 邮件支持 · 规则库更新</td>
+            <td><a class="cta primary-cta table-cta" href="#waitlist">申请早期访问</a></td>
+          </tr>
+          <tr>
+            <td class="plan">Production</td>
+            <td class="price">$499 <span>/ 月</span></td>
+            <td>20 个 Agent · 独立预算池</td>
+            <td>专属规则 · 生产级 SLA 与故障响应 · 按需压测与集成支持</td>
+            <td><a class="cta table-cta" href="mailto:80306495@qq.com?subject=SENTINEL%20Production%20Plan%20Inquiry">联系商务</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">订阅制需企业主体（合同 / 发票 / 对公付款），早期访问阶段<b>当前仅支持一次性赞助，订阅制需企业主体</b>；个人与团队可通过 PayPal 一次性赞助支持开发：<a href="https://www.paypal.me/fnhiq23" target="_blank" rel="noopener" style="color:var(--cyan)">paypal.me/fnhiq23</a>。</p>
+  </section>
+
+  <section id="waitlist">
+    <div class="section-head">
+      <div class="eyebrow">WAITLIST / 申请早期访问</div>
+      <h2>留下你的负载场景</h2>
+      <p>告诉我们你的 Agent 规模与 LLM 账单量级，我们会按真实场景排序邀请，并优先为设计伙伴开通免费额度。</p>
+    </div>
+    <div class="form-grid">
+      <div class="panel form-panel">
+        <h3>候补名单表单</h3>
+        <p class="intro">填写后点击提交，将打开你的邮件客户端生成一封预填好的申请邮件。</p>
+        <form id="waitlistForm" action="mailto:80306495@qq.com" method="post" enctype="text/plain">
+          <div class="fields">
+            <div class="field">
+              <label for="name">姓名 <i>*</i></label>
+              <input id="name" name="name" type="text" required placeholder="你的称呼" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="email">邮箱 <i>*</i></label>
+              <input id="email" name="email" type="email" required placeholder="用于接收邀请" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="company">公司 / 团队</label>
+              <input id="company" name="company" type="text" placeholder="选填，个人开发者可留空" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="monthly_llm_bill">每月 LLM 账单（USD）</label>
+              <input id="monthly_llm_bill" name="monthly_llm_bill" type="number" min="0" step="1" placeholder="例如 1200" />
+            </div>
+            <div class="field full">
+              <label for="use_case">使用场景 <i>*</i></label>
+              <textarea id="use_case" name="use_case" required placeholder="例如：客服 Agent 使用第三方状态工具查询工单，任务完成后仍持续轮询；希望验证完成判定与预算保护。"></textarea>
+            </div>
+          </div>
+          <div class="submit-row">
+            <button type="submit">发送申请（打开邮件客户端） →</button>
+            <a class="fallback" href="mailto:80306495@qq.com?subject=SENTINEL%20Waitlist%20Application">邮件客户端未打开？点这里直接发送</a>
+          </div>
+          <div class="notice">
+            本页没有后端：表单将通过你的邮件客户端发送到 <b>80306495@qq.com</b>。提交前请确认已配置默认邮件客户端；如未自动打开，请使用上方直连链接。我们不会在其他站点保存这些信息。
+          </div>
+          <div class="form-status" id="formStatus" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="aside">
+        <div class="panel">
+          <h3>你会得到什么</h3>
+          <ul>
+            <li>早期访问资格与上线通知，按真实负载场景排序</li>
+            <li>设计伙伴可凭脱敏 trace 换取免费额度</li>
+            <li>开源自托管版本可立即使用，无需等待</li>
+            <li>可直接参与完成判定规则的边界讨论</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>其他联系渠道</h3>
+          <ul>
+            <li>GitHub 源码与 Issue：<a href="https://github.com/Fnhiq23/sentinel-guard" target="_blank" rel="noopener" style="color:var(--cyan)">Fnhiq23/sentinel-guard</a></li>
+            <li>一次性赞助（PayPal）：<a href="https://www.paypal.me/fnhiq23" target="_blank" rel="noopener" style="color:var(--cyan)">paypal.me/fnhiq23</a></li>
+          </ul>
+          <p style="font-size:11px;color:var(--muted);line-height:1.8;margin:14px 0 0">商务 / 设计伙伴 / 媒体联系：<a class="mail" href="mailto:80306495@qq.com">80306495@qq.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>SENTINEL · 完成判定 / 资源放大防护网关 · 早期访问</span>
+    <span><a href="index.html">控制台</a> · <a href="https://github.com/Fnhiq23/sentinel-guard" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:80306495@qq.com">80306495@qq.com</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const form = document.getElementById('waitlistForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const v = (name) => (document.getElementById(name).value || '').trim();
+    const payload = [
+      '姓名：' + v('name'),
+      '邮箱：' + v('email'),
+      '公司 / 团队：' + (v('company') || '未填写'),
+      '每月 LLM 账单（USD）：' + (v('monthly_llm_bill') || '未填写'),
+      '',
+      '使用场景：',
+      v('use_case')
+    ].join('\n');
+    const subject = '[SENTINEL Waitlist] ' + (v('company') || v('name'));
+    const href = 'mailto:80306495@qq.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(payload);
+    status.textContent = '正在打开邮件客户端…若没有反应，请使用上方「直接发送」链接。';
+    window.location.href = href;
+  });
+})();
+</script>
+</body>
+</html>
