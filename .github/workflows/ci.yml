@@ -30,9 +30,13 @@ jobs:
           pip install pytest
 
       - name: Run tests
-        run: pytest -q tests/
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q tests/
 
       - name: Health check (import + demo)
+        env:
+          PYTHONPATH: .
         run: |
           python -c "
           from guard.gateway import run_scenario
