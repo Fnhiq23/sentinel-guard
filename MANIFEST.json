@@ -1,9 +1,9 @@
 {
   "tool": "sentinel-watermark",
   "version": "1.0.0",
-  "generated_at": "2026-11-29T19:45:44+00:00",
+  "generated_at": "2026-11-30T00:07:02+00:00",
   "protocol": "SENTINEL-CREATIVE-2026-FNHIQ23",
-  "merkle_root": "4c4fec47caa247369401078bcefb1815fadc26de567338012abd0e1189428b34",
+  "merkle_root": "b960c5c1903fe4d68c9c93b658df3bde8f7b86f763a5c9ca7de6ca0e86c1366c",
   "file_count": 62,
   "files": [
     {
@@ -40,9 +40,9 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "file_id": "823b25b9630d50d7",
-      "size": 1396,
-      "sha256": "ae924280422694ca10f892e68f42971984389f33ce73414cf9e362a798880441",
+      "file_id": "82f9b3519463f4d9",
+      "size": 1532,
+      "sha256": "cea14279087cdf707d22e949f418d435b342390dc125b9dd017f9e188ee997c5",
       "license": "MIT",
       "watermarked": true
     },
@@ -56,25 +56,25 @@
     },
     {
       "path": "README.md",
-      "file_id": "69f897c5f45930c9",
-      "size": 6767,
-      "sha256": "9ce5fecfbec562b6d5189755d4230745bb758685de390be497bd02e822d34aed",
+      "file_id": "f0958f2fdd85d05a",
+      "size": 10781,
+      "sha256": "c92263d75fd4702c56f47a835ab83aa85b025f1ec2c1219ad9ad38423fe1b6db",
       "license": "MIT",
       "watermarked": true
     },
     {
       "path": "SECURITY.md",
-      "file_id": "e8fe255641e949e1",
-      "size": 1456,
-      "sha256": "b092a399717e35c213529a3bb7ef607ebaa7478d5173ddc69f5f1ee6abb3f550",
+      "file_id": "7c9a74eab20c5f2c",
+      "size": 1586,
+      "sha256": "faf0fcbc2acde7928a5499493ea7e41fac80bf20ebd7247572b1756a95fb106c",
       "license": "MIT",
       "watermarked": true
     },
     {
       "path": "app.py",
-      "file_id": "538a60b5a2340dae",
+      "file_id": "ad4141cea6bb7b17",
       "size": 13110,
-      "sha256": "648d670bc092f62bdf6a2aa8fa40b0a695079a05eb0d7b40ebe33e960b5428d5",
+      "sha256": "c44acaf42fd90c485c5a03b00686a76d902203126d82e1b8fde4667d69dd3786",
       "license": "MIT",
       "watermarked": true
     },
@@ -136,9 +136,9 @@
     },
     {
       "path": "docs/infrastructure/CTS-SPEC.md",
-      "file_id": "d500d21e802595b0",
+      "file_id": "d5659766a5abfd1c",
       "size": 9297,
-      "sha256": "4019df6174c7fd2056b3e39e8b49bb1c92841319ddb806b2a0135057abb9702a",
+      "sha256": "58e5762ac02fd968e9a6bd8921136fe874a313242c905bbf6570fca5f7d4e38a",
       "license": "MIT",
       "watermarked": true
     },
@@ -152,9 +152,9 @@
     },
     {
       "path": "docs/infrastructure/STRATEGY.md",
-      "file_id": "d1d1d193c96ceaae",
-      "size": 5365,
-      "sha256": "03e9bb64a9877134f8d43a11c8516f9fb638206d977619b6c0d1a35a1bdc4535",
+      "file_id": "7dd6df4d0b8e3d5b",
+      "size": 5914,
+      "sha256": "396fd96f78be2f36bee844eed472835f61859b43b50c8ea7043caf1676afcef0",
       "license": "MIT",
       "watermarked": true
     },
@@ -168,9 +168,9 @@
     },
     {
       "path": "docs/ip/IP-STRATEGY.md",
-      "file_id": "9c7726467c2494c4",
-      "size": 6791,
-      "sha256": "d054cf47db2b670e5a189dfa179bf5ba68cb6edd290a1421fdbd6ad16b56dd3e",
+      "file_id": "7ddf4a2333fdbd56",
+      "size": 7190,
+      "sha256": "32f0e2f26ebbefab50e0b9a53b10a4313d95572c96c1e75a15587a6b7210e3b9",
       "license": "MIT",
       "watermarked": true
     },
@@ -472,9 +472,9 @@
     },
     {
       "path": "web/index.html",
-      "file_id": "04c0d6f97b46ca89",
+      "file_id": "d7da059f1fcad963",
       "size": 34794,
-      "sha256": "065877432bdd1b60f9b816a9fee6b7bded3b47404538a0ddd4fd3de5ccf9ec29",
+      "sha256": "86bce50c7c55a86d2eeb1389f0fa62166173ddb430b4864a0328f2fd49856c7b",
       "license": "MIT",
       "watermarked": true
     },
@@ -496,9 +496,9 @@
     },
     {
       "path": "立项书.md",
-      "file_id": "7500ee7a38f5a405",
-      "size": 11175,
-      "sha256": "bcceeb37826f6957aea07732c86da706d62cb30bab82d9daf2a9f85882c1300e",
+      "file_id": "b7e33def3afe7dde",
+      "size": 11566,
+      "sha256": "651f2c5ad3b3b7b32ab39a9fb01536a94e0e71ca76659b5f10ffde0b35d5ff84",
       "license": "MIT",
       "watermarked": true
     }

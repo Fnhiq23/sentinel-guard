@@ -2,13 +2,15 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: d1d1d193c96ceaae
+File-ID: 7dd6df4d0b8e3d5b
 -->
 
 # 从产品到默认基础设施
 
 > SENTINEL 战略文档 v0.1 · 2026-11-30 · <https://github.com/Fnhiq23/sentinel-guard>
 > 立场：SENTINEL 目前是一个**单点 guard**，不是基础设施。本文讨论差距与路径，不美化现状。
+>
+> **阅读提示（后补，2026-11-30）**：本文是**作出「升维为基础设施」决策时的战略快照**，下文表格中的「SENTINEL 现状（v0.2.0）」指的是写作当时的状态，并非当前状态。此后 CTS v0.1 协议、SDK、5 个框架 adapter 已落地，项目版本已到 **v0.4.0**。当前真实状态以仓库根目录 [`README.md`](../../README.md) 为准，协议细节以 [`CTS-SPEC.md`](CTS-SPEC.md) 为准。保留本文原文是为了呈现第一性原理的决策推导过程，不改写历史论证。
 
 ## 1. 第一性原理：基础设施的五个基因
 

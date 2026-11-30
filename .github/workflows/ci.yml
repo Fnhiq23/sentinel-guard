@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: 823b25b9630d50d7
+# File-ID: 82f9b3519463f4d9
 
 name: CI
 
@@ -38,6 +38,11 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m pytest -q tests/
+
+      - name: Verify provenance watermarks
+        env:
+          PYTHONPATH: .
+        run: python -m tools.watermark verify --root .
 
       - name: Health check (import + demo)
         env:

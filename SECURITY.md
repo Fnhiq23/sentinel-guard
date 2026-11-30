@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: e8fe255641e949e1
+File-ID: 7c9a74eab20c5f2c
 -->
 
 # 安全政策
@@ -20,7 +20,7 @@ File-ID: e8fe255641e949e1
 
 | 版本 | 是否维护 |
 |---|---|
-| main (0.1.x) | ✅  actively maintained |
+| main (0.4.x) | ✅  actively maintained |
 
 ## 威胁模型说明
 
@@ -33,4 +33,4 @@ SENTINEL 是**防护层**，不是安全边界本身。当前版本针对的是*
 ## 已知限制
 
 - 判定基于语义信号启发式，非形式化证明；对抗性攻击者若刻意规避特定信号，可能降低检出率。
-- 当前 `MockProvider` 仅用于演示；真实 provider 适配需自行实现Usage计费对齐。
+- 演示用 `MockProvider` 内置两条脚本化轨迹，不代表真实负载；真实接入需配置 `guard/real_providers.py` 的 OpenAI 兼容 / LiteLLM 端点，并校准 `guard/prices.json` 的定价与实际账单一致。

@@ -2,12 +2,12 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 9c7726467c2494c4
+File-ID: 7ddf4a2333fdbd56
 -->
 
 # SENTINEL 知识产权战略
 
-> 版本 v0.1（战略草案）· 2026-11-30 · 当前版本 v0.3.0
+> 版本 v0.1（战略草案）· 2026-11-30 · 当前项目版本 v0.4.0
 > 项目：<https://github.com/Fnhiq23/sentinel-guard> · 发起方：Fnhiq23（<https://github.com/Fnhiq23>）· 联系：80306495@qq.com
 > 立场声明：本文是战略草案，不是法律意见。文中所有"注册/申请/捐赠/基金会"均为**意向或规划**，截至本文**均未发生**。不虚构任何既成法律事实。
 
@@ -31,19 +31,19 @@ File-ID: 9c7726467c2494c4
 | 资产 | 保护手段 | 当前状态（诚实） |
 |---|---|---|
 | CTS v0.1 协议文本 | CC-BY 4.0，要求署名 "Completion Truthiness Semantics (CTS) v0.1, Fnhiq23" | 已声明；规范全文见 `docs/infrastructure/CTS-SPEC.md` |
-| 参考实现源码（`guard/`、`cts/`、`app.py`） | MIT + 每文件 SPDX 头；文件级版权随文件走 | 已声明（LICENSE 存在），SPDX 头待补全 |
+| 参考实现源码（`guard/`、`cts/`、`app.py`） | MIT + 每文件 SPDX 头；文件级版权随文件走 | ✅ 已完成：LICENSE + 全仓 62 文件均带 SPDX 头（CI 校验） |
 | 检测算法（7 信号加权、simhash、Jaccard 漂移、阈值 0.65） | 以论文/RFC 形式防御性公开，建立先发证据 | 已公开于 README / RFC，未申请专利 |
 | 审计报告格式（SHA256 hash-chain + HMAC 凭证） | MIT 版权 + 规范中固定为开放可验证格式 | 已声明；格式在 CTS-SPEC 第 6 节 |
 | 品牌名 SENTINEL / CTS | 商标（拟 NICE 9/42/45）；不随 MIT 转让 | 未注册，仅 GitHub 名称锁定 |
 | 文档、RFC、治理章程、战略文档 | CC-BY 4.0 或 MIT，按载体标注 | 已声明，随仓库发布 |
-| 在线演示与协议页 | 网页署名 + 零宽水印（适用边界见 §3） | 已上线，水印待添加 |
+| 在线演示与协议页 | 网页署名 + 零宽水印（适用边界见 §3） | ✅ 已上线；Markdown/HTML 已具备零宽水印能力（`tools/watermark.py --embed-tag`，默认关闭） |
 
 ## 3. 水印与溯源：如何构成"可证明的优先权"
 
 优先权不是靠一句"我先做的"，而是靠**多源、可交叉验证的时间证据链**：
 
 1. **SPDX 头 + REUSE 3.3（2026-10 复核）**：SPDX 是 ISO/IEC 5962:2021 认可的机器可读版权表达。核心原则是"**版权随文件走**"——每个源文件带 `SPDX-FileCopyrightText` 与 `SPDX-License-Identifier`；`LICENSES/` 目录存放各许可证全文；无法嵌注释的文件用 `.license` 旁车文件或 `REUSE.toml` 批量声明；CI 用 `reuse lint` 校验。参考：<https://reuse.software/spec/>、<https://spdx.dev/>。
-2. **MANIFEST.sha256 + merkle root（规划中）**：对全仓库文件生成清单并计算 merkle root，把"某一时刻整棵代码树的摘要"压缩成单一哈希；该哈希可对外发布锚定，用于证明某版本在此前已存在。
+2. **MANIFEST.json + merkle root（✅ 已实现）**：`tools/watermark.py` 已对全仓 62 文件生成清单（`MANIFEST.json`）并计算 merkle root，把"某一时刻整棵代码树的摘要"压缩成单一哈希；CI 每次提交校验水印完整性，API `/api/ip/watermark` 对外暴露 root。下一步是把 root 发布到第三方时间戳或 commit message 完成外部锚定。
 3. **git 时间戳**：commit 历史提供逐次提交时间线；配合 GitHub 公开仓库与第三方时间戳服务（如 <https://opentimestamps.org/>）做外部锚定，降低"事后倒签"风险。
 
 三者叠加：SPDX 证明"每个文件归谁、按什么许可"，merkle root 证明"整棵树在某时刻的内容"，git 时间戳证明"什么时候存在"。**隐蔽水印（零宽字符）只用于文档/网页**：在 HTML 与 Markdown 中嵌入不可见字符序列标记来源，便于发现洗稿；**不得污染代码**——零宽字符会破坏 Python 语法、破坏字节级哈希与 SPDX 解析，且违反 REUSE 的机器可读原则。
@@ -70,6 +70,6 @@ File-ID: 9c7726467c2494c4
 2. **第 3 周**：CI 增加 `reuse lint` 校验，PR 必须通过。
 3. **第 4–6 周**：对 SENTINEL / CTS 做 NICE 9、42、45 商标检索（WIPO:<https://www.wipo.int/classifications/nice/en/>），形成检索报告；**不提交注册申请，除非有预算与主体方案**。
 4. **第 7–8 周**：收集所有历史贡献者 DCO 签名；企业贡献者补 CLA。
-5. **第 9–10 周**：生成 `MANIFEST.sha256` 与 merkle root，对外发布锚定。
+5. **第 9–10 周**：✅ 已提前完成——`tools/watermark.py` 已生成 `MANIFEST.json` 与 merkle root（62 文件，CI 校验）。剩余：把 root 对外发布到第三方时间戳 / commit message 完成外部锚定。
 6. **第 11–12 周**：发布 `PATENT-PLEDGE.md` 英文草案征询意见；启动防御性专利公开（仅公开，不申请）。
 7. **第 13 周**：复查全部"已声明/待注册"状态，更新本文件，删除任何过期表述。

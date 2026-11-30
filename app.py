@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: 538a60b5a2340dae
+# File-ID: ad4141cea6bb7b17
 
 """SENTINEL FastAPI 服务：完成判定 + 资源放大防护网关的演示控制台。"""
 from __future__ import annotations
@@ -24,7 +24,7 @@ WEB_DIR = BASE_DIR / "web"
 app = FastAPI(
     title="SENTINEL Guard",
     description="Agent 运行时完成判定 / 资源放大防护网关",
-    version="0.1.0",
+    version="0.4.0",
 )
 
 # 内存态：审计链仓库 + 最近一次运行的事件（供 SSE 推送）
