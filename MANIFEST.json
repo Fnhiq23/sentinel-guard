@@ -1,9 +1,9 @@
 {
   "tool": "sentinel-watermark",
   "version": "1.0.0",
-  "generated_at": "2026-11-30T00:09:19+00:00",
+  "generated_at": "2026-11-30T00:46:44+00:00",
   "protocol": "SENTINEL-CREATIVE-2026-FNHIQ23",
-  "merkle_root": "6d50143045205f40ff517660aa43a16eca74e6852bb3d853c0dd4ded6db00de6",
+  "merkle_root": "44cd0b262769a9b28ac7336e2ed5bc60165b57cd0d57bd7b5b0d00df445cf2e3",
   "file_count": 62,
   "files": [
     {
@@ -472,9 +472,9 @@
     },
     {
       "path": "web/index.html",
-      "file_id": "d7da059f1fcad963",
-      "size": 34794,
-      "sha256": "86bce50c7c55a86d2eeb1389f0fa62166173ddb430b4864a0328f2fd49856c7b",
+      "file_id": "52763e24864e5838",
+      "size": 39238,
+      "sha256": "c0a72f79d4145af49f1ff65508c0b9a417ec23d53ebb5a42baa1bd5cfddeda39",
       "license": "MIT",
       "watermarked": true
     },
