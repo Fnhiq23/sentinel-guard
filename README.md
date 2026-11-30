@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: f0958f2fdd85d05a
+File-ID: 737147f2a07ca3c1
 -->
 
 # SENTINEL（哨兵）
@@ -151,15 +151,16 @@ sentinel-guard/
 CTS 是框架无关的：核心是「把你的事件转成 `CTSEvent` → detector 判定 → 可选导出 OTel span」。
 
 ```python
-from cts import from_guard_event, emit
+from cts import emit
 from guard.detector import CompletionDetector
 
-event, verdict = emit("paperclip", raw_event, detector=CompletionDetector())
+# "guard" 是内置 adapter，直接吃 guard.providers.GuardEvent
+event, verdict = emit("guard", raw_event, detector=CompletionDetector())
 if verdict and verdict.kind == "STOP":
     halt_and_issue_receipt()
 ```
 
-`examples/` 提供 paperclip / CrewAI / AutoGen / LangGraph / MCP 五个 adapter 示例。接入成本通常是几行到几十行。
+接入自己的框架时，实现 `CTSAdapter` 的 `ingest()` 并注册即可——`examples/` 提供 paperclip / CrewAI / AutoGen / LangGraph / MCP 五个 adapter 示例（它们是**示例**，使用前需自行注册：`AdapterRegistry.register("paperclip", MyAdapter())`）。接入成本通常是几十行。
 
 ---
 

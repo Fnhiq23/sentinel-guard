@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: d42b06ee07309b3d
+# File-ID: 185824f55a641eb5
 
 """CTS 协议 SDK 离线测试：序列化 / 校验 / 转换 / OTel / Adapter / 无网络。
 
@@ -370,3 +370,17 @@ print("OK")
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == "OK"
+
+
+def test_readme_quickstart_contract():
+    """README 接入示例的契约：内置 guard adapter 能用 emit() 一行接入。"""
+    from cts import emit
+    from cts.adapter import list_adapters
+    from guard.detector import CompletionDetector
+    from guard.providers import MockProvider
+
+    assert "guard" in list_adapters(), "README 示例依赖内置 guard adapter"
+    raw = MockProvider().trajectory("overserve")[0]
+    event, verdict = emit("guard", raw, detector=CompletionDetector())
+    assert event is not None
+    assert verdict is not None and verdict.kind in ("CONTINUE", "WARN", "STOP")
