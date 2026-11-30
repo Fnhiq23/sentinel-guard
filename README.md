@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 737147f2a07ca3c1
+File-ID: 4ea2aa1a2b9958de
 -->
 
 # SENTINEL（哨兵）
@@ -100,7 +100,7 @@ curl "http://localhost:8000/api/health"                         # 健康检查
 
 ```
 sentinel-guard/
-├── app.py                      # FastAPI 服务、控制台路由、CTS/经济体 API
+├── app.py                      # FastAPI 服务、控制台路由、CTS/经济体/订阅 API
 ├── guard/                      # 核心防护内核
 │   ├── providers.py            # Provider 抽象 + MockProvider（benign/overserve 轨迹）
 │   ├── real_providers.py       # 真实 OpenAI 兼容 / LiteLLM 适配（离线优雅降级）
@@ -120,7 +120,7 @@ sentinel-guard/
 │   └── attestation.py          # HMAC 贡献证明 + SVG 徽章
 ├── tools/watermark.py          # SPDX 水印注入 + merkle 优先权证明
 ├── examples/                   # 5 个框架 adapter 示例（paperclip/crewai/autogen/langgraph/mcp）
-├── web/                        # index / protocol / waitlist / economy 四个页面
+├── web/                        # index / protocol / waitlist / economy / subscribe 五个页面
 ├── tests/                      # 64 个测试
 └── docs/                       # 规范、战略、IP、经济体、增长物料（见下方地图）
 ```
@@ -132,6 +132,7 @@ sentinel-guard/
 | 我想了解… | 去看 |
 |---|---|
 | 这是什么、怎么跑 | 本文件 |
+| 订阅托管版（PayPal / 手动续费） | [在线订阅页](https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ) |
 | 完成判定的技术 RFC | [`docs/RFC-completion-truthiness.md`](docs/RFC-completion-truthiness.md) |
 | CTS 开放协议规范 | [`docs/infrastructure/CTS-SPEC.md`](docs/infrastructure/CTS-SPEC.md) · [在线文档站](https://a76652e4e46f3005f.app.workbuddy.host/protocol?sharecode=GHCUDXGJQZ) |
 | 为什么要做成基础设施 | [`docs/infrastructure/STRATEGY.md`](docs/infrastructure/STRATEGY.md) |
@@ -184,7 +185,7 @@ if verdict and verdict.kind == "STOP":
 **未验证 / 进行中**：
 - **付费意愿**——这是最大的未知数。经济体目前处于 Phase 0（只记分，不分配），没有真实客户验证过「愿意为防浪费付钱」。
 - **协议采纳**——CTS 有了「形」，但能否成为事实标准取决于第二家实现、paperclip 社区 RFC 反馈、OTel GenAI 仓库引用。
-- **收款合规**——`paypal.me/fnhiq23` 当前仅适合一次性赞助；订阅制需合规卖家/企业主体。
+- **收款方式**——托管版通过 [订阅页](https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ) 走 `paypal.me/fnhiq23` 预设金额；大陆 PayPal 个人账户不支持自动扣款，采用**手动续费**（付款→邮件开通→到期提醒）。合同/发票/对公需企业主体或 MoR 平台。
 - **生产化**——演示用 mock 流量；真实 trace、误报率基准、性能压测尚未完成。
 
 > 这个项目是一个**已验证的楔子 + 完整的工程闭环**，不是一个成熟商业产品。距离「十亿级」还很远，那需要协议被采纳、有真实付费客户、形成数据飞轮——工程侧已备齐，采纳与商业化是接下来的胜负手。
@@ -194,8 +195,9 @@ if verdict and verdict.kind == "STOP":
 ## 联系与参与
 
 - **GitHub**：<https://github.com/Fnhiq23/sentinel-guard>（issue / PR / Discussion 都欢迎）
+- **托管版订阅**：<https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ> —— Growth $99/月、Production $499/月，年付省 2 个月；PayPal 付款 + 邮件开通 + 手动续费
 - **设计伙伴**：<mailto:80306495@qq.com> —— 提供真实负载 trace，换取免费额度与早期支持
-- **赞助**：<https://www.paypal.me/fnhiq23>（一次性；订阅制需企业主体）
+- **一次性赞助**：<https://www.paypal.me/fnhiq23>
 
 想做 adapter、报误报案例、提 RFC？先看 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 

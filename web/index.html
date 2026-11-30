@@ -3,7 +3,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 52763e24864e5838
+File-ID: 0b4b49703474cbe1
 -->
 
 <html lang="zh-CN">
@@ -283,6 +283,7 @@ File-ID: 52763e24864e5838
       <span class="pill">v0.4.0 · OVERSERVE DEFENSE</span>
       <span class="online"><span class="dot"></span> GATEWAY ONLINE</span>
       <a class="nav-link" href="#quickstart">自助接入</a>
+      <a class="nav-link" href="subscribe.html">订阅托管版</a>
       <a class="nav-btn" href="https://github.com/Fnhiq23/sentinel-guard" target="_blank" rel="noopener" title="在 GitHub 查看源码">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.22.7.83.58C20.56 22.29 24 17.8 24 12.5 24 5.87 18.63.5 12 .5Z"/></svg>
         GitHub
@@ -353,7 +354,7 @@ event, verdict = emit('guard', raw_event,
       </div>
     </div>
     <div class="qs-foot">
-      <b>接入不需要任何审批或申请</b>——代码 MIT 开源，clone 即用。上方 <code>guard</code> 是内置 adapter；paperclip / CrewAI / AutoGen / LangGraph / MCP 的接入示例见仓库 <code>examples/</code>，按 <code>CTSAdapter.ingest()</code> 实现后注册即可。下方「早期访问」仅指<b>托管版</b>（因收款合规暂需邮件确认），与开源接入无关。
+      <b>接入不需要任何审批或申请</b>——代码 MIT 开源，clone 即用。上方 <code>guard</code> 是内置 adapter；paperclip / CrewAI / AutoGen / LangGraph / MCP 的接入示例见仓库 <code>examples/</code>，按 <code>CTSAdapter.ingest()</code> 实现后注册即可。下方付费档仅指<b>托管版</b>（PayPal 订阅、手动续费），与开源接入无关。
     </div>
   </section>
 
@@ -404,7 +405,7 @@ event, verdict = emit('guard', raw_event,
     <div class="section-head">
       <div class="eyebrow">PRICING / SELF-SERVE FIRST</div>
       <h2>先自助接入，再谈托管</h2>
-      <p>开源自托管<b>完全免费、无需申请、立即可用</b>（见上方「5 分钟自助接入」）。下方的托管档位因收款主体合规要求，暂以邮件确认开通，不涉及你的技术接入权限——接入代码对所有人都开放。</p>
+      <p>开源自托管<b>完全免费、无需申请、立即可用</b>（见上方「5 分钟自助接入」）。托管档位通过 PayPal 订阅，大陆个人账户采用<b>预设金额 + 邮件开通 + 到期提醒续费</b>（非自动扣款，详见订阅页），与你的技术接入权限无关——接入代码对所有人都开放。</p>
     </div>
     <div class="tiers">
       <div class="tier free">
@@ -430,7 +431,7 @@ event, verdict = emit('guard', raw_event,
           <li>托管审计链与凭证校验</li>
           <li>邮件支持 · 规则库定期更新</li>
         </ul>
-        <a class="cta primary-cta" href="mailto:80306495@qq.com?subject=SENTINEL%20Growth%20Hosted%20Inquiry">托管版 · 邮件确认 →</a>
+        <a class="cta primary-cta" href="subscribe.html">订阅 Growth →</a>
       </div>
       <div class="tier prod">
         <div class="tname">PRODUCTION</div>
@@ -442,11 +443,11 @@ event, verdict = emit('guard', raw_event,
           <li>生产级 SLA 与故障响应</li>
           <li>专用通道 · 按需压测与集成支持</li>
         </ul>
-        <a class="cta" href="mailto:80306495@qq.com?subject=SENTINEL%20Production%20Plan%20Inquiry">联系商务 / 定制 →</a>
+        <a class="cta" href="subscribe.html">订阅 Production →</a>
       </div>
     </div>
     <p class="fineprint">
-      付费档位为早期访问候选方案，不代表已开通自动订阅。<b>当前仅支持一次性赞助，订阅制需企业主体</b>（合同、发票与对公流程），因此暂不开放自助订阅与自动续费。
+      托管版通过 <b>PayPal.me 预设金额付款 + 邮件开通 + 到期提醒续费</b>。中国大陆 PayPal 个人账户<b>不支持自动扣款</b>，因此为手动续费（你始终掌控，不会被自动扣款）；如需合同/发票/对公流程，需企业主体或 MoR 平台。详见 <a href="subscribe.html" style="color:var(--cyan)">订阅页</a>。
     </p>
 
     <div class="support">
@@ -458,7 +459,7 @@ event, verdict = emit('guard', raw_event,
           <a class="cta primary-cta" href="https://www.paypal.me/fnhiq23" target="_blank" rel="noopener">通过 PayPal 赞助 →</a>
           <span style="font-family:var(--mono);font-size:10px;color:var(--dim)">paypal.me/fnhiq23</span>
         </div>
-        <div class="note">说明：当前仅支持一次性赞助；订阅制需企业主体（合同 / 发票 / 对公付款），暂不开放自动续费。</div>
+        <div class="note">说明：托管版走 PayPal 订阅（手动续费）；一次性赞助可直接付款。合同 / 发票 / 对公需企业主体。</div>
       </div>
       <div class="support-card">
         <div class="k">DESIGN PARTNER / 招募中</div>

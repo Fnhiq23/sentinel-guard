@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: 1d094dda91e61ad5
+-->
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENTINEL · 订阅托管版</title>
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#161f30; --line:#223049; --line2:#2d3c56;
+    --txt:#e6edf7; --muted:#8b9bb4; --dim:#5f7391; --cyan:#22d3ee; --green:#34d399;
+    --amber:#fbbf24; --red:#f87171; --violet:#a78bfa; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:0 0 60px;background-image:radial-gradient(ellipse at 15% -10%,rgba(34,211,238,.08),transparent 45%),radial-gradient(ellipse at 85% 0%,rgba(167,139,250,.06),transparent 40%)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:34px}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:34px;height:34px;border:2px solid var(--cyan);border-radius:9px;display:grid;place-items:center;font-weight:800;color:var(--cyan);font-size:17px;box-shadow:0 0 16px rgba(34,211,238,.22)}
+  .brand h1{font-size:21px;letter-spacing:.4px}
+  .brand h1 span{color:var(--cyan)}
+  .nav{margin-top:14px;display:flex;gap:9px;flex-wrap:wrap}
+  .nav a{color:var(--muted);text-decoration:none;font-size:12px;padding:6px 11px;border:1px solid var(--line);border-radius:7px;transition:.2s}
+  .nav a:hover{color:var(--cyan);border-color:var(--cyan)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--cyan);margin-bottom:12px}
+  h2{font-size:27px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+  .lead{color:var(--muted);font-size:13.5px;line-height:1.9;max-width:720px}
+  .toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;margin:22px 0 8px;gap:4px}
+  .toggle button{font-family:var(--mono);font-size:12px;color:var(--muted);background:transparent;border:none;padding:8px 18px;border-radius:7px;cursor:pointer;transition:.2s}
+  .toggle button.active{background:rgba(34,211,238,.14);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(34,211,238,.35)}
+  .save{color:var(--green);font-size:10px;margin-left:6px}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+  .plan.featured{border-color:rgba(34,211,238,.45);background:linear-gradient(160deg,rgba(34,211,238,.07),var(--panel) 55%)}
+  .plan .ribbon{position:absolute;top:18px;right:16px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:4px 10px;border-radius:20px;background:rgba(34,211,238,.14);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+  .plan .pname{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--cyan);font-weight:700}
+  .plan .price{font-family:var(--mono);font-size:40px;font-weight:800;margin:14px 0 2px;letter-spacing:-.03em}
+  .plan .price span{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .plan .period-note{font-size:11px;color:var(--dim);font-family:var(--mono);min-height:18px}
+  .plan .desc{font-size:12px;color:var(--muted);line-height:1.8;margin:14px 0}
+  .plan ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px}
+  .plan li{font-size:12.5px;color:var(--txt);display:flex;gap:9px;align-items:flex-start;line-height:1.55}
+  .plan li::before{content:"✓";color:var(--green);font-family:var(--mono);font-weight:800;flex:0 0 auto}
+  .pay-btn{display:block;width:100%;text-align:center;text-decoration:none;font-family:var(--mono);font-size:13px;font-weight:700;color:#04121a;background:linear-gradient(135deg,#22d3ee,#67e8f9);padding:13px;border-radius:9px;transition:.2s;box-shadow:0 6px 20px rgba(34,211,238,.18)}
+  .pay-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .pay-btn .amt{opacity:.75;font-size:11px}
+  .mail-btn{display:block;width:100%;text-align:center;text-decoration:none;font-size:11px;color:var(--muted);border:1px solid var(--line2);padding:10px;border-radius:8px;margin-top:9px;transition:.2s}
+  .mail-btn:hover{color:var(--cyan);border-color:var(--cyan)}
+  .notice{background:linear-gradient(135deg,#2a2113,#191510);border:1px solid #4a3a1c;border-radius:12px;padding:18px 20px;margin-top:24px}
+  .notice h3{font-size:14px;color:var(--amber);margin-bottom:10px;font-family:var(--mono)}
+  .notice ul{margin:0;padding-left:18px}
+  .notice li{font-size:12px;color:#c9b98f;line-height:1.9;margin-bottom:4px}
+  .notice b{color:var(--amber)}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+  .flow-step{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px}
+  .flow-step .n{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-bottom:8px}
+  .flow-step h4{font-size:13px;margin-bottom:6px}
+  .flow-step p{font-size:11px;color:var(--muted);line-height:1.75}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:11px;text-align:center;line-height:1.9}
+  footer a{color:var(--muted);text-decoration:none}
+  @media(max-width:760px){.plans,.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">S</div>
+      <h1>SENTINEL <span>订阅托管版</span></h1>
+    </div>
+    <div class="nav">
+      <a href="index.html">← 控制台</a>
+      <a href="protocol.html">CTS 协议</a>
+      <a href="economy.html">经济体</a>
+      <a href="https://github.com/Fnhiq23/sentinel-guard" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <div class="eyebrow">SUBSCRIPTION / PAYPAL</div>
+  <h2>订阅托管网关，让 Agent 在任务完成时自动停下</h2>
+  <p class="lead">开源自托管完全免费（见控制台「5 分钟自助接入」）。托管版替你运维网关、托管审计链与凭证校验、定期更新检测规则库。选择档位与周期，直达 PayPal 付款，付款后一键发邮件开通。</p>
+
+  <div class="toggle">
+    <button id="btnMonthly" class="active" onclick="setCycle('monthly')">按月付</button>
+    <button id="btnYearly" onclick="setCycle('yearly')">按年付<span class="save">省 2 个月</span></button>
+  </div>
+
+  <div class="plans">
+    <div class="plan" id="planGrowth">
+      <div class="pname">GROWTH</div>
+      <div class="price" id="growthPrice">$99<span>/ 月</span></div>
+      <div class="period-note" id="growthNote">按月续费 · 可随时取消</div>
+      <div class="desc">面向小团队，托管网关 + 可观测面板。</div>
+      <ul>
+        <li>最多 5 个 Agent 接入</li>
+        <li>每月 $300 LLM 预算池</li>
+        <li>托管审计链与凭证校验</li>
+        <li>邮件支持 · 规则库定期更新</li>
+      </ul>
+      <a class="pay-btn" id="growthPay" href="https://www.paypal.me/fnhiq23/99USD" target="_blank" rel="noopener">
+        PayPal 付款 <span class="amt" id="growthAmt">$99</span> →
+      </a>
+      <a class="mail-btn" id="growthMail" href="mailto:80306495@qq.com">已付款？发邮件开通 →</a>
+    </div>
+
+    <div class="plan featured" id="planProd">
+      <div class="ribbon">PRODUCTION</div>
+      <div class="pname">PRODUCTION</div>
+      <div class="price" id="prodPrice">$499<span>/ 月</span></div>
+      <div class="period-note" id="prodNote">按月续费 · 可随时取消</div>
+      <div class="desc">面向生产环境，含 SLA 与定制规则。</div>
+      <ul>
+        <li>最多 20 个 Agent 接入</li>
+        <li>独立预算池与专属规则</li>
+        <li>生产级 SLA 与故障响应</li>
+        <li>专用通道 · 按需压测与集成支持</li>
+      </ul>
+      <a class="pay-btn" id="prodPay" href="https://www.paypal.me/fnhiq23/499USD" target="_blank" rel="noopener">
+        PayPal 付款 <span class="amt" id="prodAmt">$499</span> →
+      </a>
+      <a class="mail-btn" id="prodMail" href="mailto:80306495@qq.com">已付款？发邮件开通 →</a>
+    </div>
+  </div>
+
+  <div class="notice">
+    <h3>⚠ 关于订阅方式（请先看）</h3>
+    <ul>
+      <li><b>手动续费，非自动扣款</b>：中国大陆 PayPal 个人账户不支持自动续费订阅（Recurring Payments），因此当前做法是「按月/年付款链接 + 到期邮件提醒续费」，不会自动从你的 PayPal 扣款。</li>
+      <li><b>付款即开通</b>：通过 PayPal 付款后，点上方「发邮件开通」附上套餐与周期，我确认到账后手动开通并回复你访问凭证。</li>
+      <li><b>发票与合规</b>：个人账户无法开具企业发票；如需合同/发票/对公流程，需企业主体，届时可迁移到 MoR 平台（Creem/Paddle）。</li>
+      <li><b>数据安全</b>：你的 trace 与审计数据可自托管；托管版仅托管网关与面板，不碰你的 LLM API Key。</li>
+    </ul>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="n">01 / PAY</div>
+      <h4>PayPal 付款</h4>
+      <p>点上方付款按钮，PayPal.me 已预填金额，选择月付或年付。</p>
+    </div>
+    <div class="flow-step">
+      <div class="n">02 / ACTIVATE</div>
+      <h4>邮件开通</h4>
+      <p>付款后点「发邮件开通」，邮件已预填套餐与周期，我确认到账后开通。</p>
+    </div>
+    <div class="flow-step">
+      <div class="n">03 / RENEW</div>
+      <h4>到期续费</h4>
+      <p>到期前邮件提醒；续费走同一付款链接，不自动扣款，你始终掌控。</p>
+    </div>
+  </div>
+
+  <footer>
+    <div>SENTINEL · Agent 运行时完成判定与资源放大防护网关 · MIT 开源</div>
+    <div style="margin-top:6px"><a href="https://github.com/Fnhiq23/sentinel-guard">GitHub</a> · <a href="mailto:80306495@qq.com">80306495@qq.com</a> · <a href="https://www.paypal.me/fnhiq23">paypal.me/fnhiq23</a></div>
+  </footer>
+</div>
+
+<script>
+  const PLANS = {
+    growth: { monthly: 99, yearly: 990 },
+    prod:   { monthly: 499, yearly: 4990 }
+  };
+  const EMAIL = '80306495@qq.com';
+  let cycle = 'monthly';
+
+  function setCycle(c) {
+    cycle = c;
+    document.getElementById('btnMonthly').classList.toggle('active', c === 'monthly');
+    document.getElementById('btnYearly').classList.toggle('active', c === 'yearly');
+
+    const g = PLANS.growth[c], p = PLANS.prod[c];
+    const suffix = c === 'monthly' ? '/ 月' : '/ 年';
+    const note = c === 'monthly' ? '按月续费 · 可随时取消' : '按年付费 · 相当于 10 个月价格';
+
+    document.getElementById('growthPrice').innerHTML = '$' + g + '<span>' + suffix + '</span>';
+    document.getElementById('prodPrice').innerHTML = '$' + p + '<span>' + suffix + '</span>';
+    document.getElementById('growthNote').textContent = note;
+    document.getElementById('prodNote').textContent = note;
+    document.getElementById('growthAmt').textContent = '$' + g;
+    document.getElementById('prodAmt').textContent = '$' + p;
+
+    document.getElementById('growthPay').href = 'https://www.paypal.me/fnhiq23/' + g + 'USD';
+    document.getElementById('prodPay').href = 'https://www.paypal.me/fnhiq23/' + p + 'USD';
+
+    setMail('growthMail', 'Growth', g, c);
+    setMail('prodMail', 'Production', p, c);
+  }
+
+  function setMail(id, name, amount, c) {
+    const period = c === 'monthly' ? '月付' : '年付';
+    const subject = 'SENTINEL 订阅开通 - ' + name + ' ' + period;
+    const body = '你好，\n\n我已完成 PayPal 付款，申请开通 SENTINEL 托管版：\n\n'
+      + '套餐：' + name + '\n'
+      + '周期：' + period + '\n'
+      + '金额：$' + amount + '\n'
+      + 'PayPal 付款邮箱：【请填写你付款用的 PayPal 邮箱】\n'
+      + '期望接入的 Agent 数量：【请填写】\n\n'
+      + '请确认到账后回复开通凭证，谢谢。';
+    document.getElementById(id).href =
+      'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  setCycle('monthly');
+</script>
+</body>
+</html>

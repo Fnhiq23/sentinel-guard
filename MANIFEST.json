@@ -1,10 +1,10 @@
 {
   "tool": "sentinel-watermark",
   "version": "1.0.0",
-  "generated_at": "2026-11-30T00:46:44+00:00",
+  "generated_at": "2026-11-30T01:28:57+00:00",
   "protocol": "SENTINEL-CREATIVE-2026-FNHIQ23",
-  "merkle_root": "44cd0b262769a9b28ac7336e2ed5bc60165b57cd0d57bd7b5b0d00df445cf2e3",
-  "file_count": 62,
+  "merkle_root": "dab26b62817db0a76218d11716cc8656163bf8ca4d710d3a65a9bd2c4d0e5d0a",
+  "file_count": 63,
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -56,9 +56,9 @@
     },
     {
       "path": "README.md",
-      "file_id": "737147f2a07ca3c1",
-      "size": 11007,
-      "sha256": "8027f13b9c4670a762e6f3b7bc4cc07eed58a22f257d5800177bac3f3cba172f",
+      "file_id": "4ea2aa1a2b9958de",
+      "size": 11570,
+      "sha256": "572d3ac2ff00323abfa892651d7548c058d0a59f850944481c34dad2c98693f7",
       "license": "MIT",
       "watermarked": true
     },
@@ -72,9 +72,9 @@
     },
     {
       "path": "app.py",
-      "file_id": "ad4141cea6bb7b17",
-      "size": 13110,
-      "sha256": "c44acaf42fd90c485c5a03b00686a76d902203126d82e1b8fde4667d69dd3786",
+      "file_id": "14822a2e898cf379",
+      "size": 14487,
+      "sha256": "d5270e4e9e38ac2ada499fd8cededaa4ad19fcea3f84971280551bdd28b7d12d",
       "license": "MIT",
       "watermarked": true
     },
@@ -472,9 +472,9 @@
     },
     {
       "path": "web/index.html",
-      "file_id": "52763e24864e5838",
-      "size": 39238,
-      "sha256": "c0a72f79d4145af49f1ff65508c0b9a417ec23d53ebb5a42baa1bd5cfddeda39",
+      "file_id": "0b4b49703474cbe1",
+      "size": 39382,
+      "sha256": "cd131615c27dbaca0c4846aa6cd04934c70319d7419f3459462b6f439981b1ab",
       "license": "MIT",
       "watermarked": true
     },
@@ -487,10 +487,18 @@
       "watermarked": true
     },
     {
+      "path": "web/subscribe.html",
+      "file_id": "1d094dda91e61ad5",
+      "size": 12456,
+      "sha256": "afe60d79b72ca79b261a65a9d8a781666933b36aab9835b4a447899d72476e5a",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
       "path": "web/waitlist.html",
-      "file_id": "c63e31c848c93e50",
-      "size": 24557,
-      "sha256": "4bf077ea92cbedc7804b72e92292779f75368079cbc82258d4f22353982e83e7",
+      "file_id": "0c00bcf8d03c9add",
+      "size": 24497,
+      "sha256": "19321f52254cdcf8ebec1e62cb8d7290635a730f8e9943b3a2d5e3789c698362",
       "license": "MIT",
       "watermarked": true
     },

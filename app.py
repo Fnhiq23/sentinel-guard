@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: ad4141cea6bb7b17
+# File-ID: 14822a2e898cf379
 
 """SENTINEL FastAPI 服务：完成判定 + 资源放大防护网关的演示控制台。"""
 from __future__ import annotations
@@ -69,13 +69,46 @@ def economy_page() -> FileResponse:
     return FileResponse(WEB_DIR / "economy.html", media_type="text/html; charset=utf-8")
 
 
+@app.get("/subscribe", include_in_schema=False)
+@app.get("/subscribe.html", include_in_schema=False)
+def subscribe_page() -> FileResponse:
+    """托管版订阅收银台（PayPal.me 预设金额 + 手动续费）。"""
+    return FileResponse(WEB_DIR / "subscribe.html", media_type="text/html; charset=utf-8")
+
+
 # 三个账户的规范化配置（服务端单一事实来源；前端页面与文档与之保持一致）
 ACCOUNTS = {
     "github": "https://github.com/Fnhiq23/sentinel-guard",
     "paypal": "https://www.paypal.me/fnhiq23",
     "email": "80306495@qq.com",
-    "paypal_note": "当前仅支持一次性赞助；订阅制需合规卖家/企业主体",
+    "paypal_note": "订阅制采用 PayPal.me 预设金额 + 邮件开通 + 到期提醒续费（手动续费）；大陆个人账户不支持自动扣款",
 }
+
+
+# 订阅计划（服务端单一事实来源；订阅页 JS 与之一致）
+SUBSCRIPTION_PLANS = {
+    "growth": {
+        "name": "Growth", "monthly_usd": 99, "yearly_usd": 990,
+        "paypal_monthly": "https://www.paypal.me/fnhiq23/99USD",
+        "paypal_yearly": "https://www.paypal.me/fnhiq23/990USD",
+    },
+    "production": {
+        "name": "Production", "monthly_usd": 499, "yearly_usd": 4990,
+        "paypal_monthly": "https://www.paypal.me/fnhiq23/499USD",
+        "paypal_yearly": "https://www.paypal.me/fnhiq23/4990USD",
+    },
+}
+
+
+@app.get("/api/subscribe/config")
+def subscribe_config() -> Dict[str, Any]:
+    """暴露订阅计划配置，供订阅页与集成方读取。"""
+    return {
+        "plans": SUBSCRIPTION_PLANS,
+        "mode": "manual-renewal",
+        "renewal_note": "大陆 PayPal 个人账户不支持自动续费；按月/年付款链接 + 到期邮件提醒续费",
+        "activation": "付款后发邮件至 80306495@qq.com 确认到账并开通",
+    }
 
 
 @app.get("/api/accounts")
