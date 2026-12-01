@@ -3,7 +3,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 1d094dda91e61ad5
+File-ID: f2f9a7f265c3d777
 -->
 
 <html lang="zh-CN">
@@ -57,6 +57,17 @@ File-ID: 1d094dda91e61ad5
   .notice ul{margin:0;padding-left:18px}
   .notice li{font-size:12px;color:#c9b98f;line-height:1.9;margin-bottom:4px}
   .notice b{color:var(--amber)}
+  .pay-tabs{display:flex;gap:8px;margin:16px 0 4px}
+  .pay-tab{flex:1;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);background:var(--panel);border:1px solid var(--line2);padding:9px;border-radius:8px;cursor:pointer;transition:.2s}
+  .pay-tab.active{color:#04121a;background:linear-gradient(135deg,#34d399,#6ee7b7);border-color:#34d399}
+  .pay-pane{display:none}
+  .pay-pane.active{display:block}
+  .wx-box{background:#fff;border-radius:12px;padding:14px;text-align:center;margin-top:9px}
+  .wx-box img{width:190px;height:190px;image-rendering:auto;display:block;margin:0 auto;border-radius:6px}
+  .wx-box .hint{color:#334155;font-size:11px;margin-top:9px;line-height:1.7}
+  .wx-verify{font-family:var(--mono);font-size:10px;margin-top:8px;padding:6px 8px;border-radius:6px;word-break:break-all}
+  .wx-verify.ok{background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+  .wx-verify.warn{background:rgba(251,191,36,.10);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
   .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
   .flow-step{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px}
   .flow-step .n{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-bottom:8px}
@@ -82,9 +93,9 @@ File-ID: 1d094dda91e61ad5
     </div>
   </header>
 
-  <div class="eyebrow">SUBSCRIPTION / PAYPAL</div>
+  <div class="eyebrow">SUBSCRIPTION / WECHAT PAY + PAYPAL</div>
   <h2>订阅托管网关，让 Agent 在任务完成时自动停下</h2>
-  <p class="lead">开源自托管完全免费（见控制台「5 分钟自助接入」）。托管版替你运维网关、托管审计链与凭证校验、定期更新检测规则库。选择档位与周期，直达 PayPal 付款，付款后一键发邮件开通。</p>
+  <p class="lead">开源自托管完全免费（见控制台「5 分钟自助接入」）。托管版替你运维网关、托管审计链与凭证校验、定期更新检测规则库。国内用户可用<b style="color:var(--green)">微信扫码</b>，海外用 PayPal；付款后一键发邮件开通。收款码由服务端签名清单固定，可验真伪。</p>
 
   <div class="toggle">
     <button id="btnMonthly" class="active" onclick="setCycle('monthly')">按月付</button>
@@ -103,9 +114,22 @@ File-ID: 1d094dda91e61ad5
         <li>托管审计链与凭证校验</li>
         <li>邮件支持 · 规则库定期更新</li>
       </ul>
-      <a class="pay-btn" id="growthPay" href="https://www.paypal.me/fnhiq23/99USD" target="_blank" rel="noopener">
-        PayPal 付款 <span class="amt" id="growthAmt">$99</span> →
-      </a>
+      <div class="pay-tabs">
+        <button class="pay-tab active" onclick="setPay('growth','wechat')">微信扫码</button>
+        <button class="pay-tab" onclick="setPay('growth','paypal')">PayPal</button>
+      </div>
+      <div class="pay-pane active" id="growth-wx">
+        <div class="wx-box">
+          <img class="wx-qr" alt="微信收款码" src="/assets/wechat-receive.png" />
+          <div class="hint">微信扫码付款 <b id="growthWxAmt">¥720 / 月</b><br/>付款后点下方按钮发邮件开通</div>
+          <div class="wx-verify" id="growthVerify">校验收款码中…</div>
+        </div>
+      </div>
+      <div class="pay-pane" id="growth-pp">
+        <a class="pay-btn" id="growthPay" href="https://www.paypal.me/fnhiq23/99USD" target="_blank" rel="noopener">
+          PayPal 付款 <span class="amt" id="growthAmt">$99</span> →
+        </a>
+      </div>
       <a class="mail-btn" id="growthMail" href="mailto:80306495@qq.com">已付款？发邮件开通 →</a>
     </div>
 
@@ -121,9 +145,22 @@ File-ID: 1d094dda91e61ad5
         <li>生产级 SLA 与故障响应</li>
         <li>专用通道 · 按需压测与集成支持</li>
       </ul>
-      <a class="pay-btn" id="prodPay" href="https://www.paypal.me/fnhiq23/499USD" target="_blank" rel="noopener">
-        PayPal 付款 <span class="amt" id="prodAmt">$499</span> →
-      </a>
+      <div class="pay-tabs">
+        <button class="pay-tab active" onclick="setPay('prod','wechat')">微信扫码</button>
+        <button class="pay-tab" onclick="setPay('prod','paypal')">PayPal</button>
+      </div>
+      <div class="pay-pane active" id="prod-wx">
+        <div class="wx-box">
+          <img class="wx-qr" alt="微信收款码" src="/assets/wechat-receive.png" />
+          <div class="hint">微信扫码付款 <b id="prodWxAmt">¥3590 / 月</b><br/>付款后点下方按钮发邮件开通</div>
+          <div class="wx-verify" id="prodVerify">校验收款码中…</div>
+        </div>
+      </div>
+      <div class="pay-pane" id="prod-pp">
+        <a class="pay-btn" id="prodPay" href="https://www.paypal.me/fnhiq23/499USD" target="_blank" rel="noopener">
+          PayPal 付款 <span class="amt" id="prodAmt">$499</span> →
+        </a>
+      </div>
       <a class="mail-btn" id="prodMail" href="mailto:80306495@qq.com">已付款？发邮件开通 →</a>
     </div>
   </div>
@@ -131,8 +168,11 @@ File-ID: 1d094dda91e61ad5
   <div class="notice">
     <h3>⚠ 关于订阅方式（请先看）</h3>
     <ul>
-      <li><b>手动续费，非自动扣款</b>：中国大陆 PayPal 个人账户不支持自动续费订阅（Recurring Payments），因此当前做法是「按月/年付款链接 + 到期邮件提醒续费」，不会自动从你的 PayPal 扣款。</li>
-      <li><b>付款即开通</b>：通过 PayPal 付款后，点上方「发邮件开通」附上套餐与周期，我确认到账后手动开通并回复你访问凭证。</li>
+      <li><b>双通道付款</b>：国内用户可用微信扫码（人民币定价），海外用 PayPal（美元定价）。两者都由作者实名账户收取，付款后发邮件开通。</li>
+      <li><b>微信额度提示</b>：微信个人收款码单笔/单日存在额度限制（通常单日累计约 500 元起，视账号而定）。<b style="color:var(--amber)">Production 档（¥3590/月）可能无法一次扫完</b>——大额的推荐用 PayPal，或分次扫码并在邮件中说明；如不便请邮件联系。</li>
+      <li><b>收款码可验真</b>：页面上的微信收款码由服务端 Ed25519 签名清单固定 SHA256 指纹，并记入公开透明日志。得益于克隆者拿不到私钥，仿站若换成自己的码，指纹校验会失败——上方会显示校验状态。</li>
+      <li><b>手动续费，非自动扣款</b>：个人收款码与 PayPal.me 都不支持自动续费；做法是「付款 + 到期邮件提醒」，不自动扣款，你始终掌控。</li>
+      <li><b>付款即开通</b>：付款后点「发邮件开通」附上套餐、周期与付款渠道，我确认到账后手动开通并回复你访问凭证。</li>
       <li><b>发票与合规</b>：个人账户无法开具企业发票；如需合同/发票/对公流程，需企业主体，届时可迁移到 MoR 平台（Creem/Paddle）。</li>
       <li><b>数据安全</b>：你的 trace 与审计数据可自托管；托管版仅托管网关与面板，不碰你的 LLM API Key。</li>
     </ul>
@@ -141,8 +181,8 @@ File-ID: 1d094dda91e61ad5
   <div class="flow">
     <div class="flow-step">
       <div class="n">01 / PAY</div>
-      <h4>PayPal 付款</h4>
-      <p>点上方付款按钮，PayPal.me 已预填金额，选择月付或年付。</p>
+      <h4>扫码或 PayPal 付款</h4>
+      <p>微信扫码（人民币）或 PayPal（美元），按套餐与周期付款。</p>
     </div>
     <div class="flow-step">
       <div class="n">02 / ACTIVATE</div>
@@ -152,7 +192,7 @@ File-ID: 1d094dda91e61ad5
     <div class="flow-step">
       <div class="n">03 / RENEW</div>
       <h4>到期续费</h4>
-      <p>到期前邮件提醒；续费走同一付款链接，不自动扣款，你始终掌控。</p>
+      <p>到期前邮件提醒；续费走同一渠道，不自动扣款，你始终掌控。</p>
     </div>
   </div>
 
@@ -164,8 +204,8 @@ File-ID: 1d094dda91e61ad5
 
 <script>
   const PLANS = {
-    growth: { monthly: 99, yearly: 990 },
-    prod:   { monthly: 499, yearly: 4990 }
+    growth: { monthly: 99, yearly: 990, cnyMonthly: 720, cnyYearly: 7200 },
+    prod:   { monthly: 499, yearly: 4990, cnyMonthly: 3590, cnyYearly: 35900 }
   };
   const EMAIL = '80306495@qq.com';
   let cycle = 'monthly';
@@ -186,6 +226,9 @@ File-ID: 1d094dda91e61ad5
     document.getElementById('growthAmt').textContent = '$' + g;
     document.getElementById('prodAmt').textContent = '$' + p;
 
+    document.getElementById('growthWxAmt').textContent = '¥' + (c === 'monthly' ? g.cnyMonthly : g.cnyYearly) + suffix;
+    document.getElementById('prodWxAmt').textContent = '¥' + (c === 'monthly' ? p.cnyMonthly : p.cnyYearly) + suffix;
+
     document.getElementById('growthPay').href = 'https://www.paypal.me/fnhiq23/' + g + 'USD';
     document.getElementById('prodPay').href = 'https://www.paypal.me/fnhiq23/' + p + 'USD';
 
@@ -193,21 +236,70 @@ File-ID: 1d094dda91e61ad5
     setMail('prodMail', 'Production', p, c);
   }
 
+  function setPay(plan, method) {
+    ['growth','prod'].forEach(function(p){
+      ['wx','pp'].forEach(function(m){
+        var pane = document.getElementById(p+'-'+m);
+        if(pane) pane.classList.toggle('active', p===plan && m===(method==='wechat'?'wx':'pp'));
+      });
+    });
+    var tabs = document.querySelectorAll('#plan'+(plan==='growth'?'Growth':'Prod')+' .pay-tab');
+    tabs.forEach(function(t, i){
+      t.classList.toggle('active', (i===0 && method==='wechat') || (i===1 && method==='paypal'));
+    });
+  }
+
   function setMail(id, name, amount, c) {
     const period = c === 'monthly' ? '月付' : '年付';
     const subject = 'SENTINEL 订阅开通 - ' + name + ' ' + period;
-    const body = '你好，\n\n我已完成 PayPal 付款，申请开通 SENTINEL 托管版：\n\n'
+    const amtCNY = name === 'Growth'
+      ? (c === 'monthly' ? PLANS.growth.cnyMonthly : PLANS.growth.cnyYearly)
+      : (c === 'monthly' ? PLANS.prod.cnyMonthly : PLANS.prod.cnyYearly);
+    const body = '你好，\n\n我已完成付款，申请开通 SENTINEL 托管版：\n\n'
       + '套餐：' + name + '\n'
       + '周期：' + period + '\n'
-      + '金额：$' + amount + '\n'
-      + 'PayPal 付款邮箱：【请填写你付款用的 PayPal 邮箱】\n'
+      + '付款渠道：【微信扫码 / PayPal，请注明】\n'
+      + '金额：¥' + amtCNY + ' 或 $' + amount + '\n'
+      + '（微信付款请附付款截图或最后4位；PayPal 请填付款邮箱）\n'
       + '期望接入的 Agent 数量：【请填写】\n\n'
       + '请确认到账后回复开通凭证，谢谢。';
     document.getElementById(id).href =
       'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
+  // 收款码验真：拉取服务端签名清单，用 Web Crypto 校验图片 SHA256 与清单一致。
+  // 克隆者若把收款码换成自己的码，图片 hash 会与官方清单声明不符 -> 显示警告。
+  async function verifyPayCode() {
+    const targets = ['growthVerify','prodVerify'];
+    try {
+      const mf = await (await fetch('/api/pay/manifest')).json();
+      const declared = mf.payload && mf.payload.channels && mf.payload.channels.wechat
+        ? mf.payload.channels.wechat.asset_sha256 : '';
+      const img = document.querySelector('.wx-qr');
+      const resp = await fetch('/assets/wechat-receive.png');
+      const buf = await resp.arrayBuffer();
+      const digest = await crypto.subtle.digest('SHA-256', buf);
+      const hex = Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      const ok = declared && hex === declared;
+      const demo = mf.mode === 'demo';
+      targets.forEach(function(id){
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.className = 'wx-verify ' + (ok && !demo ? 'ok' : 'warn');
+        el.textContent = ok
+          ? (demo ? '✓ 图片指纹匹配 · 签名清单为演示模式（生产私钥未配置）'
+                  : '✓ 官方签名清单校验通过 · 指纹 ' + hex.slice(0,12) + '…')
+          : '⚠ 收款码指纹与官方清单不符，请从本站首页进入，谨防仿站换码';
+      });
+    } catch(e) {
+      targets.forEach(function(id){
+        var el=document.getElementById(id); if(el){ el.className='wx-verify warn'; el.textContent='⚠ 无法加载验真清单，请检查网络'; }
+      });
+    }
+  }
+
   setCycle('monthly');
+  verifyPayCode();
 </script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 15f298a68804e662
+File-ID: 74eb18ee60bb8ca7
 -->
 
 # SENTINEL（哨兵）
@@ -114,7 +114,9 @@ sentinel-guard/
 │   ├── rules.py                # [专有] 规则包：公开只有演示默认值，真实决策数据运行时注入
 │   ├── license.py              # [专有] 离线可验签的许可证门控（功能位/到期/防篡改）
 │   ├── decision.py             # [专有] 可插拔判定后端：Reference(演示) vs Production(license激活)
-│   └── transparency.py         # [专有] 透明日志：append-only Merkle + 签名checkpoint链 + 验真
+│   ├── transparency.py         # [专有] 透明日志：append-only Merkle + 签名checkpoint链 + 验真
+│   └── payment.py              # [专有] 微信收款码信任清单：签名固定SHA256 + 防仿站换码
+├── web/assets/                 # 收款码资源：干净二维码(去昵称/头像)，指纹由签名清单固定
 ├── cts/                        # CTS 开放协议 SDK（框架无关）
 │   ├── events.py               # 标准事件模型 + GuardEvent 适配 + schema 校验
 │   ├── otel.py                 # OTel span 映射 + OTLP/HTTP JSON 导出
@@ -127,7 +129,7 @@ sentinel-guard/
 ├── examples/                   # 5 个框架 adapter 示例（paperclip/crewai/autogen/langgraph/mcp）
 ├── web/                        # index / protocol / waitlist / economy / subscribe 五个页面
 ├── cts/schema/                 # CTS 官方 schema registry（JSON Schema + 签名清单 + 版本协商）
-├── tests/                      # 96 个测试
+├── tests/                      # 101 个测试
 ├── PROVENANCE-ANCHOR.json      # merkle root 优先权锚定载荷
 ├── PROVENANCE-ANCHOR.json.ots  # OpenTimestamps 时间戳证据
 ├── LICENSING.md                # 分层许可说明（开源/专有/商标）
@@ -141,7 +143,7 @@ sentinel-guard/
 | 我想了解… | 去看 |
 |---|---|
 | 这是什么、怎么跑 | 本文件 |
-| 订阅托管版（PayPal / 手动续费） | [在线订阅页](https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ) |
+| 订阅托管版（微信扫码 / PayPal / 手动续费） | [在线订阅页](https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ) |
 | 完成判定的技术 RFC | [`docs/RFC-completion-truthiness.md`](docs/RFC-completion-truthiness.md) |
 | CTS 开放协议规范 | [`docs/infrastructure/CTS-SPEC.md`](docs/infrastructure/CTS-SPEC.md) · [在线文档站](https://a76652e4e46f3005f.app.workbuddy.host/protocol?sharecode=GHCUDXGJQZ) |
 | 为什么要做成基础设施 | [`docs/infrastructure/STRATEGY.md`](docs/infrastructure/STRATEGY.md) |
@@ -197,7 +199,7 @@ if verdict and verdict.kind == "STOP":
 **未验证 / 进行中**：
 - **付费意愿**——这是最大的未知数。经济体目前处于 Phase 0（只记分，不分配），没有真实客户验证过「愿意为防浪费付钱」。
 - **协议采纳**——CTS 有了「形」，但能否成为事实标准取决于第二家实现、paperclip 社区 RFC 反馈、OTel GenAI 仓库引用。
-- **收款方式**——托管版通过 [订阅页](https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ) 走 `paypal.me/fnhiq23` 预设金额；大陆 PayPal 个人账户不支持自动扣款，采用**手动续费**（付款→邮件开通→到期提醒）。合同/发票/对公需企业主体或 MoR 平台。
+- **收款方式**——托管版通过 [订阅页](https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ) 支付：国内可用**微信扫码**（¥720/月起，大额推荐 PayPal），海外用 `paypal.me/fnhiq23`（$99/月起）。收款码由服务端 Ed25519 签名清单固定 SHA256 指纹并记入透明日志，前端校验防仿站换码；个人码有单日额度限制，规模化后迁商户号。两种渠道均为**手动续费**（付款→邮件开通→到期提醒），非自动扣款。合同/发票/对公需企业主体或 MoR 平台。注意：收款码是获客/信任锚点，**不是反克隆护城河**（克隆者可换码），详见 FUSION-ARCHITECTURE §0.5。
 - **生产化**——演示用 mock 流量；真实 trace、误报率基准、性能压测尚未完成。
 
 > 这个项目是一个**已验证的楔子 + 完整的工程闭环**，不是一个成熟商业产品。距离「十亿级」还很远，那需要协议被采纳、有真实付费客户、形成数据飞轮——工程侧已备齐，采纳与商业化是接下来的胜负手。
@@ -207,7 +209,7 @@ if verdict and verdict.kind == "STOP":
 ## 联系与参与
 
 - **GitHub**：<https://github.com/Fnhiq23/sentinel-guard>（issue / PR / Discussion 都欢迎）
-- **托管版订阅**：<https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ> —— Growth $99/月、Production $499/月，年付省 2 个月；PayPal 付款 + 邮件开通 + 手动续费
+- **托管版订阅**：<https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ> —— Growth $99/月（¥720）、Production $499/月（¥3590），年付省 2 个月；微信扫码 / PayPal 付款 + 邮件开通 + 手动续费
 - **设计伙伴**：<mailto:80306495@qq.com> —— 提供真实负载 trace，换取免费额度与早期支持
 - **一次性赞助**：<https://www.paypal.me/fnhiq23>
 

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: bc8a5c7959224008
+# File-ID: ccb6fd50328e1f26
 
 """SENTINEL FastAPI 服务：完成判定 + 资源放大防护网关的演示控制台。"""
 from __future__ import annotations
@@ -80,8 +80,11 @@ def subscribe_page() -> FileResponse:
 ACCOUNTS = {
     "github": "https://github.com/Fnhiq23/sentinel-guard",
     "paypal": "https://www.paypal.me/fnhiq23",
+    "wechat_pay": "/assets/wechat-receive.png",
+    "wechat_manifest": "/api/pay/manifest",
     "email": "80306495@qq.com",
     "paypal_note": "订阅制采用 PayPal.me 预设金额 + 邮件开通 + 到期提醒续费（手动续费）；大陆个人账户不支持自动扣款",
+    "wechat_note": "国内用户推荐微信扫码（人民币定价）；收款码由服务端签名清单固定 SHA256 指纹并记入透明日志，可验真伪，防仿站换码",
 }
 
 
@@ -89,11 +92,13 @@ ACCOUNTS = {
 SUBSCRIPTION_PLANS = {
     "growth": {
         "name": "Growth", "monthly_usd": 99, "yearly_usd": 990,
+        "monthly_cny": 720, "yearly_cny": 7200,
         "paypal_monthly": "https://www.paypal.me/fnhiq23/99USD",
         "paypal_yearly": "https://www.paypal.me/fnhiq23/990USD",
     },
     "production": {
         "name": "Production", "monthly_usd": 499, "yearly_usd": 4990,
+        "monthly_cny": 3590, "yearly_cny": 35900,
         "paypal_monthly": "https://www.paypal.me/fnhiq23/499USD",
         "paypal_yearly": "https://www.paypal.me/fnhiq23/4990USD",
     },
@@ -639,4 +644,54 @@ def cts_schema_negotiate(version: str = "") -> Dict[str, Any]:
         "accepted": accepted,
         "supported": reg.get("supported", []),
         "reason": "ok" if accepted else "版本不在官方支持列表（fork 协议将无法互操作）",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 支付信任锚点：静态收款码 + 签名清单 + 透明日志（实名收款不可被 clone 冒充）
+# --------------------------------------------------------------------------- #
+@app.get("/assets/wechat-receive.png", include_in_schema=False)
+def wechat_receive_asset() -> FileResponse:
+    """微信收款码图片（已裁剪，去昵称/头像）。清单中的 SHA256 固定其内容。"""
+    from guard.payment import WECHAT_ASSET
+
+    if not WECHAT_ASSET.exists():
+        raise HTTPException(status_code=404, detail="收款码资源缺失")
+    return FileResponse(WECHAT_ASSET, media_type="image/png")
+
+
+@app.get("/api/pay/manifest")
+def pay_manifest() -> Dict[str, Any]:
+    """服务端签名的支付清单：固定收款码指纹/价格/开通方式，签发记入透明日志。
+
+    克隆者可复制页面与图片，但无法用官方私钥签发清单——客户核对清单签名
+    与图片 SHA256 即可识别换码仿站。当前无私钥时为 demo 签名（验真端拒绝）。
+    """
+    from guard.payment import build_payment_manifest, check_asset_integrity
+
+    m = build_payment_manifest(_server_trust(), SUBSCRIPTION_PLANS)
+    # 签发即入透明日志（append-only 账本固定签发历史）
+    _transparency_log().append("payment_manifest", {
+        "asset_sha256": m["payload"]["channels"]["wechat"]["asset_sha256"],
+        "mode": m["mode"],
+        "ts": m["payload"]["ts"],
+    })
+    m["asset_integrity_ok"] = check_asset_integrity(m)
+    m["log_checkpoint"] = _transparency_log().checkpoint()["payload"]
+    m["verify_endpoint"] = "/api/pay/verify"
+    return m
+
+
+@app.get("/api/pay/verify")
+def pay_verify() -> Dict[str, Any]:
+    """支付清单验真：返回官方公钥与当前图片指纹，供客户端核对现场清单。"""
+    from guard.payment import asset_sha256
+
+    tr = _server_trust()
+    return {
+        "public_key": tr.public_key_hex,
+        "algorithm": "Ed25519",
+        "asset_sha256": asset_sha256(),
+        "mode": "production" if tr.is_production else "demo",
+        "note": "客户端用 public_key 验清单签名、用 asset_sha256 验收款码图片；demo 模式签名会被拒绝。",
     }
