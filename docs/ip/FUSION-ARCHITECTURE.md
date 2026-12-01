@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 1a516758b6b8487e
+File-ID: 64f2dfdc85d59d6b
 -->
 
 <!--
@@ -67,10 +67,12 @@ tools/watermark.py  水印+merkle           OpenTimestamps 优先权锚定
 - `load_backend(task, rulepack, license)`：license 验签 + 功能位 + 规则包验签任一失败 → `ReferenceBackend`
 - `gateway.py` 判定入口改为 `load_backend()`，向后兼容（默认 ReferenceBackend）
 
-### 3.4 服务端判定（`POST /api/cts/decide`）
+### 3.4 服务端判定（`POST /api/cts/decide`）— Phase 1
 - 接收原始 `GuardEvent` 序列（而非失真的 CTS 事件——生产判定需要原始 args/rationale）
 - 服务端持有判定状态机 + 生产规则，返回带 Ed25519 签名的 `verdict_ref`
 - fork 的客户端能采集，但判定状态与验真权留在这里
+
+**Phase 1 边界（诚实）**：当前实现是"独立的服务端判定端点"，CTS 事件 schema 仍是 v0.1（5 个 adapter 依赖它，改 schema 会破坏"本地 STOP 即阻断"语义）。完整 CTS v0.2（`state_ref`/`verdict_ref`/`client_sig` 字段、采集与判定分离、provisional vs verified）为 **Phase 2 规划**，需双版本共存迁移。Phase 1 已实现"判定状态可留在服务端"的核心能力，但适配器层尚未强制走服务端。
 
 ## 4. 为什么不走编译混淆（诚实取舍）
 

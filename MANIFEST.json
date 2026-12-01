@@ -1,9 +1,9 @@
 {
   "tool": "sentinel-watermark",
   "version": "1.0.0",
-  "generated_at": "2026-12-01T02:58:01+00:00",
+  "generated_at": "2026-12-01T02:59:08+00:00",
   "protocol": "SENTINEL-CREATIVE-2026-FNHIQ23",
-  "merkle_root": "afc0336a9cc20f7cb8bbf7c695f51d1baa5378fd8abb0026eec620682979ff51",
+  "merkle_root": "5b0968965ca8c1f5a33b95e3e0eb63f9f02e3f2939ce76263facf03ef43e1a30",
   "file_count": 72,
   "files": [
     {
@@ -176,9 +176,9 @@
     },
     {
       "path": "docs/ip/FUSION-ARCHITECTURE.md",
-      "file_id": "1a516758b6b8487e",
-      "size": 6523,
-      "sha256": "ceb172b2859f5004f9e30a2ae9b80f9fed0f35b1bd382ac88009c5cf9f47d83c",
+      "file_id": "64f2dfdc85d59d6b",
+      "size": 7009,
+      "sha256": "8555b75fb94ecb81815cfa43a144b231a4666e3959ca96c0680553f3cfc36e7f",
       "license": "MIT",
       "watermarked": true
     },
