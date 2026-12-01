@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.guard/cts/schema/CTS-0.1.json",
+  "title": "Completion Truthiness Semantics (CTS) Event",
+  "description": "CTS v0.1 standard event. Canonical registry: sentinel.guard/cts/schema. Fork schemas are not recognized by official verification endpoints.",
+  "type": "object",
+  "required": [
+    "trace_id",
+    "step",
+    "tool",
+    "output",
+    "usage",
+    "ts"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "trace_id": {
+      "type": "string",
+      "description": "Trace identifier"
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actor": {
+      "type": "string",
+      "description": "mcp-server:<name> or agent:<id>"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "status",
+            "write",
+            "read",
+            "other"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "internal",
+            "third_party",
+            "user"
+          ]
+        },
+        "args_hash": {
+          "type": "string",
+          "description": "SHA256(canonical args)[:16]; raw args never in audit"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "complete",
+            "error"
+          ]
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "world_delta": {
+          "type": "object"
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost_usd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "task_fp": {
+      "$ref": "#/$defs/fingerprint"
+    },
+    "rationale_fp": {
+      "$ref": "#/$defs/fingerprint"
+    },
+    "ts": {
+      "type": "number"
+    }
+  },
+  "$defs": {
+    "fingerprint": {
+      "type": "object",
+      "properties": {
+        "alg": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "tokens": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "x-sentinel": {
+    "spec_version": "CTS/0.1",
+    "governance": "Fnhiq23",
+    "canonical_registry": "sentinel.guard/cts/schema",
+    "compatibility": "FORWARD: unknown fields ignored (spec §8)"
+  }
+}

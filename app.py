@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: 341788534f189212
+# File-ID: bc8a5c7959224008
 
 """SENTINEL FastAPI 服务：完成判定 + 资源放大防护网关的演示控制台。"""
 from __future__ import annotations
@@ -388,6 +388,15 @@ def _server_trust() -> Any:
     return _TRUST_CACHE["trust"]
 
 
+def _transparency_log() -> Any:
+    """服务端透明日志（单例）：所有官方凭证签发都入账本，可公开审计。"""
+    if "log" not in _TRUST_CACHE:
+        from guard.transparency import TransparencyLog
+
+        _TRUST_CACHE["log"] = TransparencyLog(_server_trust())
+    return _TRUST_CACHE["log"]
+
+
 @app.get("/api/trust/public-key")
 def trust_public_key() -> Dict[str, Any]:
     """公开验真公钥：任何人可下载，用于校验官方凭证，但无法伪造。"""
@@ -409,7 +418,13 @@ def rules_current() -> Dict[str, Any]:
     """
     from guard.rules import issue_rulepack
 
-    return issue_rulepack(_server_trust())
+    envelope = issue_rulepack(_server_trust())
+    # 每次签发都写入透明日志（append-only 官方账本）
+    _transparency_log().append("rulepack", {
+        "version": envelope["pack"].get("version"),
+        "signature": envelope["signature"],
+    })
+    return envelope
 
 
 @app.get("/api/trust/verify")
@@ -536,14 +551,92 @@ async def cts_decide(events: list = Body(default_factory=list)) -> Dict[str, Any
 
     tr = _server_trust()
     signed = {"kind": "sentinel.verdict", "v": 1, "verdict": final, "steps": len(parsed)}
+    sig = tr.sign_json(signed)
+    # 判定签发也写入透明日志——第三方可用 /api/log/prove 验证该 verdict 确为官方签发
+    log_entry = _transparency_log().append("verdict", {"signature": sig, "steps": len(parsed)})
     return {
         "verdict": final,
         "backend_mode": backend.mode,
         "verdict_ref": {
             "payload": signed,
-            "signature": tr.sign_json(signed),
+            "signature": sig,
             "public_key": tr.public_key_hex,
             "mode": "production" if tr.is_production else "demo",
+            "log_index": log_entry["seq"],
         },
-        "note": "正式可验真凭证（非 demo 签名）仅在托管生产环境签发。",
+        "note": "正式可验真凭证（非 demo 签名）仅在托管生产环境签发；签发记录见透明日志。",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 透明日志：公开可审计的签发账本（Sigstore/CT 思想）
+# --------------------------------------------------------------------------- #
+@app.get("/api/log/checkpoint")
+def log_checkpoint() -> Dict[str, Any]:
+    """最新签名 checkpoint（STH）：size + root + prev_sig 链 + Ed25519 签名。
+
+    客户端保存信任的 checkpoint，用 /api/log/prove 验证凭证 inclusion，
+    用链验证确认后续 checkpoint 是纯追加——克隆者无法伪造这条链。
+    """
+    return _transparency_log().checkpoint()
+
+
+@app.get("/api/log/prove")
+def log_prove(kind: str = "", signature: str = "") -> Dict[str, Any]:
+    """凭证的 Merkle 包含证明：给定签发类型与签名，返回它在官方日志中的位置与路径。
+
+    伪造凭证（fork 自签）不在日志中 → found=False。
+    """
+    credential = {"version": kind, "signature": signature}
+    proof = _transparency_log().prove(credential)
+    if proof:
+        return {"found": True, "proof": proof, "checkpoint": _transparency_log().checkpoint()}
+    return {"found": False, "reason": "该凭证不在官方透明日志中（可能由未授权方签发）"}
+
+
+@app.get("/api/log/consistency")
+def log_consistency(from_size: int = Query(0, ge=0)) -> Dict[str, Any]:
+    """一致性证明：验证 from_size 的日志是新日志的纯前缀（防分叉/回滚）。"""
+    result = _transparency_log().consistency(from_size)
+    if result is None:
+        return {"valid": False, "reason": "from_size 超出日志范围"}
+    return result
+
+
+@app.get("/api/log/entries")
+def log_entries(since: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=1000)) -> Dict[str, Any]:
+    """公开审计端点：任何人可镜像/监视所有签发记录。"""
+    log = _transparency_log()
+    with log._lock:
+        entries = [e for e in log._entries if e["seq"] >= since][:limit]
+    return {"entries": entries, "total": len(log._entries), "checkpoint": log.checkpoint()}
+
+
+# --------------------------------------------------------------------------- #
+# CTS Schema Registry：签名清单 + 版本协商（fork schema 无法互操作）
+# --------------------------------------------------------------------------- #
+@app.get("/api/cts/schema/registry")
+def cts_schema_registry() -> Dict[str, Any]:
+    """官方 CTS schema registry：版本列表 + 签名清单。
+
+    第三方按此 schema 生成 adapter 代码；fork 的 schema digest 对不上官方签名，
+    其判定请求会被服务端拒绝——这是协议层护城河。
+    """
+    from cts.schema.registry import load_registry
+
+    return load_registry()
+
+
+@app.get("/api/cts/schema/negotiate")
+def cts_schema_negotiate(version: str = "") -> Dict[str, Any]:
+    """版本协商：客户端声明 cts_version，返回官方是否支持。"""
+    from cts.schema.registry import load_registry, negotiate_version
+
+    reg = load_registry()
+    accepted = negotiate_version(version, reg) if version else None
+    return {
+        "requested": version,
+        "accepted": accepted,
+        "supported": reg.get("supported", []),
+        "reason": "ok" if accepted else "版本不在官方支持列表（fork 协议将无法互操作）",
     }

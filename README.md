@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 91d31f6df3a44940
+File-ID: 15f298a68804e662
 -->
 
 # SENTINEL（哨兵）
@@ -113,7 +113,8 @@ sentinel-guard/
 │   ├── trust.py                # [专有] Ed25519 信任根：签名/验真（私钥不入库）
 │   ├── rules.py                # [专有] 规则包：公开只有演示默认值，真实决策数据运行时注入
 │   ├── license.py              # [专有] 离线可验签的许可证门控（功能位/到期/防篡改）
-│   └── decision.py             # [专有] 可插拔判定后端：Reference(演示) vs Production(license激活)
+│   ├── decision.py             # [专有] 可插拔判定后端：Reference(演示) vs Production(license激活)
+│   └── transparency.py         # [专有] 透明日志：append-only Merkle + 签名checkpoint链 + 验真
 ├── cts/                        # CTS 开放协议 SDK（框架无关）
 │   ├── events.py               # 标准事件模型 + GuardEvent 适配 + schema 校验
 │   ├── otel.py                 # OTel span 映射 + OTLP/HTTP JSON 导出
@@ -125,7 +126,8 @@ sentinel-guard/
 ├── tools/watermark.py          # SPDX 水印注入 + merkle 优先权证明
 ├── examples/                   # 5 个框架 adapter 示例（paperclip/crewai/autogen/langgraph/mcp）
 ├── web/                        # index / protocol / waitlist / economy / subscribe 五个页面
-├── tests/                      # 80 个测试
+├── cts/schema/                 # CTS 官方 schema registry（JSON Schema + 签名清单 + 版本协商）
+├── tests/                      # 96 个测试
 ├── PROVENANCE-ANCHOR.json      # merkle root 优先权锚定载荷
 ├── PROVENANCE-ANCHOR.json.ots  # OpenTimestamps 时间戳证据
 ├── LICENSING.md                # 分层许可说明（开源/专有/商标）
@@ -225,6 +227,8 @@ if verdict and verdict.kind == "STOP":
 
 **为什么这样分**：算法全公开可审计、占标准；但**决策数据（阈值/权重/白名单/模式库）物理外置**——公开文件只有演示默认值，真实值只在服务端运行时从环境变量注入，永不入库。克隆者 clone 后得到 `ReferenceBackend`（完整算法+演示阈值，能跑 demo 但判不准新攻击），拿不到服务端私钥签出的 license/规则包/验真凭证，也拿不到生产判定状态。实测同一轨迹：演示版 STOP@6、生产版 STOP@5。
 
-**诚实边界**：客户端没有绝对安全（root 可改本地分支）；编译混淆是错觉。真正护城河是"决策数据与验真权不出服务端"。详见 [`LICENSING.md`](LICENSING.md) 与 [`docs/ip/FUSION-ARCHITECTURE.md`](docs/ip/FUSION-ARCHITECTURE.md)。
+**v3 新增：透明日志 + Schema Registry**：所有官方凭证签发进入 append-only Merkle 日志（签名 checkpoint 链，可公开审计 `/api/log/*`），克隆者自签凭证进不了官方签名链；CTS schema 有官方签名清单与版本协商，fork 的 schema 无法互操作。
+
+**终局诚实**：客户端没有绝对安全（root 可改本地分支）；编译混淆是错觉；**"不可能复刻"在纯技术层面是伪命题**。护城河排序是"习惯/网络/数据 > 品牌/渠道 > 技术"——0 用户阶段最大的杠杆永远是找第一批真实用户。这些技术设施是"基础设施"，不是"防盗墙"。详见 [`docs/ip/FUSION-ARCHITECTURE.md`](docs/ip/FUSION-ARCHITECTURE.md) 第 0 节。
 
 优先权证据：`MANIFEST.json` 的 merkle root 已通过 OpenTimestamps 锚定（`PROVENANCE-ANCHOR.json` + `.ots`）。商标 "SENTINEL"/"CTS" 不随任何许可转让，见 [`docs/ip/TRADEMARK.md`](docs/ip/TRADEMARK.md)、[`TRADEMARK-SEARCH.md`](docs/ip/TRADEMARK-SEARCH.md)。学术引用见 [`CITATION.cff`](CITATION.cff)。

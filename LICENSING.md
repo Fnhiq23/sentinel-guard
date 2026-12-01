@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 338f379af23860f7
+File-ID: eed1a0d47c311cdf
 -->
 
 <!--
@@ -32,7 +32,7 @@ SENTINEL 采用"**开源门面 + 专有核心**"的双层结构。目标不是�
 |---|---|---|---|
 | **开源核心** | MIT（见 `LICENSE`） | `guard/detector.py`、`guard/gateway.py`、`guard/policy.py`、`guard/providers.py`、`guard/audit.py`、`cts/*`、`examples/*`、`app.py`、`web/*`、`tools/*`、`tests/*` | 自由使用、修改、再分发、商用；保留版权声明 |
 | **CTS 协议规范** | CC-BY 4.0 | `docs/infrastructure/CTS-SPEC.md` | 允许实现，须署名 "Completion Truthiness Semantics (CTS) v0.1, Fnhiq23" |
-| **专有核心** | Proprietary（保留所有权利） | `guard/trust.py`、`guard/rules.py`、`guard/license.py`、`guard/decision.py`（含其源码）、服务端私钥、**运行时注入的生产决策数据**、验真服务实现 | 源码随仓库公开**仅供审计与接口参考**，**不构成 MIT 授权**；任何复用、再分发或商业化需单独书面许可。真正不可复制的是服务端私钥、外置决策数据（不入库）与持续签名更新 |
+| **专有核心** | Proprietary（保留所有权利） | `guard/trust.py`、`rules.py`、`license.py`、`decision.py`、`transparency.py`、`cts/schema/registry.py`（含其源码）、服务端私钥、**运行时注入的生产决策数据**、验真服务实现 | 源码随仓库公开**仅供审计与接口参考**，**不构成 MIT 授权**；任何复用、再分发或商业化需单独书面许可。真正不可复制的是服务端私钥、外置决策数据（不入库）、透明日志签名链与持续签名更新 |
 | **文档** | MIT 或 CC-BY 4.0（按载体头部标注） | `README.md`、`docs/**`、`立项书.md` 等 | 按各自头部 |
 
 每个文件的 `SPDX-License-Identifier` 头是权威标识。`LICENSE` 全文仅覆盖标为 MIT 的文件；标为 Proprietary 的文件不适用 MIT。

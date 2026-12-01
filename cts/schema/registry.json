@@ -1,0 +1,17 @@
+{
+  "kind": "sentinel.cts.registry",
+  "v": 1,
+  "supported": [
+    "0.1"
+  ],
+  "entries": [
+    {
+      "version": "0.1",
+      "$id": "https://sentinel.guard/cts/schema/CTS-0.1.json",
+      "digest": "a0eb97b39910aeba24b85b600697059d70a5873fa030f5cbe01d5f84faa30140",
+      "signature": "DEMO:2387b81695e9566b237126a44b9da646ff0a89d06e2d0b917e854d127e327b16ec78bc94c1978f121b2b745dcf2ac0731e1c1b2f44a0f8a573946e2d719a250e"
+    }
+  ],
+  "public_key": "ab7260f20edab8208990343f0b9954b20b42b0bd81c8256bebab0c70d41750cc",
+  "mode": "demo"
+}
