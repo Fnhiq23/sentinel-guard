@@ -2,15 +2,9 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: f5676f0e156faebb
+File-ID: 5740c75393a5deae
 -->
 
-<!--
-SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
-SPDX-License-Identifier: MIT
-SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: PENDING-WATERMARK
--->
 
 # 深度融合架构 v3：可验证的签发历史（第一性原理 + 终局诚实）
 

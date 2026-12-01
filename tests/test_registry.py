@@ -1,17 +1,15 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: 2db7345d7431cedf
+# File-ID: d8d69079ffacad8e
 
-# SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
-# SPDX-License-Identifier: MIT
-# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: PENDING-WATERMARK
 """CTS Schema Registry 测试：签名验真、版本协商、防篡改。"""
 import json
 
-import jsonschema
 import pytest
+
+# CI 环境若未装 jsonschema 则跳过 schema 校验测试（requirements.txt 已声明该依赖）
+jsonschema = pytest.importorskip("jsonschema", reason="jsonschema 未安装")
 
 from cts.events import from_guard_event
 from cts.schema.registry import (
