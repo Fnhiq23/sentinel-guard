@@ -31,3 +31,21 @@ instrument. No patent application has been filed as of this notice.
 
 Online demo: https://a76652e4e46f3005f.app.workbuddy.host/?sharecode=GHCUDXGJQZ
 CTS protocol page: https://a76652e4e46f3005f.app.workbuddy.host/protocol?sharecode=GHCUDXGJQZ
+
+Layered Licensing (effective 2026-12-01)
+----------------------------------------
+This project uses a dual-track license. The MIT License above and in LICENSE
+covers only files marked "SPDX-License-Identifier: MIT". Two files --
+guard/trust.py and guard/rules.py -- are marked "SPDX-License-Identifier:
+Proprietary" and are NOT covered by MIT; all rights in them are reserved by
+Fnhiq23. Previously published MIT files remain MIT permanently; no license
+is retroactively revoked or narrowed, and no commercial-use reservation is
+appended to any MIT file. See LICENSING.md and docs/ip/FUSION-ARCHITECTURE.md.
+
+Trust Root & Priority Evidence
+------------------------------
+The production signing key is held only server-side via the SENTINEL_SIGNING_KEY
+environment variable and is never committed. Ed25519 signatures produced by
+the public demo trust root carry a "DEMO:" prefix and are rejected by public
+verification endpoints. The merkle root in MANIFEST.json is anchored via
+OpenTimestamps (PROVENANCE-ANCHOR.json + .ots) to establish priority in time.

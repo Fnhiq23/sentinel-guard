@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 4ea2aa1a2b9958de
+File-ID: 4f24b1a3500aa0a1
 -->
 
 # SENTINEL（哨兵）
@@ -109,7 +109,9 @@ sentinel-guard/
 │   ├── audit.py                # hash-chain + HMAC 凭证 + 外部锚定
 │   ├── policy.py               # 按租户/场景的策略配置
 │   ├── webhook.py              # 拦截/预算拒绝告警（离线不发包）
-│   └── prices.json             # 离线定价表
+│   ├── prices.json             # 离线定价表
+│   ├── trust.py                # [专有] Ed25519 信任根：签名/验真（私钥不入库）
+│   └── rules.py                # [专有] 生产规则包：签名下发 + 驱动 detector
 ├── cts/                        # CTS 开放协议 SDK（框架无关）
 │   ├── events.py               # 标准事件模型 + GuardEvent 适配 + schema 校验
 │   ├── otel.py                 # OTel span 映射 + OTLP/HTTP JSON 导出
@@ -121,7 +123,10 @@ sentinel-guard/
 ├── tools/watermark.py          # SPDX 水印注入 + merkle 优先权证明
 ├── examples/                   # 5 个框架 adapter 示例（paperclip/crewai/autogen/langgraph/mcp）
 ├── web/                        # index / protocol / waitlist / economy / subscribe 五个页面
-├── tests/                      # 64 个测试
+├── tests/                      # 72 个测试
+├── PROVENANCE-ANCHOR.json      # merkle root 优先权锚定载荷
+├── PROVENANCE-ANCHOR.json.ots  # OpenTimestamps 时间戳证据
+├── LICENSING.md                # 分层许可说明（开源/专有/商标）
 └── docs/                       # 规范、战略、IP、经济体、增长物料（见下方地图）
 ```
 
@@ -138,6 +143,9 @@ sentinel-guard/
 | 为什么要做成基础设施 | [`docs/infrastructure/STRATEGY.md`](docs/infrastructure/STRATEGY.md) |
 | 中立治理与捐赠路径 | [`docs/infrastructure/GOVERNANCE.md`](docs/infrastructure/GOVERNANCE.md) |
 | IP 战略 / 商标 / DCO-CLA / 专利承诺 | [`docs/ip/`](docs/ip/) |
+| 融合架构（开源门面+专有核心，防克隆） | [`docs/ip/FUSION-ARCHITECTURE.md`](docs/ip/FUSION-ARCHITECTURE.md) |
+| 分层许可 / 克隆者拿不到什么 | [`LICENSING.md`](LICENSING.md) |
+| 商标检索与申请指引 | [`docs/ip/TRADEMARK-SEARCH.md`](docs/ip/TRADEMARK-SEARCH.md) |
 | 经济体宪章与分账细则 | [`docs/economy/`](docs/economy/) · [在线经济页](https://a76652e4e46f3005f.app.workbuddy.host/economy?sharecode=GHCUDXGJQZ) |
 | 社区增长物料（Discussion/冷邮件/Show HN） | [`docs/outreach/`](docs/outreach/) |
 | 立项背景与第一性原理推导 | [`立项书.md`](立项书.md) |
@@ -203,9 +211,16 @@ if verdict and verdict.kind == "STOP":
 
 ---
 
-## 许可
+## 许可（分层：开源门面 + 专有核心）
 
-- 参考实现：**MIT**（见 [`LICENSE`](LICENSE)）；版权声明见 [`NOTICE`](NOTICE)。
-- CTS 协议文本：**CC-BY 4.0**（署名 "Completion Truthiness Semantics (CTS) v0.1, Fnhiq23"）。
-- 商标 "SENTINEL" 与 "CTS" 不随 MIT 许可转让，见 [`docs/ip/TRADEMARK.md`](docs/ip/TRADEMARK.md)。
-- 学术引用见 [`CITATION.cff`](CITATION.cff)。
+项目采用**双轨许可**——开源的是获客与信任的地基，专有的是价值捕获的核心：
+
+| 层 | 许可 | 范围 |
+|---|---|---|
+| 参考实现 / 检测器 / SDK / web | **MIT**（[`LICENSE`](LICENSE)） | 检测器、网关、策略、CTS SDK、演示页、水印工具、测试 |
+| CTS 协议文本 | **CC-BY 4.0** | 署名 "Completion Truthiness Semantics (CTS) v0.1, Fnhiq23" |
+| **信任根 / 生产规则包** | **Proprietary（保留所有权利）** | `guard/trust.py`、`guard/rules.py`、服务端私钥与规则库 |
+
+**为什么这样分**：检测算法可以 clone，但服务端私钥（`SENTINEL_SIGNING_KEY`）与持续更新的生产规则包 clone 不走。开源版跑演示，生产级的签名凭证与精度规则只由托管端签发——克隆者复刻得了代码，复刻不了模式。详见 [`LICENSING.md`](LICENSING.md) 与 [`docs/ip/FUSION-ARCHITECTURE.md`](docs/ip/FUSION-ARCHITECTURE.md)。
+
+优先权证据：`MANIFEST.json` 的 merkle root 已通过 OpenTimestamps 锚定（`PROVENANCE-ANCHOR.json` + `.ots`）。商标 "SENTINEL"/"CTS" 不随任何许可转让，见 [`docs/ip/TRADEMARK.md`](docs/ip/TRADEMARK.md)、[`TRADEMARK-SEARCH.md`](docs/ip/TRADEMARK-SEARCH.md)。学术引用见 [`CITATION.cff`](CITATION.cff)。

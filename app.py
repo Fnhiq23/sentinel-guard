@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: 14822a2e898cf379
+# File-ID: 03d07e961c151e5c
 
 """SENTINEL FastAPI 服务：完成判定 + 资源放大防护网关的演示控制台。"""
 from __future__ import annotations
@@ -371,3 +371,88 @@ def ip_watermark() -> Dict[str, Any]:
         }
     except Exception as exc:  # noqa: BLE001
         return {"available": False, "message": f"读取失败：{exc}"}
+
+
+# --------------------------------------------------------------------------- #
+# 信任根 / 服务端护城河（专有核心；客户端拿不到私钥，只能验真）
+# --------------------------------------------------------------------------- #
+_TRUST_CACHE: Dict[str, Any] = {}
+
+
+def _server_trust() -> Any:
+    """服务端信任根（单例）。生产私钥走环境变量，缺省降级为 demo（签名带 DEMO 前缀）。"""
+    if "trust" not in _TRUST_CACHE:
+        from guard.trust import TrustRoot
+
+        _TRUST_CACHE["trust"] = TrustRoot()
+    return _TRUST_CACHE["trust"]
+
+
+@app.get("/api/trust/public-key")
+def trust_public_key() -> Dict[str, Any]:
+    """公开验真公钥：任何人可下载，用于校验官方凭证，但无法伪造。"""
+    tr = _server_trust()
+    return {
+        "public_key": tr.public_key_hex,
+        "algorithm": "Ed25519",
+        "mode": "production" if tr.is_production else "demo",
+        "note": "公钥可公开；私钥仅在服务端，不随代码分发。demo 模式签名会被公开验真端拒绝。",
+    }
+
+
+@app.get("/api/rules/current")
+def rules_current() -> Dict[str, Any]:
+    """服务端下发的签名规则包——开源算法缺的"那条腿"。
+
+    开源 detector 自带演示阈值；生产精度的权重/白名单/模式库只在这里、
+    且经 Ed25519 签名。克隆者复制仓库拿不到这些，也签不出合法更新。
+    """
+    from guard.rules import issue_rulepack
+
+    return issue_rulepack(_server_trust())
+
+
+@app.get("/api/trust/verify")
+def trust_verify(token: str = "") -> Dict[str, Any]:
+    """公开验真端点：给定 merkle root 与签名，判断是否官方签发。"""
+    from guard.trust import verify_seal
+
+    if not token:
+        return {"valid": False, "reason": "缺少 token（base64url 编码的 seal JSON）"}
+    import base64
+    import json as _json
+
+    try:
+        raw = base64.urlsafe_b64decode(token + "=" * (-len(token) % 4))
+        seal = _json.loads(raw)
+    except Exception:  # noqa: BLE001
+        return {"valid": False, "reason": "token 解析失败"}
+    ok = verify_seal(seal)
+    return {
+        "valid": ok,
+        "root": seal.get("root"),
+        "mode": seal.get("mode"),
+        "reason": "官方签名有效" if ok else "签名无效或为 demo/被篡改",
+    }
+
+
+@app.get("/api/ip/seal")
+def ip_seal() -> Dict[str, Any]:
+    """把当前 merkle root 封装成 Ed25519 签名凭证（可对外验真）。"""
+    from guard.trust import seal_merkle_root
+
+    manifest_path = BASE_DIR / "MANIFEST.json"
+    if not manifest_path.exists():
+        return {"available": False, "message": "MANIFEST.json 尚未生成"}
+    with manifest_path.open("r", encoding="utf-8") as fh:
+        m = json.load(fh)
+    root = m.get("merkle_root")
+    if not root:
+        return {"available": False, "message": "merkle_root 缺失"}
+    seal = seal_merkle_root(root, _server_trust())
+    return {
+        "available": True,
+        "seal": seal,
+        "verify_url": "/api/trust/verify",
+        "note": "签名凭证证明该 root 由信任根签发；配合外部时间戳锚定构成优先权证据链。",
+    }

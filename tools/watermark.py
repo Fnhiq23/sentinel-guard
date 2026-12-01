@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: 2af9917c28c115a5
+# File-ID: b11f5c8052db48cd
 
 """显式 SPDX 水印 + 可证明优先权（Merkle manifest）工具。
 
@@ -136,8 +136,12 @@ def compute_file_id(body: str) -> str:
     return hashlib.sha256(body.encode("utf-8")).hexdigest()[:FILE_ID_LEN]
 
 
-def build_header(file_id: str, ext: str) -> str:
-    """生成水印头文本（以换行结尾，不含与正文之间的空行）。"""
+def build_header(file_id: str, ext: str, license_id: str = LICENSE_ID) -> str:
+    """生成水印头文本（以换行结尾，不含与正文之间的空行）。
+
+    ``license_id`` 允许按文件保留其真实许可（如专有核心标 Proprietary），
+    避免 --force 重注时把非 MIT 文件的许可标识错误覆盖为 MIT。
+    """
     style = comment_style(ext)
     if style is None:
         raise ValueError(f"不支持为扩展名 {ext!r} 生成注释水印")
@@ -145,7 +149,7 @@ def build_header(file_id: str, ext: str) -> str:
         raise ValueError(f"file_id 必须是 {FILE_ID_LEN} 位小写十六进制字符串")
     lines = [
         f"{_LABEL_COPYRIGHT} {COPYRIGHT_TEXT}",
-        f"{_LABEL_LICENSE} {LICENSE_ID}",
+        f"{_LABEL_LICENSE} {license_id}",
         f"{_LABEL_MARKER} {PROTOCOL}",
         f"{_LABEL_FILE_ID} {file_id}",
     ]
@@ -230,6 +234,34 @@ def _find_header(content: str, ext: str) -> Optional[HeaderInfo]:
     return HeaderInfo(end_line=end_line, file_id=file_id)
 
 
+def detect_license_id(content: str, ext: str) -> str:
+    """探测已有水印头中的许可标识；无头或非标准许可时回退到默认 LICENSE_ID。
+
+    用于 --force 重注时保留文件的真实许可（如 Proprietary），
+    分层许可结构（LICENSING.md）依赖此行为不被破坏。
+    """
+    style = comment_style(ext)
+    if style is None:
+        return LICENSE_ID
+    _, plain = _split_bom(content)
+    lines = plain.splitlines(keepends=True)
+    start = _header_start(lines)
+    # 许可行是头部第 2 行（index start+1）；兼容 block / line 两种注释风格。
+    if style.kind == "block":
+        cand_idx = start + 2
+    else:
+        cand_idx = start + 1
+    if cand_idx < len(lines):
+        line = _line_text(lines[cand_idx])
+        prefix = "" if style.kind == "block" else style.prefix
+        text = line.strip() if style.kind == "block" else line[len(prefix):] if line.startswith(prefix) else ""
+        if text.startswith(_LABEL_LICENSE):
+            value = text[len(_LABEL_LICENSE):].strip()
+            if value:
+                return value
+    return LICENSE_ID
+
+
 def has_watermark(content: str, ext: str) -> bool:
     """文件顶部是否存在结构完整的水印头。"""
     return _find_header(content, ext) is not None
@@ -277,12 +309,14 @@ def inject_header(
     if has_watermark(content, ext) and not force:
         return content
 
+    # force 重注时保留原许可标识（分层许可：专有核心不能被冲成 MIT）
+    license_id = detect_license_id(content, ext)
     body = strip_header(content, ext)
     if tag and ext.lower() in {".md", ".markdown", ".mdx", ".html", ".htm", ".xml", ".svg", ".vue"}:
         body = embed_zwsp(body, tag)
 
     file_id = compute_file_id(body)
-    header = build_header(file_id, ext)
+    header = build_header(file_id, ext, license_id=license_id)
     bom, plain = _split_bom(body)
     lines = plain.splitlines(keepends=True)
     start = _header_start(lines)
@@ -382,7 +416,7 @@ def build_manifest(root: Union[str, Path], excludes: Sequence[str] = ()) -> Dict
                     file_id=compute_file_id(strip_header(text, ext)),
                     size=len(raw),
                     sha256=hashlib.sha256(raw).hexdigest(),
-                    license=LICENSE_ID,
+                    license=detect_license_id(text, ext),
                     watermarked=has_watermark(text, ext),
                 )
             )

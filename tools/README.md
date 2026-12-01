@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 08e6253d72cd3f38
+File-ID: d8a332bb2f7234c3
 -->
 
 # SENTINEL 溯源水印工具（`tools.watermark`）
@@ -24,6 +24,7 @@ File-ID: <正文 SHA-256 前 16 位>
 - Python / YAML / TOML / Shell → `# `；JS / TS / CSS / Go / Java 等 → `// `；SQL → `-- `；
   HTML / Markdown 等 → `<!-- ... -->` 整块包裹（HTML 注释在 Markdown 中不渲染，安全）。
 - **幂等**：文件顶部已有结构完整的水印头时跳过；`--force` 可按当前正文重新生成。
+- **许可分层保留**：`--force` 重注时会读取原文件的 `SPDX-License-Identifier` 并原样保留——标为 `Proprietary` 的专有核心不会被错误冲成 `MIT`。`MANIFEST.json` 的 `license` 字段同步记录每个文件的真实许可（见 `LICENSING.md`）。
 - **File-ID 防篡改**：File-ID = *去掉水印头后的正文* 的 SHA-256 前 16 位。`verify` 会重新剥离头部并计算哈希，
   正文一旦被改动即报告 `File-ID 不匹配`。对应 API：`strip_header(content, ext) -> body`。
 - 有 shebang 的文件会把水印头放在 shebang 之后；UTF-8 BOM 与 CRLF 均被保留。
@@ -93,6 +94,9 @@ python -m tools.watermark embed-tag --root . --embed-tag 'SENTINEL-2026-FNHIQ23'
   并拒绝 `..` 路径穿越（manifest 按不可信输入处理）。
 - **用途**：把 `merkle_root` 写进 GitHub commit 消息、GitHub Release 说明，或提交到第三方时间戳服务，
   即形成"在此时刻我已拥有这些文件及其内容"的可证明证据。之后任何文件的正文改动都会破坏校验链。
+- **外部锚定（✅ 已实施）**：`PROVENANCE-ANCHOR.json` + `.ots` 把当前 root 提交到 OpenTimestamps 公共日历，
+  形成带比特币区块哈希的时间戳证据。重建流程：改完代码 → `watermark apply --force` → `watermark manifest`
+  → 重新生成 `PROVENANCE-ANCHOR.json` → `ots stamp PROVENANCE-ANCHOR.json`。验真 API：`/api/ip/seal`、`/api/trust/verify`。
 
 ## 4. 零宽字符水印（可选，诚实说明）
 

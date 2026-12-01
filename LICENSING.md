@@ -1,0 +1,61 @@
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: a6aca6ed38929c73
+-->
+
+<!--
+SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
+SPDX-License-Identifier: MIT
+SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
+File-ID: PENDING-WATERMARK
+-->
+
+# SENTINEL 分层许可说明（Fusion Licensing）
+
+> 版本 v1 · 2026-12-01 · 发起方 Fnhiq23
+> 本文是许可结构说明，不是法律意见。已公开文件的既有授权不作任何收回或缩减。
+
+## 1. 为什么分层
+
+SENTINEL 采用"**开源门面 + 专有核心**"的双层结构。目标不是把代码藏起来，而是让价值落在**可验真、可持续交付、有责任主体**的服务端，而不是一份可被复制的静态代码。
+
+- **开源层**负责获客、建立信任、成为事实标准——人人可用、可审计、可集成。
+- **专有层**负责价值捕获——签名信任根、生产规则包、验真服务、托管审计。
+
+关键在于：**克隆者复制得了开源层，但复制不了专有层的私钥与服务端状态**。这不是靠 license 文字禁止（个人维权不现实，且有"不得在 MIT 上叠加保留条款"的司法先例），而是靠技术事实：他们签不出能被官方公钥验证的凭证。
+
+## 2. 许可分层（按文件 SPDX 头识别）
+
+| 层 | 许可 | 范围 | 权利 |
+|---|---|---|---|
+| **开源核心** | MIT（见 `LICENSE`） | `guard/detector.py`、`guard/gateway.py`、`guard/policy.py`、`guard/providers.py`、`guard/audit.py`、`cts/*`、`examples/*`、`app.py`、`web/*`、`tools/*`、`tests/*` | 自由使用、修改、再分发、商用；保留版权声明 |
+| **CTS 协议规范** | CC-BY 4.0 | `docs/infrastructure/CTS-SPEC.md` | 允许实现，须署名 "Completion Truthiness Semantics (CTS) v0.1, Fnhiq23" |
+| **专有核心** | Proprietary（保留所有权利） | `guard/trust.py`、`guard/rules.py`、服务端私钥、生产规则包内容、验真服务实现 | 仅托管服务可用；不随开源分发 |
+| **文档** | MIT 或 CC-BY 4.0（按载体头部标注） | `README.md`、`docs/**`、`立项书.md` 等 | 按各自头部 |
+
+每个文件的 `SPDX-License-Identifier` 头是权威标识。`LICENSE` 全文仅覆盖标为 MIT 的文件；标为 Proprietary 的文件不适用 MIT。
+
+## 3. 重要澄清
+
+- **不追溯改变已公开文件**：在 2026-12-01 之前以 MIT 公开的文件，其授权永久有效，本文不收回、不缩减。
+- **不在 MIT 上叠加保留条款**：开源文件保持纯净 MIT，未附加任何"不得商用/不得托管"之类限制——那类条款在中国司法实践中存在被认定无效的风险。
+- **专有权来自"从头即专有"的新增文件**：信任根与规则包自诞生起即标 Proprietary，从未以 MIT 发布。
+- **商标独立保留**：`SENTINEL` 与 `CTS` 为 Fnhiq23 的项目标记，不随任何版权许可转让。
+
+## 4. 克隆者能拿到什么、拿不到什么
+
+| 能复制 | 复制不了 |
+|---|---|
+| 检测算法（simhash / 加权评分 / 阈值逻辑） | 服务端 Ed25519 私钥（环境变量持有，不入库） |
+| 水印工具与 merkle 算法 | 能通过该私钥验真的签名凭证 |
+| 演示页面与 CTS 协议规范 | 持续更新的生产规则包（版本 v2026.12+，服务端下发） |
+| 全部已开源文件 | OpenTimestamps 锚定的优先权时间证据 |
+| — | 商标权、责任主体、托管审计链 |
+
+**结论**：开源仓库是一个"没有腿的壳"——算法能跑演示，但要做生产级、可验真、可持续更新的服务，必须回到持有私钥与规则库的托管端。这就是"融合开源与闭源、让克隆者复刻不了模式"的技术实现。
+
+## 5. 商业授权
+
+托管版（Growth / Production）通过 `/subscribe` 订阅获得，对价是：不运维、生产规则包持续更新、签名验真凭证、托管审计链、责任主体。见 `web/subscribe.html`。

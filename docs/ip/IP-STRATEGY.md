@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 7ddf4a2333fdbd56
+File-ID: e04f94db12c11474
 -->
 
 # SENTINEL 知识产权战略
@@ -43,7 +43,7 @@ File-ID: 7ddf4a2333fdbd56
 优先权不是靠一句"我先做的"，而是靠**多源、可交叉验证的时间证据链**：
 
 1. **SPDX 头 + REUSE 3.3（2026-10 复核）**：SPDX 是 ISO/IEC 5962:2021 认可的机器可读版权表达。核心原则是"**版权随文件走**"——每个源文件带 `SPDX-FileCopyrightText` 与 `SPDX-License-Identifier`；`LICENSES/` 目录存放各许可证全文；无法嵌注释的文件用 `.license` 旁车文件或 `REUSE.toml` 批量声明；CI 用 `reuse lint` 校验。参考：<https://reuse.software/spec/>、<https://spdx.dev/>。
-2. **MANIFEST.json + merkle root（✅ 已实现）**：`tools/watermark.py` 已对全仓 62 文件生成清单（`MANIFEST.json`）并计算 merkle root，把"某一时刻整棵代码树的摘要"压缩成单一哈希；CI 每次提交校验水印完整性，API `/api/ip/watermark` 对外暴露 root。下一步是把 root 发布到第三方时间戳或 commit message 完成外部锚定。
+2. **MANIFEST.json + merkle root（✅ 已实现）**：`tools/watermark.py` 已对全仓文件生成清单（`MANIFEST.json`）并计算 merkle root，把"某一时刻整棵代码树的摘要"压缩成单一哈希；CI 每次提交校验水印完整性，API `/api/ip/watermark` 对外暴露 root。**外部锚定已于 2026-12-01 完成**：`PROVENANCE-ANCHOR.json` + `.ots` 把 root 提交到 OpenTimestamps 的多个公共日历服务器（证据含比特币区块哈希），构成不可事后倒签的时间优先权证明。签名凭证见 `/api/ip/seal`，验真见 `/api/trust/verify`。
 3. **git 时间戳**：commit 历史提供逐次提交时间线；配合 GitHub 公开仓库与第三方时间戳服务（如 <https://opentimestamps.org/>）做外部锚定，降低"事后倒签"风险。
 
 三者叠加：SPDX 证明"每个文件归谁、按什么许可"，merkle root 证明"整棵树在某时刻的内容"，git 时间戳证明"什么时候存在"。**隐蔽水印（零宽字符）只用于文档/网页**：在 HTML 与 Markdown 中嵌入不可见字符序列标记来源，便于发现洗稿；**不得污染代码**——零宽字符会破坏 Python 语法、破坏字节级哈希与 SPDX 解析，且违反 REUSE 的机器可读原则。
@@ -70,6 +70,6 @@ File-ID: 7ddf4a2333fdbd56
 2. **第 3 周**：CI 增加 `reuse lint` 校验，PR 必须通过。
 3. **第 4–6 周**：对 SENTINEL / CTS 做 NICE 9、42、45 商标检索（WIPO:<https://www.wipo.int/classifications/nice/en/>），形成检索报告；**不提交注册申请，除非有预算与主体方案**。
 4. **第 7–8 周**：收集所有历史贡献者 DCO 签名；企业贡献者补 CLA。
-5. **第 9–10 周**：✅ 已提前完成——`tools/watermark.py` 已生成 `MANIFEST.json` 与 merkle root（62 文件，CI 校验）。剩余：把 root 对外发布到第三方时间戳 / commit message 完成外部锚定。
+5. **第 9–10 周**：✅ 已完成——`tools/watermark.py` 生成 `MANIFEST.json` 与 merkle root（CI 校验），并通过 OpenTimestamps 完成外部锚定。✅ 补充（2026-12-01）：新增分层许可（`LICENSING.md`）、Ed25519 信任根（`guard/trust.py`）、生产规则包（`guard/rules.py`）、融合架构（`FUSION-ARCHITECTURE.md`）、商标检索指引（`TRADEMARK-SEARCH.md`）。
 6. **第 11–12 周**：发布 `PATENT-PLEDGE.md` 英文草案征询意见；启动防御性专利公开（仅公开，不申请）。
 7. **第 13 周**：复查全部"已声明/待注册"状态，更新本文件，删除任何过期表述。
