@@ -1,9 +1,9 @@
 {
   "tool": "sentinel-watermark",
   "version": "1.0.0",
-  "generated_at": "2026-12-01T05:58:36+00:00",
+  "generated_at": "2026-12-01T06:09:55+00:00",
   "protocol": "SENTINEL-CREATIVE-2026-FNHIQ23",
-  "merkle_root": "6f0e5f310dabd1ef709bea81c573f468258e723d6965ebc86d9093eff97b24e7",
+  "merkle_root": "de5e1b537fc18a35c3335119f0c93a6683107ab69dc5cd32f18e79b596c3c8a4",
   "file_count": 79,
   "files": [
     {
@@ -64,9 +64,9 @@
     },
     {
       "path": "README.md",
-      "file_id": "74eb18ee60bb8ca7",
-      "size": 15430,
-      "sha256": "8e333320da679e421c8f5abe017c23f983b30ef47af3cc75cdc85f697bbfffb3",
+      "file_id": "de77a3ffe96bc136",
+      "size": 15534,
+      "sha256": "d41b08677d1a852a1ee1285a6e2c980ec4197aef80d8cd950534e13f85311834",
       "license": "MIT",
       "watermarked": true
     },
@@ -80,9 +80,9 @@
     },
     {
       "path": "app.py",
-      "file_id": "ccb6fd50328e1f26",
-      "size": 28575,
-      "sha256": "efd3ae7b4788c4a050ec647630221f5ce14b329f555571c2905ed79c9168b63a",
+      "file_id": "115373040689bd1d",
+      "size": 28996,
+      "sha256": "d913214daccc3678454ab896a305a6218469481202837746a3d05556791ee663",
       "license": "MIT",
       "watermarked": true
     },
@@ -192,9 +192,9 @@
     },
     {
       "path": "docs/ip/FUSION-ARCHITECTURE.md",
-      "file_id": "8176e43738862dbb",
-      "size": 9366,
-      "sha256": "127823cd90b663bcb4a472b193bd1139209b8b32263f3a3b3c069a425e222e3b",
+      "file_id": "1b13a7a3be17bb1f",
+      "size": 11163,
+      "sha256": "1c24c4a0eaf41dbe0fcce35e25278272d6d95c0b118c5060a1cfe615275871e9",
       "license": "MIT",
       "watermarked": true
     },
@@ -600,9 +600,9 @@
     },
     {
       "path": "web/index.html",
-      "file_id": "8c2266a255335952",
-      "size": 39393,
-      "sha256": "810d06288bbc5346dddbc4bd8c01bab84d8ce0b4c27f58b524ca39d651170907",
+      "file_id": "126caa38ceec3fc7",
+      "size": 39488,
+      "sha256": "c472a4cb90dd80b9051ad4615c8a232cc8694f3b7d94a57e288026494913226b",
       "license": "MIT",
       "watermarked": true
     },
@@ -616,9 +616,9 @@
     },
     {
       "path": "web/subscribe.html",
-      "file_id": "f2f9a7f265c3d777",
-      "size": 18539,
-      "sha256": "7e0f46cab7e63f1c48ead326c5bff72e28aea0d6f85a91dd9778b59094698042",
+      "file_id": "95e0e8332e00ec52",
+      "size": 19178,
+      "sha256": "4140b204845f2f0e0230f03673f1c4db12f3f9bc6f8d2066ce3c794cabd6c090",
       "license": "MIT",
       "watermarked": true
     },

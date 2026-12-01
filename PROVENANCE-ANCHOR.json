@@ -1,23 +1,23 @@
 {
   "file_count": 79,
-  "generated_at": "2026-12-01T05:58:36+00:00",
+  "generated_at": "2026-12-01T06:09:55+00:00",
   "kind": "sentinel.priority-anchor",
   "license_layers": {
     "MIT": 72,
     "Proprietary": 7
   },
-  "merkle_root": "6f0e5f310dabd1ef709bea81c573f468258e723d6965ebc86d9093eff97b24e7",
+  "merkle_root": "de5e1b537fc18a35c3335119f0c93a6683107ab69dc5cd32f18e79b596c3c8a4",
   "seal": {
     "mode": "demo",
     "payload": {
       "kind": "sentinel.merkle.seal",
-      "root": "6f0e5f310dabd1ef709bea81c573f468258e723d6965ebc86d9093eff97b24e7",
+      "root": "de5e1b537fc18a35c3335119f0c93a6683107ab69dc5cd32f18e79b596c3c8a4",
       "v": 1
     },
     "public_key": "ab7260f20edab8208990343f0b9954b20b42b0bd81c8256bebab0c70d41750cc",
-    "root": "6f0e5f310dabd1ef709bea81c573f468258e723d6965ebc86d9093eff97b24e7",
-    "signature": "DEMO:2c060e6dd6b4927f7bcfc74992373dd6d992834a19567aa891ae4e758096d7f294a339793bdbcef16206f1331de164a699b21b4318bf5c2bed35217d927e8601"
+    "root": "de5e1b537fc18a35c3335119f0c93a6683107ab69dc5cd32f18e79b596c3c8a4",
+    "signature": "DEMO:f0642232b20f98f1de3af9f33465867907a2bad7c853aae9acc1ca3249731ad7530def52444b4f604f4939732dc1be214f4d55749fb4f72bd9479352bc8a0807"
   },
-  "statement": "SENTINEL v4：透明日志+Schema Registry+实名收款锚点；生产决策数据不入库。",
-  "version": 4
+  "statement": "SENTINEL v5：透明日志+Schema Registry+实名收款+日付体验票(tripwire)；生产决策数据不入库。",
+  "version": 5
 }

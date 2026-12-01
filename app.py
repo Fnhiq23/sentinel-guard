@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: ccb6fd50328e1f26
+# File-ID: 115373040689bd1d
 
 """SENTINEL FastAPI 服务：完成判定 + 资源放大防护网关的演示控制台。"""
 from __future__ import annotations
@@ -91,14 +91,18 @@ ACCOUNTS = {
 # 订阅计划（服务端单一事实来源；订阅页 JS 与之一致）
 SUBSCRIPTION_PLANS = {
     "growth": {
-        "name": "Growth", "monthly_usd": 99, "yearly_usd": 990,
-        "monthly_cny": 720, "yearly_cny": 7200,
+        "name": "Growth", "daily_usd": 3.99, "monthly_usd": 99, "yearly_usd": 990,
+        "daily_cny": 29, "monthly_cny": 720, "yearly_cny": 7200,
+        "daily_note": "24h 体验票：一次性付款试用一天，满意后升级月付可抵扣票款",
+        "paypal_daily": "https://www.paypal.me/fnhiq23/3.99USD",
         "paypal_monthly": "https://www.paypal.me/fnhiq23/99USD",
         "paypal_yearly": "https://www.paypal.me/fnhiq23/990USD",
     },
     "production": {
-        "name": "Production", "monthly_usd": 499, "yearly_usd": 4990,
-        "monthly_cny": 3590, "yearly_cny": 35900,
+        "name": "Production", "daily_usd": 19.99, "monthly_usd": 499, "yearly_usd": 4990,
+        "daily_cny": 149, "monthly_cny": 3590, "yearly_cny": 35900,
+        "daily_note": "24h 体验票：一次性付款试用一天，满意后升级月付可抵扣票款",
+        "paypal_daily": "https://www.paypal.me/fnhiq23/19.99USD",
         "paypal_monthly": "https://www.paypal.me/fnhiq23/499USD",
         "paypal_yearly": "https://www.paypal.me/fnhiq23/4990USD",
     },

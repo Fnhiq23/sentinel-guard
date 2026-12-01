@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 74eb18ee60bb8ca7
+File-ID: de77a3ffe96bc136
 -->
 
 # SENTINEL（哨兵）
@@ -209,7 +209,7 @@ if verdict and verdict.kind == "STOP":
 ## 联系与参与
 
 - **GitHub**：<https://github.com/Fnhiq23/sentinel-guard>（issue / PR / Discussion 都欢迎）
-- **托管版订阅**：<https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ> —— Growth $99/月（¥720）、Production $499/月（¥3590），年付省 2 个月；微信扫码 / PayPal 付款 + 邮件开通 + 手动续费
+- **托管版订阅**：<https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ> —— 三档：**日付体验票**（Growth $3.99/¥29、Production $19.99/¥149，24h 一次性、不绑卡、升级月付抵扣）、月付（$99/¥720、$499/¥3590）、年付（省 2 个月）；微信扫码 / PayPal + 邮件开通 + 手动续费
 - **设计伙伴**：<mailto:80306495@qq.com> —— 提供真实负载 trace，换取免费额度与早期支持
 - **一次性赞助**：<https://www.paypal.me/fnhiq23>
 

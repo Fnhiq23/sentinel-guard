@@ -3,7 +3,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: f2f9a7f265c3d777
+File-ID: 95e0e8332e00ec52
 -->
 
 <html lang="zh-CN">
@@ -98,6 +98,7 @@ File-ID: f2f9a7f265c3d777
   <p class="lead">开源自托管完全免费（见控制台「5 分钟自助接入」）。托管版替你运维网关、托管审计链与凭证校验、定期更新检测规则库。国内用户可用<b style="color:var(--green)">微信扫码</b>，海外用 PayPal；付款后一键发邮件开通。收款码由服务端签名清单固定，可验真伪。</p>
 
   <div class="toggle">
+    <button id="btnDaily" onclick="setCycle('daily')">按日付<span class="save">体验</span></button>
     <button id="btnMonthly" class="active" onclick="setCycle('monthly')">按月付</button>
     <button id="btnYearly" onclick="setCycle('yearly')">按年付<span class="save">省 2 个月</span></button>
   </div>
@@ -169,6 +170,7 @@ File-ID: f2f9a7f265c3d777
     <h3>⚠ 关于订阅方式（请先看）</h3>
     <ul>
       <li><b>双通道付款</b>：国内用户可用微信扫码（人民币定价），海外用 PayPal（美元定价）。两者都由作者实名账户收取，付款后发邮件开通。</li>
+      <li><b>日付是 24h 体验票，不是自动续费订阅</b>：Growth $3.99/¥29、Production $19.99/¥149，一次性付款、不绑卡、不自动续费。付款后 24h 内开通试用，<b>满意后升级月付可抵扣票款</b>。这是低门槛体验入口，不是长期订阅——薄利引流，把钱花在让你先试。</li>
       <li><b>微信额度提示</b>：微信个人收款码单笔/单日存在额度限制（通常单日累计约 500 元起，视账号而定）。<b style="color:var(--amber)">Production 档（¥3590/月）可能无法一次扫完</b>——大额的推荐用 PayPal，或分次扫码并在邮件中说明；如不便请邮件联系。</li>
       <li><b>收款码可验真</b>：页面上的微信收款码由服务端 Ed25519 签名清单固定 SHA256 指纹，并记入公开透明日志。得益于克隆者拿不到私钥，仿站若换成自己的码，指纹校验会失败——上方会显示校验状态。</li>
       <li><b>手动续费，非自动扣款</b>：个人收款码与 PayPal.me 都不支持自动续费；做法是「付款 + 到期邮件提醒」，不自动扣款，你始终掌控。</li>
@@ -204,36 +206,44 @@ File-ID: f2f9a7f265c3d777
 
 <script>
   const PLANS = {
-    growth: { monthly: 99, yearly: 990, cnyMonthly: 720, cnyYearly: 7200 },
-    prod:   { monthly: 499, yearly: 4990, cnyMonthly: 3590, cnyYearly: 35900 }
+    growth: { daily: 3.99, monthly: 99, yearly: 990, cnyDaily: 29, cnyMonthly: 720, cnyYearly: 7200 },
+    prod:   { daily: 19.99, monthly: 499, yearly: 4990, cnyDaily: 149, cnyMonthly: 3590, cnyYearly: 35900 }
+  };
+  const CYCLE_META = {
+    daily:   { suffix: '/ 天', note: '24h 体验票 · 满意后升级月付可抵扣票款', label: '日付体验' },
+    monthly: { suffix: '/ 月', note: '按月续费 · 可随时取消', label: '月付' },
+    yearly:  { suffix: '/ 年', note: '按年付费 · 相当于 10 个月价格', label: '年付' }
   };
   const EMAIL = '80306495@qq.com';
   let cycle = 'monthly';
 
   function setCycle(c) {
     cycle = c;
-    document.getElementById('btnMonthly').classList.toggle('active', c === 'monthly');
-    document.getElementById('btnYearly').classList.toggle('active', c === 'yearly');
+    ['daily','monthly','yearly'].forEach(function(k){
+      var b = document.getElementById('btn' + k.charAt(0).toUpperCase() + k.slice(1));
+      if (b) b.classList.toggle('active', c === k);
+    });
 
+    const meta = CYCLE_META[c];
     const g = PLANS.growth[c], p = PLANS.prod[c];
-    const suffix = c === 'monthly' ? '/ 月' : '/ 年';
-    const note = c === 'monthly' ? '按月续费 · 可随时取消' : '按年付费 · 相当于 10 个月价格';
+    const gc = PLANS.growth['cny' + c.charAt(0).toUpperCase() + c.slice(1)];
+    const pc = PLANS.prod['cny' + c.charAt(0).toUpperCase() + c.slice(1)];
 
-    document.getElementById('growthPrice').innerHTML = '$' + g + '<span>' + suffix + '</span>';
-    document.getElementById('prodPrice').innerHTML = '$' + p + '<span>' + suffix + '</span>';
-    document.getElementById('growthNote').textContent = note;
-    document.getElementById('prodNote').textContent = note;
+    document.getElementById('growthPrice').innerHTML = '$' + g + '<span>' + meta.suffix + '</span>';
+    document.getElementById('prodPrice').innerHTML = '$' + p + '<span>' + meta.suffix + '</span>';
+    document.getElementById('growthNote').textContent = meta.note;
+    document.getElementById('prodNote').textContent = meta.note;
     document.getElementById('growthAmt').textContent = '$' + g;
     document.getElementById('prodAmt').textContent = '$' + p;
 
-    document.getElementById('growthWxAmt').textContent = '¥' + (c === 'monthly' ? g.cnyMonthly : g.cnyYearly) + suffix;
-    document.getElementById('prodWxAmt').textContent = '¥' + (c === 'monthly' ? p.cnyMonthly : p.cnyYearly) + suffix;
+    document.getElementById('growthWxAmt').textContent = '¥' + gc + meta.suffix;
+    document.getElementById('prodWxAmt').textContent = '¥' + pc + meta.suffix;
 
     document.getElementById('growthPay').href = 'https://www.paypal.me/fnhiq23/' + g + 'USD';
     document.getElementById('prodPay').href = 'https://www.paypal.me/fnhiq23/' + p + 'USD';
 
-    setMail('growthMail', 'Growth', g, c);
-    setMail('prodMail', 'Production', p, c);
+    setMail('growthMail', 'Growth', g, c, gc);
+    setMail('prodMail', 'Production', p, c, pc);
   }
 
   function setPay(plan, method) {
@@ -249,12 +259,9 @@ File-ID: f2f9a7f265c3d777
     });
   }
 
-  function setMail(id, name, amount, c) {
-    const period = c === 'monthly' ? '月付' : '年付';
+  function setMail(id, name, amount, c, amtCNY) {
+    const period = CYCLE_META[c].label;
     const subject = 'SENTINEL 订阅开通 - ' + name + ' ' + period;
-    const amtCNY = name === 'Growth'
-      ? (c === 'monthly' ? PLANS.growth.cnyMonthly : PLANS.growth.cnyYearly)
-      : (c === 'monthly' ? PLANS.prod.cnyMonthly : PLANS.prod.cnyYearly);
     const body = '你好，\n\n我已完成付款，申请开通 SENTINEL 托管版：\n\n'
       + '套餐：' + name + '\n'
       + '周期：' + period + '\n'
