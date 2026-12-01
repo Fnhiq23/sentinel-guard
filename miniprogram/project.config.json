@@ -1,0 +1,15 @@
+{
+  "description": "SENTINEL guard 展示骨架（个人主体，不含支付）",
+  "packOptions": { "ignore": [] },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.0",
+  "appid": "touristappid",
+  "projectname": "sentinel-guard-showcase",
+  "condition": {}
+}

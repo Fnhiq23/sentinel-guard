@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarTitleText": "SENTINEL",
+    "navigationBarBackgroundColor": "#080c14",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#080c14",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

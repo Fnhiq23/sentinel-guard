@@ -1,10 +1,10 @@
 {
   "tool": "sentinel-watermark",
   "version": "1.0.0",
-  "generated_at": "2026-12-01T06:09:55+00:00",
+  "generated_at": "2026-12-01T06:19:50+00:00",
   "protocol": "SENTINEL-CREATIVE-2026-FNHIQ23",
-  "merkle_root": "de5e1b537fc18a35c3335119f0c93a6683107ab69dc5cd32f18e79b596c3c8a4",
-  "file_count": 79,
+  "merkle_root": "502f3a4d990927749d9d8f5d3c86be36b9042587e44627e96269308f00cd3c2e",
+  "file_count": 85,
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -64,9 +64,9 @@
     },
     {
       "path": "README.md",
-      "file_id": "de77a3ffe96bc136",
-      "size": 15534,
-      "sha256": "d41b08677d1a852a1ee1285a6e2c980ec4197aef80d8cd950534e13f85311834",
+      "file_id": "183e39729998710e",
+      "size": 16061,
+      "sha256": "51aeec32d71f5014472a38d09af34b89a7fb484bd2add1af93f623aac7a6f5b2",
       "license": "MIT",
       "watermarked": true
     },
@@ -80,9 +80,9 @@
     },
     {
       "path": "app.py",
-      "file_id": "115373040689bd1d",
-      "size": 28996,
-      "sha256": "d913214daccc3678454ab896a305a6218469481202837746a3d05556791ee663",
+      "file_id": "fed64402841190ed",
+      "size": 29272,
+      "sha256": "6e96df6dc02d98b67183b8028e0d5d822adf3b72b8c78a4696ae9947d0535e3b",
       "license": "MIT",
       "watermarked": true
     },
@@ -235,6 +235,14 @@
       "file_id": "5fc8a16b38b2b5fc",
       "size": 2421,
       "sha256": "6970930ef38a3f621a91b63105d9d4dc8c8754b20c895b49c2c86d240521d631",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "docs/outreach/WECHAT-GROUP-LAUNCH.md",
+      "file_id": "09e912a638920a8b",
+      "size": 5772,
+      "sha256": "bdc99dc3b284d9344a16d36e2c0a25a58554f22352cf82848603a3acb2bdc3b6",
       "license": "MIT",
       "watermarked": true
     },
@@ -463,6 +471,38 @@
       "watermarked": true
     },
     {
+      "path": "miniprogram/README.md",
+      "file_id": "4c9b5748436278c8",
+      "size": 3109,
+      "sha256": "71d0510589a24e4cfbf284f328d1b13bbf7aef6bf24d68d654db71c9d5f90073",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "miniprogram/app.js",
+      "file_id": "cb6eb441af537410",
+      "size": 377,
+      "sha256": "8e5500c293aa7e709b0842a66f76c95bd0f15efced013a0a3db4fae477fb3448",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "miniprogram/pages/about/about.js",
+      "file_id": "cf0f2423dd5a159e",
+      "size": 323,
+      "sha256": "dd746f361fdda361b4a8b31730cd42c9acb1ba6c493ff1495e6b26702ba16a27",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "miniprogram/pages/index/index.js",
+      "file_id": "e2b29225e103d21a",
+      "size": 351,
+      "sha256": "7d753c9e3855bc0ca999b6464ea287fc3ece5b7c21e43f2598ae063092a3b61d",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
       "path": "tests/test_cts.py",
       "file_id": "185824f55a641eb5",
       "size": 14510,
@@ -587,6 +627,14 @@
       "file_id": "b11f5c8052db48cd",
       "size": 29319,
       "sha256": "e9aeecd521a57b8fd744ba312670072e1573ea84de6efc5aeaa48138ef4d709c",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "web/daily.html",
+      "file_id": "9eb45ba178f28386",
+      "size": 12947,
+      "sha256": "6148c3bda5a7434fa226f4a2e25dd242fac0be0df1d0cda6c36a97ac2396043f",
       "license": "MIT",
       "watermarked": true
     },

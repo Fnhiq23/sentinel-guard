@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: de77a3ffe96bc136
+File-ID: 183e39729998710e
 -->
 
 # SENTINEL（哨兵）
@@ -127,7 +127,8 @@ sentinel-guard/
 │   └── attestation.py          # HMAC 贡献证明 + SVG 徽章
 ├── tools/watermark.py          # SPDX 水印注入 + merkle 优先权证明
 ├── examples/                   # 5 个框架 adapter 示例（paperclip/crewai/autogen/langgraph/mcp）
-├── web/                        # index / protocol / waitlist / economy / subscribe 五个页面
+├── web/                        # index / protocol / waitlist / economy / subscribe / daily 六个页面
+├── miniprogram/                # 微信小程序展示骨架（个人主体，不含支付，见 README）
 ├── cts/schema/                 # CTS 官方 schema registry（JSON Schema + 签名清单 + 版本协商）
 ├── tests/                      # 101 个测试
 ├── PROVENANCE-ANCHOR.json      # merkle root 优先权锚定载荷
@@ -143,7 +144,10 @@ sentinel-guard/
 | 我想了解… | 去看 |
 |---|---|
 | 这是什么、怎么跑 | 本文件 |
-| 订阅托管版（微信扫码 / PayPal / 手动续费） | [在线订阅页](https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ) |
+| 订阅托管版（日付¥29 / 月付 / 年付，微信+PayPal） | [在线订阅页](https://a76652e4e46f3005f.app.workbuddy.host/subscribe?sharecode=GHCUDXGJQZ) |
+| 微信群推广专用移动落地页（3 秒看懂·一键日付） | [日付落地页](https://a76652e4e46f3005f.app.workbuddy.host/daily?sharecode=GHCUDXGJQZ) |
+| 引爆程序员圈：微信群推广执行方案 | [`docs/outreach/WECHAT-GROUP-LAUNCH.md`](docs/outreach/WECHAT-GROUP-LAUNCH.md) |
+| 微信小程序展示骨架（个人主体，不含支付） | [`miniprogram/`](miniprogram/) |
 | 完成判定的技术 RFC | [`docs/RFC-completion-truthiness.md`](docs/RFC-completion-truthiness.md) |
 | CTS 开放协议规范 | [`docs/infrastructure/CTS-SPEC.md`](docs/infrastructure/CTS-SPEC.md) · [在线文档站](https://a76652e4e46f3005f.app.workbuddy.host/protocol?sharecode=GHCUDXGJQZ) |
 | 为什么要做成基础设施 | [`docs/infrastructure/STRATEGY.md`](docs/infrastructure/STRATEGY.md) |

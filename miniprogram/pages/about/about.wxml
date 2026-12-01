@@ -1,0 +1,17 @@
+<view class="wrap">
+  <view class="card">
+    <view class="h2">关于 SENTINEL</view>
+    <view class="p">Agent 运行时完成判定与资源放大防护网关。检测 AI Agent 的循环 / 超服务（overserve）导致的 token 浪费，在任务完成或异常时自动停下。</view>
+  </view>
+
+  <view class="card">
+    <view class="h2">开放与透明</view>
+    <view class="p">· 代码 MIT 开源<br/>· CTS v0.1 事件协议公开<br/>· 判定算法可自托管审阅<br/>· 在线演示可自行复现</view>
+  </view>
+
+  <view class="card">
+    <view class="h2">获取源码 / 在线演示</view>
+    <view class="p mono cy" user-select="true">github.com/Fnhiq23/sentinel-guard</view>
+    <view class="p" style="margin-top:16rpx">因平台规范，本小程序仅作展示，不提供购买入口。完整能力与托管版见 GitHub 仓库说明。</view>
+  </view>
+</view>

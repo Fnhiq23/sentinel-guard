@@ -1,0 +1,24 @@
+<view class="wrap">
+  <view class="card">
+    <view class="mono cy" style="font-size:22rpx;letter-spacing:2rpx">SENTINEL · AGENT TOKEN WASTE GUARD</view>
+    <view class="h1">你的 Agent 正在<br/>烧掉无用 Token</view>
+    <view class="p">调试循环、第三方状态轮询反复空转。SENTINEL 在任务完成或异常时当场掐断。</view>
+  </view>
+
+  <view class="card">
+    <view class="h2">真实演示数据</view>
+    <view style="display:flex;justify-content:space-around;text-align:center">
+      <view><view class="num">17.7×</view><view class="p">资源放大</view></view>
+      <view><view class="num">第6步</view><view class="p">当场掐断</view></view>
+      <view><view class="num">$0.78</view><view class="p">单次省下</view></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="h2">能力</view>
+    <view class="p">· 循环 / 超服务检测（simhash + 加权评分）<br/>· CTS v0.1 开放事件协议<br/>· 审计链与凭证验真<br/>· 5 个框架 adapter · 可自托管</view>
+  </view>
+
+  <button class="btn" open-type="share">分享给同事</button>
+  <view class="p" style="text-align:center;margin-top:24rpx">MIT 开源 · 代码与协议全部公开可审计</view>
+</view>

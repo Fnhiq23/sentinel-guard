@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: 115373040689bd1d
+# File-ID: fed64402841190ed
 
 """SENTINEL FastAPI 服务：完成判定 + 资源放大防护网关的演示控制台。"""
 from __future__ import annotations
@@ -74,6 +74,12 @@ def economy_page() -> FileResponse:
 def subscribe_page() -> FileResponse:
     """托管版订阅收银台（PayPal.me 预设金额 + 手动续费）。"""
     return FileResponse(WEB_DIR / "subscribe.html", media_type="text/html; charset=utf-8")
+
+
+@app.get("/daily", include_in_schema=False)
+def daily_page() -> FileResponse:
+    """微信群传播专用的移动端日付落地页（首屏钩子 + 3 秒看懂 + 一键日付）。"""
+    return FileResponse(WEB_DIR / "daily.html", media_type="text/html; charset=utf-8")
 
 
 # 三个账户的规范化配置（服务端单一事实来源；前端页面与文档与之保持一致）
