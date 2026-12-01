@@ -1,9 +1,9 @@
 {
   "tool": "sentinel-watermark",
   "version": "1.0.0",
-  "generated_at": "2026-12-01T02:39:55+00:00",
+  "generated_at": "2026-12-01T02:43:25+00:00",
   "protocol": "SENTINEL-CREATIVE-2026-FNHIQ23",
-  "merkle_root": "c1da4f30bc676ee61c64784277b9c68110cf2c43559e278a9aaa42852e994c4e",
+  "merkle_root": "c460b1bb478ff77a43064364d13ed637b28e1e4e156739ce9806854bdc6d9888",
   "file_count": 69,
   "files": [
     {
@@ -56,17 +56,17 @@
     },
     {
       "path": "LICENSING.md",
-      "file_id": "a6aca6ed38929c73",
-      "size": 4020,
-      "sha256": "2a76d8d0a76f4dcf92ee1b1b6d35c46fa1849ad3798752ac49448d2b622799d8",
+      "file_id": "8c07f06d41556030",
+      "size": 4651,
+      "sha256": "d26e8bf233557a5d6fd34eea7da5c8abb3056467113db3347cfe0c9c1661e3b7",
       "license": "MIT",
       "watermarked": true
     },
     {
       "path": "README.md",
-      "file_id": "4f24b1a3500aa0a1",
-      "size": 13269,
-      "sha256": "c87c7733d6bf04b5267e752ea58b58e148916a47dc3c1e7a8604d51f06438b32",
+      "file_id": "e5cc901123c35839",
+      "size": 13467,
+      "sha256": "5ace636bb9583f1fa30a50f07c2607c9d46b756ceafa0d3c9bbb44e50d2c34b2",
       "license": "MIT",
       "watermarked": true
     },

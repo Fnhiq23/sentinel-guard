@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 4f24b1a3500aa0a1
+File-ID: e5cc901123c35839
 -->
 
 # SENTINEL（哨兵）
@@ -219,8 +219,8 @@ if verdict and verdict.kind == "STOP":
 |---|---|---|
 | 参考实现 / 检测器 / SDK / web | **MIT**（[`LICENSE`](LICENSE)） | 检测器、网关、策略、CTS SDK、演示页、水印工具、测试 |
 | CTS 协议文本 | **CC-BY 4.0** | 署名 "Completion Truthiness Semantics (CTS) v0.1, Fnhiq23" |
-| **信任根 / 生产规则包** | **Proprietary（保留所有权利）** | `guard/trust.py`、`guard/rules.py`、服务端私钥与规则库 |
+| **信任根 / 生产规则包** | **Proprietary（保留所有权利）** | `guard/trust.py`、`guard/rules.py`（源码可见仅供审计，不构成 MIT 授权）、服务端私钥与规则库 |
 
-**为什么这样分**：检测算法可以 clone，但服务端私钥（`SENTINEL_SIGNING_KEY`）与持续更新的生产规则包 clone 不走。开源版跑演示，生产级的签名凭证与精度规则只由托管端签发——克隆者复刻得了代码，复刻不了模式。详见 [`LICENSING.md`](LICENSING.md) 与 [`docs/ip/FUSION-ARCHITECTURE.md`](docs/ip/FUSION-ARCHITECTURE.md)。
+**为什么这样分**：检测算法可以 clone，但服务端私钥（`SENTINEL_SIGNING_KEY`）与持续更新的生产规则包 clone 不走。专有文件的源码随仓库公开**仅供审计接口契约，不构成使用许可**（密码学算法本身是公开的 Ed25519 标准）。开源版跑演示，生产级的签名凭证与精度规则只由托管端签发——克隆者复刻得了代码，复刻不了模式。详见 [`LICENSING.md`](LICENSING.md) 与 [`docs/ip/FUSION-ARCHITECTURE.md`](docs/ip/FUSION-ARCHITECTURE.md)。
 
 优先权证据：`MANIFEST.json` 的 merkle root 已通过 OpenTimestamps 锚定（`PROVENANCE-ANCHOR.json` + `.ots`）。商标 "SENTINEL"/"CTS" 不随任何许可转让，见 [`docs/ip/TRADEMARK.md`](docs/ip/TRADEMARK.md)、[`TRADEMARK-SEARCH.md`](docs/ip/TRADEMARK-SEARCH.md)。学术引用见 [`CITATION.cff`](CITATION.cff)。
