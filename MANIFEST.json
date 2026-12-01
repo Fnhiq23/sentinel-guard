@@ -1,10 +1,10 @@
 {
   "tool": "sentinel-watermark",
   "version": "1.0.0",
-  "generated_at": "2026-12-01T02:43:25+00:00",
+  "generated_at": "2026-12-01T02:58:01+00:00",
   "protocol": "SENTINEL-CREATIVE-2026-FNHIQ23",
-  "merkle_root": "c460b1bb478ff77a43064364d13ed637b28e1e4e156739ce9806854bdc6d9888",
-  "file_count": 69,
+  "merkle_root": "afc0336a9cc20f7cb8bbf7c695f51d1baa5378fd8abb0026eec620682979ff51",
+  "file_count": 72,
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -56,17 +56,17 @@
     },
     {
       "path": "LICENSING.md",
-      "file_id": "8c07f06d41556030",
-      "size": 4651,
-      "sha256": "d26e8bf233557a5d6fd34eea7da5c8abb3056467113db3347cfe0c9c1661e3b7",
+      "file_id": "338f379af23860f7",
+      "size": 5344,
+      "sha256": "22c890110d0abe37e028de244e41cd4bd9febab85c0a7c36534a3a54bb300fa5",
       "license": "MIT",
       "watermarked": true
     },
     {
       "path": "README.md",
-      "file_id": "e5cc901123c35839",
-      "size": 13467,
-      "sha256": "5ace636bb9583f1fa30a50f07c2607c9d46b756ceafa0d3c9bbb44e50d2c34b2",
+      "file_id": "91d31f6df3a44940",
+      "size": 14067,
+      "sha256": "66943d910f95dff27848f60867d39c4ecc247ab5244ae7208dd728a8648ae772",
       "license": "MIT",
       "watermarked": true
     },
@@ -80,9 +80,9 @@
     },
     {
       "path": "app.py",
-      "file_id": "03d07e961c151e5c",
-      "size": 17657,
-      "sha256": "0267238f84796962ae41683afe79a98ed5c8e6723e1d13b6f043f99dcad32807",
+      "file_id": "341788534f189212",
+      "size": 21767,
+      "sha256": "ec913e7bfb2fcc3cefea9ad18bba230d53d00144309b1e240e187952380e26b8",
       "license": "MIT",
       "watermarked": true
     },
@@ -176,9 +176,9 @@
     },
     {
       "path": "docs/ip/FUSION-ARCHITECTURE.md",
-      "file_id": "6838f5909795e94e",
-      "size": 5107,
-      "sha256": "f3c77fa7f566ffc83974303fd0acdedb885ae11bffbf0c98a4693c36b73a79a1",
+      "file_id": "1a516758b6b8487e",
+      "size": 6523,
+      "sha256": "ceb172b2859f5004f9e30a2ae9b80f9fed0f35b1bd382ac88009c5cf9f47d83c",
       "license": "MIT",
       "watermarked": true
     },
@@ -351,6 +351,14 @@
       "watermarked": true
     },
     {
+      "path": "guard/decision.py",
+      "file_id": "fd1854a7843769e2",
+      "size": 4364,
+      "sha256": "b27b7453adda0316817a10f0e48814eab7d924b2c087cdd24fd02064586a0f81",
+      "license": "Proprietary",
+      "watermarked": true
+    },
+    {
       "path": "guard/detector.py",
       "file_id": "ac63e395a54d0d6f",
       "size": 11250,
@@ -360,10 +368,18 @@
     },
     {
       "path": "guard/gateway.py",
-      "file_id": "506599560990e1ab",
-      "size": 7133,
-      "sha256": "96e55ca28422a8eadd8bf2872d3896c6a4174b3d8ff16ce023c3f9b05947be1b",
+      "file_id": "294b00d18dbadc30",
+      "size": 7612,
+      "sha256": "484f00de02febdaa1efab9dc7e81b6338cc7c3e828b5fbdc4cd4dab5e6245b6e",
       "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "guard/license.py",
+      "file_id": "00b053ef5c20893a",
+      "size": 5324,
+      "sha256": "9acc84e6ea4272cb3f348c7a25ec5747264f503fdbc3d6494c3a167cd4be9169",
+      "license": "Proprietary",
       "watermarked": true
     },
     {
@@ -376,9 +392,9 @@
     },
     {
       "path": "guard/providers.py",
-      "file_id": "fa9c85e2550cb8e1",
-      "size": 9528,
-      "sha256": "5976400720c8f5f7f51d3d83a615e9523fd98a58c44df67774325b9514140594",
+      "file_id": "203203a1ba5e6afc",
+      "size": 11372,
+      "sha256": "dba774207229157fcfbd7682687b5b3a1ac1d5fd50e136776dd0d4f2fd421240",
       "license": "MIT",
       "watermarked": true
     },
@@ -392,9 +408,9 @@
     },
     {
       "path": "guard/rules.py",
-      "file_id": "c0e8975d3cb6acc7",
-      "size": 4292,
-      "sha256": "060f4b6efd548d0b0ec6b548f7e14e9ab650e49a6f952e5574827f21dc162896",
+      "file_id": "c5cf09bd15a922c1",
+      "size": 5928,
+      "sha256": "fae2823b4aaf26ada22d6788232638d779643c82c66a132e75427741c0d4920d",
       "license": "Proprietary",
       "watermarked": true
     },
@@ -435,6 +451,14 @@
       "file_id": "289e9971fc181265",
       "size": 15938,
       "sha256": "ae83a228f2def9b5b83d5af2d390ac6408bbbe08eb3e0d5a1d1768be5bdb1301",
+      "license": "MIT",
+      "watermarked": true
+    },
+    {
+      "path": "tests/test_fusion.py",
+      "file_id": "1d94b2693d9a23b5",
+      "size": 4769,
+      "sha256": "e630d547589bd91496c51acf96bb6682c1dac23818a309bfb90c404547407208",
       "license": "MIT",
       "watermarked": true
     },

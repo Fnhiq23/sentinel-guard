@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 6838f5909795e94e
+File-ID: 1a516758b6b8487e
 -->
 
 <!--
@@ -12,76 +12,95 @@ SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
 File-ID: PENDING-WATERMARK
 -->
 
-# 融合架构：开源门面 + 专有核心（第一性原理设计）
+# 深度融合架构 v2：算法开源、决策数据闭源（第一性原理设计）
 
-> v1 · 2026-12-01 · 基于三份 Agent 深度扫描（IP 法律 / 竞品全网 / 资产审计）综合结论
+> v2 · 2026-12-01 · 基于三份 Agent 深度扫描（代码架构 / License与黑产 / CTS协议）综合结论
+> v1 的教训：把"生产规则包"硬编码在公开 `rules.py` 里是错的——公开文件不构成商业秘密，克隆者能复刻出几乎相同判定。v2 物理修正了这一点。
 
-## 1. 第一性原理：模式 ≠ 代码
+## 1. 第一性原理：什么真正不可复制
 
-克隆者能复制的是**代码**（MIT 已合法授权），复制不了的是：
+> **模式 = 可验真的信任 × 持续更新的决策数据 × 服务端判定状态 × 责任主体**
 
-> **模式 = 信任 × 持续交付 × 责任主体 × 网络效应**
+三个 Agent 的终局结论一致：
 
-- **信任**：Ed25519 签名凭证——算法可抄，私钥抄不走；公钥验真使伪造凭证立刻暴露。
-- **持续交付**：生产规则包按攻击样本迭代，克隆者拿到的是静态快照。
-- **责任主体**：托管审计链 + 合规报告需要真实主体背书。
-- **网络效应**：CTS 协议作为事实标准，接入越多、模式库越准。
-
-纯开源挡不住克隆（已授权且 0 用户）；纯闭源杀死获客（安全工具靠可审计建信任，0 用户下改许可必翻车——Elastic/Redis/MongoDB 都是先有生态才改，且都被 fork）。**所以必须融合。**
-
-## 2. 三条 Agent 证据链的交叉结论
-
-| Agent | 关键结论 |
+| Agent | 铁律 |
 |---|---|
-| IP 法律 | 著作权自动取得、软著登记免费；商业秘密三要件中"保密措施"最关键（指导案例 264：不设权限=不构秘密）；广知院 2025-10 判 GPL 为附解除条件合同赔 50 万——**切勿在 MIT 上叠保留条款**；主推分层双许可 |
-| 竞品全网 | Langfuse 把 tracing 全 MIT、只把 SCIM/审计日志/RBAC 商业授权→被 ClickHouse 收购；直接威胁 LoopGuard（MIT/Go，2026.7）已出现；0 用户全私有=自断获客 |
-| 资产审计 | 现有 HMAC 密钥硬编码 `sentinel-demo-hmac-key-v1` 可伪造；merkle root 无外部锚定可事后倒签；商标专利均未注册 |
+| 代码架构 | "标记闭源"≠"保密"；公开文件不构成商业秘密。**决策数据必须物理移出公开仓库** |
+| License/黑产 | 客户端没有绝对安全（验签结果可被模块字典替换）；**编译混淆是错觉**，护城河是"持续签名规则更新 + 托管验真" |
+| CTS 协议 | 采集事件天然失真（args 只剩 hash、目标只剩指纹），**生产判定必须回到有原始数据的服务端** |
 
-## 3. 架构分层（现状）
+推演结论：**没有任何客户端技术能阻止复制**（MIT 已授权、代码在用户机器上）。唯一成立的护城河是把**决策数据 + 判定状态 + 验真权**放在服务端，开源层只留"能跑但判不准"的参考实现。
+
+## 2. v2 架构（已落地）
 
 ```
-开源仓库（获客/信任/标准）          专有服务端（价值捕获/护城河）
-─────────────────────────────      ─────────────────────────────
-guard/detector.py  算法骨架         guard/trust.py    Ed25519 私钥签名
-guard/gateway.py   编排              guard/rules.py    生产规则包 v2026.12+
-guard/policy.py    策略接口          SENTINEL_SIGNING_KEY 环境变量（不入库）
-cts/*              CTS 协议          OpenTimestamps   优先权时间锚定
-examples/*         接入示例          托管审计链/验真 API
-web/*              演示台
-tools/watermark.py 水印/merkle
+公开仓库（获客/信任/标准）             服务端（价值捕获/护城河）
+───────────────────────────           ─────────────────────────────
+detector.py  完整公开算法              运行时环境变量 SENTINEL_RULEPACK_JSON
+simhash/jaccard/8信号加权               → 真实决策数据（阈值/权重/白名单/模式库）
+gateway.py   可插拔判定入口              → 永不写入仓库/清单/公开产物
+decision.py  ReferenceBackend(演示阈值)   ProductionBackend（license门控+签名规则注入）
+license.py   公钥验签（无私钥）            Ed25519 私钥签发 license / 规则包 / verdict_ref
+cts/         采集+本地provisional         POST /api/cts/decide 持有判定状态
+web/*        演示台                      托管审计链 / 验真 / 合规凭证
+tools/watermark.py  水印+merkle           OpenTimestamps 优先权锚定
 ```
 
-**故意留的"缺腿"**：开源 detector 自带**演示阈值**（stop=0.65）；生产精度阈值（0.58）、信号权重、状态工具白名单、攻击模式库**只在服务端规则包里**，且经签名。克隆者跑演示可以，做生产会漏判，且拿不到签名更新。
+**"缺腿"设计**：克隆者 clone 后得到 `ReferenceBackend`——算法完整、能跑 demo，但阈值是演示基线（stop=0.65 / pending_limit=3），且拿不到服务端签名的生产规则（无私钥签不出 license）。实测同一 overserve 轨迹：演示版 STOP@6，生产版（pending_limit=2）STOP@5——**判得慢一拍、漏判新攻击、无法验真**。
 
-## 4. 导购闭环（开源 → 托管）
+## 3. 四个核心机制（代码已实现）
 
-1. 开源版命中新攻击模式但用演示阈值漏判时，提示"需云端规则 v2026.12 → 升级托管版"。
-2. CTS 规范引用官方验真端点 `/api/trust/verify`——第三方实现要验真就得回到服务端。
-3. merkle root 发布到 OpenTimestamps，完整清单 + 签名留服务端。
-4. 文档/演示台的订阅 CTA 导向 `/subscribe`。
+### 3.1 决策数据物理外置（`guard/rules.py`）
+- 公开文件只有 `DEMO_DEFAULTS`（=演示值，与 detector 默认一致）
+- 真实规则包只在服务端运行时从 `SENTINEL_RULEPACK_JSON` / `_FILE` 读取
+- `is_production_rules()` 判定是否加载了真实数据；`/api/capabilities` 对外暴露状态
+- 签名规则包 `mode` 字段：无私钥或无真实数据时为 `demo`，验真端拒绝
 
-## 5. 信任根实现（已落地）
+### 3.2 License 门控（`guard/license.py`）
+- token = `base64url(canonical JSON) + "." + Ed25519签名`
+- payload: `kind/v/tenant/tier/features[]/iat/exp/ruleset_ver/nonce/iss`
+- 验证链：验签 → 钉住公钥 → 拒 DEMO → 有效期（含防时钟回拨）→ 功能位
+- 能防：伪造、改到期、跨租户、改功能位、轻度回拨；**不能防**：root 改分支/删状态/时区欺诈（诚实边界，需 TEE 才根治）
 
-- `guard/trust.py`：`TrustRoot` 类，Ed25519 签发/验真。私钥从 `SENTINEL_SIGNING_KEY` 或 `SENTINEL_KEY_FILE` 读取，**不入库**；缺省 demo 模式的签名带 `DEMO:` 前缀，公开验真端一律拒绝。
-- `guard/rules.py`：生产规则包签发/验真，`to_policy_kwargs()` 可直接驱动开源 detector。
-- 服务端 API：`/api/trust/public-key`（公钥）、`/api/rules/current`（签名规则包）、`/api/trust/verify`（公开验真）、`/api/ip/seal`（merkle 签名凭证）。
-- `PROVENANCE-ANCHOR.json` + `.ots`：merkle root 的 OpenTimestamps 真实日历锚定。
+### 3.3 可插拔后端（`guard/decision.py`）
+- `DecisionBackend` Protocol：`observe(event) -> Verdict` + `mode`
+- `load_backend(task, rulepack, license)`：license 验签 + 功能位 + 规则包验签任一失败 → `ReferenceBackend`
+- `gateway.py` 判定入口改为 `load_backend()`，向后兼容（默认 ReferenceBackend）
 
-## 6. 部署私钥指引（生产）
+### 3.4 服务端判定（`POST /api/cts/decide`）
+- 接收原始 `GuardEvent` 序列（而非失真的 CTS 事件——生产判定需要原始 args/rationale）
+- 服务端持有判定状态机 + 生产规则，返回带 Ed25519 签名的 `verdict_ref`
+- fork 的客户端能采集，但判定状态与验真权留在这里
+
+## 4. 为什么不走编译混淆（诚实取舍）
+
+Agent 扫描给出真实案例：Nuitka 商业软件被逆向时"源码还原失败"，但验签结果通过模块字典调用可被替换；pyarmor+pyinstaller 被一键还原。结论：**编译强 ≠ 授权强**。个人开发者 0 用户阶段，编译混淆 ROI 极低、还需多平台 wheel。所以本项目选择：**算法全公开（可审计、占标准）+ 决策数据服务端化**。
+
+## 5. 导购闭环（开源 → 托管）
+
+1. `/api/capabilities` 公开能力分层矩阵——边界写死（避免 open-core"诱饵"指责）
+2. 开源版判不准新攻击 → 文档/演示提示"需云端规则 v2026.12 → 升级"
+3. CTS 规范引用官方 `/api/trust/verify`、`/api/cts/decide`——第三方要验真/正式判定必须回服务端
+4. `/subscribe` 订阅页承接转化
+
+## 6. 部署生产模式的步骤
 
 ```bash
-# 生成私钥种子（仅一次，妥善离线保管，绝不提交仓库）
+# 1) 生成并离线保管 Ed25519 私钥种子
 openssl rand -hex 32
 
-# 部署时通过环境变量注入（不要写进代码/文件）
-export SENTINEL_SIGNING_KEY=<上一步输出的64位hex>
+# 2) 准备生产规则包 JSON（真实决策数据，不入库）
+#    写入服务器安全位置，例如 /secure/sentinel-rules.json
+
+# 3) 部署时注入环境变量（仅服务端）
+export SENTINEL_SIGNING_KEY=<私钥种子>
+export SENTINEL_RULEPACK_FILE=/secure/sentinel-rules.json
+export SENTINEL_TRUST_PUBLIC_KEY=<对应公钥>
+# 客户端 license 通过 SENTINEL_LICENSE / SENTINEL_LICENSE_FILE 注入
 ```
 
-若未设置，服务自动进入 demo 模式，所有签名带 `DEMO:` 前缀、公开验真端拒绝——**安全地失败**，不会误发可被当作官方的凭证。
+未设置时自动降级 demo 模式（签名带 `DEMO:` 前缀、验真端拒绝）——**安全地失败**，不会误发可被当作官方的凭证。
 
 ## 7. 剩余法律动作（需主体/预算，当前不执行）
 
-- 商标：SENTINEL guard 整体 + 防御标，NICE 9/42 类检索与申请（见 `TRADEMARK-SEARCH.md`）。
-- 软著登记：官费已免，可自行申请作为维权初步证据。
-- 专利：仅防御性布局，个人成本过高，暂缓。
-- 商业秘密：生产规则包、客户名单落实权限分级 + 访问日志 + NDA + 密级标识（法律要件）。
+商标（NICE 9/42，见 `TRADEMARK-SEARCH.md`）、软著登记、专利防御布局、商业秘密的制度性保密措施（权限分级+日志+NDA）。0 用户阶段优先验证付费转化，不打官司。

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: 506599560990e1ab
+# File-ID: 294b00d18dbadc30
 
 """拦截网关：预算硬停 + 语义完成判定 + 不可篡改审计。"""
 from __future__ import annotations
@@ -70,12 +70,18 @@ class Gateway:
         model: str = "gpt-4o",
         secret_key: str = "sentinel-demo-hmac-key-v1",
         task_text: str = "",
+        backend: Any = None,
+        license_token: str = "",
     ) -> None:
         self.cap = float(cap_usd)
         self.model = model
         self.secret_key = secret_key
         self.task_text = task_text
         self.spent = 0.0
+        # 可插拔判定后端：缺省走 ReferenceBackend（公开算法+演示阈值）；
+        # 生产环境传 license_token/backend 激活 ProductionBackend。
+        self._backend = backend
+        self._license_token = license_token
 
         if model not in PRICES:
             raise ValueError(f"价格表中没有模型 {model}")
@@ -105,7 +111,12 @@ class Gateway:
             if events and getattr(events[0], "trace_id", "")
             else "TRC-" + uuid.uuid4().hex[:12]
         )
-        detector = CompletionDetector(self.task_text)
+        if self._backend is not None:
+            detector = self._backend
+        else:
+            from .decision import load_backend
+
+            detector = load_backend(self.task_text, license_token=self._license_token)
         chain = AuditChain(trace_id, self.secret_key)
 
         processed: List[Dict[str, Any]] = []

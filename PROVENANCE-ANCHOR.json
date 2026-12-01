@@ -1,23 +1,23 @@
 {
-  "file_count": 69,
-  "generated_at": "2026-12-01T02:43:25+00:00",
+  "file_count": 72,
+  "generated_at": "2026-12-01T02:58:01+00:00",
   "kind": "sentinel.priority-anchor",
   "license_layers": {
-    "MIT": 67,
-    "Proprietary": 2
+    "MIT": 68,
+    "Proprietary": 4
   },
-  "merkle_root": "c460b1bb478ff77a43064364d13ed637b28e1e4e156739ce9806854bdc6d9888",
+  "merkle_root": "afc0336a9cc20f7cb8bbf7c695f51d1baa5378fd8abb0026eec620682979ff51",
   "seal": {
     "mode": "demo",
     "payload": {
       "kind": "sentinel.merkle.seal",
-      "root": "c460b1bb478ff77a43064364d13ed637b28e1e4e156739ce9806854bdc6d9888",
+      "root": "afc0336a9cc20f7cb8bbf7c695f51d1baa5378fd8abb0026eec620682979ff51",
       "v": 1
     },
     "public_key": "ab7260f20edab8208990343f0b9954b20b42b0bd81c8256bebab0c70d41750cc",
-    "root": "c460b1bb478ff77a43064364d13ed637b28e1e4e156739ce9806854bdc6d9888",
-    "signature": "DEMO:7e173ab0289d3e3dd50df3aa02af3dd99b20096f618f6c4b916d28cae078fd00e19c18d740d8a4b5211f56c0ee3b38015c8ac5e836cb377ecf3ee2130b6c580b"
+    "root": "afc0336a9cc20f7cb8bbf7c695f51d1baa5378fd8abb0026eec620682979ff51",
+    "signature": "DEMO:308db1dba6d57a9a23c647aa462314561b8a85d3071a0454899bab88d7ddd145f4bdb9580acc8e321c8714ef353ff85fd2042c536c276208572f6472ff47fc0f"
   },
-  "statement": "SENTINEL 优先权锚定：merkle_root 对应 MANIFEST.json 所列文件在生成时刻的内容摘要；许可分层见 LICENSING.md。",
+  "statement": "SENTINEL 优先权锚定 v2：merkle_root 对应 MANIFEST.json 所列文件在生成时刻的内容摘要；生产决策数据不入库。",
   "version": 1
 }

@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: e5cc901123c35839
+File-ID: 91d31f6df3a44940
 -->
 
 # SENTINEL（哨兵）
@@ -111,7 +111,9 @@ sentinel-guard/
 │   ├── webhook.py              # 拦截/预算拒绝告警（离线不发包）
 │   ├── prices.json             # 离线定价表
 │   ├── trust.py                # [专有] Ed25519 信任根：签名/验真（私钥不入库）
-│   └── rules.py                # [专有] 生产规则包：签名下发 + 驱动 detector
+│   ├── rules.py                # [专有] 规则包：公开只有演示默认值，真实决策数据运行时注入
+│   ├── license.py              # [专有] 离线可验签的许可证门控（功能位/到期/防篡改）
+│   └── decision.py             # [专有] 可插拔判定后端：Reference(演示) vs Production(license激活)
 ├── cts/                        # CTS 开放协议 SDK（框架无关）
 │   ├── events.py               # 标准事件模型 + GuardEvent 适配 + schema 校验
 │   ├── otel.py                 # OTel span 映射 + OTLP/HTTP JSON 导出
@@ -123,7 +125,7 @@ sentinel-guard/
 ├── tools/watermark.py          # SPDX 水印注入 + merkle 优先权证明
 ├── examples/                   # 5 个框架 adapter 示例（paperclip/crewai/autogen/langgraph/mcp）
 ├── web/                        # index / protocol / waitlist / economy / subscribe 五个页面
-├── tests/                      # 72 个测试
+├── tests/                      # 80 个测试
 ├── PROVENANCE-ANCHOR.json      # merkle root 优先权锚定载荷
 ├── PROVENANCE-ANCHOR.json.ots  # OpenTimestamps 时间戳证据
 ├── LICENSING.md                # 分层许可说明（开源/专有/商标）
@@ -219,8 +221,10 @@ if verdict and verdict.kind == "STOP":
 |---|---|---|
 | 参考实现 / 检测器 / SDK / web | **MIT**（[`LICENSE`](LICENSE)） | 检测器、网关、策略、CTS SDK、演示页、水印工具、测试 |
 | CTS 协议文本 | **CC-BY 4.0** | 署名 "Completion Truthiness Semantics (CTS) v0.1, Fnhiq23" |
-| **信任根 / 生产规则包** | **Proprietary（保留所有权利）** | `guard/trust.py`、`guard/rules.py`（源码可见仅供审计，不构成 MIT 授权）、服务端私钥与规则库 |
+| **信任根 / 决策数据 / 许可门控** | **Proprietary（保留所有权利）** | `guard/trust.py`、`rules.py`、`license.py`、`decision.py`（源码仅供审计，不构成 MIT 授权）、服务端私钥、**运行时注入的生产决策数据（不入库）** |
 
-**为什么这样分**：检测算法可以 clone，但服务端私钥（`SENTINEL_SIGNING_KEY`）与持续更新的生产规则包 clone 不走。专有文件的源码随仓库公开**仅供审计接口契约，不构成使用许可**（密码学算法本身是公开的 Ed25519 标准）。开源版跑演示，生产级的签名凭证与精度规则只由托管端签发——克隆者复刻得了代码，复刻不了模式。详见 [`LICENSING.md`](LICENSING.md) 与 [`docs/ip/FUSION-ARCHITECTURE.md`](docs/ip/FUSION-ARCHITECTURE.md)。
+**为什么这样分**：算法全公开可审计、占标准；但**决策数据（阈值/权重/白名单/模式库）物理外置**——公开文件只有演示默认值，真实值只在服务端运行时从环境变量注入，永不入库。克隆者 clone 后得到 `ReferenceBackend`（完整算法+演示阈值，能跑 demo 但判不准新攻击），拿不到服务端私钥签出的 license/规则包/验真凭证，也拿不到生产判定状态。实测同一轨迹：演示版 STOP@6、生产版 STOP@5。
+
+**诚实边界**：客户端没有绝对安全（root 可改本地分支）；编译混淆是错觉。真正护城河是"决策数据与验真权不出服务端"。详见 [`LICENSING.md`](LICENSING.md) 与 [`docs/ip/FUSION-ARCHITECTURE.md`](docs/ip/FUSION-ARCHITECTURE.md)。
 
 优先权证据：`MANIFEST.json` 的 merkle root 已通过 OpenTimestamps 锚定（`PROVENANCE-ANCHOR.json` + `.ots`）。商标 "SENTINEL"/"CTS" 不随任何许可转让，见 [`docs/ip/TRADEMARK.md`](docs/ip/TRADEMARK.md)、[`TRADEMARK-SEARCH.md`](docs/ip/TRADEMARK-SEARCH.md)。学术引用见 [`CITATION.cff`](CITATION.cff)。

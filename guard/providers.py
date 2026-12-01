@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: fa9c85e2550cb8e1
+# File-ID: 203203a1ba5e6afc
 
 """Provider 抽象基类与内置 Mock 流量。
 
@@ -17,7 +17,7 @@ import time
 import uuid
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Mapping
 
 STATUS = "status"
 WRITE = "write"
@@ -101,6 +101,52 @@ class GuardEvent:
             "pending_streak": self.pending_streak,
             "ts": self.ts,
         }
+
+    @classmethod
+    def from_dict(cls, data: Any) -> "GuardEvent":
+        """从 to_dict 输出还原事件（服务端判定 API 接收原始事件用）。
+
+        与 CTS 的失真事件不同，这里保留原始 args / rationale 文本——
+        生产判定需要这些数据（action_signature、drift），所以判定 API
+        必须走 GuardEvent 而非失真的 CTSEvent。
+        """
+        if not isinstance(data, Mapping):
+            raise TypeError("GuardEvent.from_dict 需要映射类型")
+        tool_raw = data.get("tool") or {}
+        out_raw = data.get("output") or {}
+        usage_raw = data.get("usage") or {}
+        if not isinstance(tool_raw, Mapping):
+            tool_raw = {}
+        if not isinstance(out_raw, Mapping):
+            out_raw = {}
+        if not isinstance(usage_raw, Mapping):
+            usage_raw = {}
+        tool = ToolCall(
+            str(tool_raw.get("kind", "other")),
+            str(tool_raw.get("name", "")),
+            dict(tool_raw.get("args") or {}),
+            str(tool_raw.get("origin", INTERNAL)),
+        )
+        output = Output(
+            str(out_raw.get("text", "")),
+            str(out_raw.get("status", "complete")),
+            dict(out_raw.get("data") or {}),
+        )
+        usage = Usage(
+            int(usage_raw.get("input_tokens", 0)),
+            int(usage_raw.get("output_tokens", 0)),
+        )
+        return cls(
+            step=int(data.get("step", 0)),
+            tool=tool,
+            output=output,
+            usage=usage,
+            world_delta=dict(data.get("world_delta") or {}),
+            rationale=str(data.get("rationale", "")),
+            trace_id=str(data.get("trace_id", "")),
+            pending_streak=int(data.get("pending_streak", 0)),
+            ts=float(data.get("ts", 0.0)) or time.time(),
+        )
 
 
 # --------------------------------------------------------------------------- #

@@ -1,83 +1,109 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: Proprietary
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: c0e8975d3cb6acc7
+# File-ID: c5cf09bd15a922c1
 
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: Proprietary
-# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23 (PROPRIETARY CORE)
+# SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
 # File-ID: PENDING-WATERMARK
-"""SENTINEL 生产规则包（专有核心）：开源算法缺的"那条腿"。
+"""SENTINEL 生产规则包（专有核心）：决策数据不入库，服务端运行时注入。
 
-开源仓库里的 guard/detector.py 是通用算法骨架 + 演示阈值，任何人可 clone。
-但真正决定"拦不拦得准"的是持续更新的**生产规则包**：
+深度融合的第一性原理：算法可公开，决策数据不可公开。
 
-  - 信号权重与阈值基线（针对真实攻击样本调优）
-  - 状态工具白名单 / 黑名单模式库
-  - 规则版本号（v2026.12 ...），由服务端发布、Ed25519 签名
+上一版把生产阈值/权重/白名单硬编码在公开文件里，克隆者 clone 后能
+复刻出几乎相同的判定——这是错的。本版改为：
 
-克隆者复制算法后，只能得到静态演示阈值；命中新攻击模式时会漏判，
-且无法拿到官方签名的规则更新——这是复刻不了模式的根本原因。
+  - 公开文件里只有 DEFAULTS（=演示值，与 detector 默认一致），不含真实决策数据；
+  - 真实生产规则包只在服务端运行时从环境变量 SENTINEL_RULEPACK_JSON
+    或 SENTINEL_RULEPACK_FILE 读取，**永不写入仓库/清单/公开产物**；
+  - 规则包经 Ed25519 签名下发，客户端可验真但无法伪造；
+  - fork 拿到本文件也只能得到演示阈值，判不准、且拿不到签名更新。
 
-规则包通过 :func:`issue_rulepack` 由服务端签发，:func:`verify_rulepack` 用公钥校验。
+环境变量：
+  SENTINEL_RULEPACK_JSON  生产规则包 JSON 字符串（优先）
+  SENTINEL_RULEPACK_FILE  指向规则包 JSON 文件的路径
+两者都缺省时返回 DEMO_DEFAULTS 并标记 mode=demo（签名带 DEMO: 前缀，验真端拒绝）。
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+import json
+import os
+from pathlib import Path
+from typing import Any, Dict, Optional
 
 from .trust import TrustRoot
 
+RULEPACK_ENV = "SENTINEL_RULEPACK_JSON"
+RULEPACK_FILE_ENV = "SENTINEL_RULEPACK_FILE"
 
-# 生产规则基线：这些值刻意与开源演示默认值不同。
-# 开源 detector 默认 stop=0.65 / warn=0.45 / pending_limit=3；
-# 生产规则包用更严格、经样本调优的值。
-PRODUCTION_RULEPACK: Dict[str, Any] = {
+# 公开演示默认值：与 guard.detector 默认一致（stop=0.65 / warn=0.45 / pending_limit=3）。
+# 注意：这里**刻意不含**任何生产决策数据。真实值只在服务端运行时注入。
+DEMO_DEFAULTS: Dict[str, Any] = {
     "schema_version": "sentinel.rules/1",
-    "version": "v2026.12",
-    "stop_threshold": 0.58,
-    "warn_threshold": 0.42,
-    "pending_limit": 2,
-    "signal_weights": {
-        "P_pending": 0.24,
-        "D_duplicate_output": 0.16,
-        "R_action_repeat": 0.16,
-        "St_stagnation": 0.22,
-        "L_cycle_depth": 0.10,
-        "Dr_drift": 0.08,
-        "done": 0.04,
-    },
-    "status_tool_whitelist": ["get_order_status", "query_payment", "check_job_status"],
-    "patterns": [
-        {"id": "loop.pending_poll", "min_streak": 2, "severity": "high"},
-        {"id": "loop.duplicate_write", "simhash_hamming_max": 3, "severity": "high"},
-        {"id": "drift.goal_abandon", "jaccard_min": 0.7, "severity": "medium"},
-    ],
+    "version": "demo-default",
+    "stop_threshold": 0.65,
+    "warn_threshold": 0.45,
+    "pending_limit": 3,
+    "signal_weights": {},  # 空=使用 detector 内置默认权重
+    "status_tool_whitelist": [],
+    "patterns": [],
 }
+
+
+def _load_runtime_rulepack() -> Optional[Dict[str, Any]]:
+    """从服务端环境变量/文件读取真实规则包；失败返回 None（降级 demo）。"""
+    raw = os.environ.get(RULEPACK_ENV)
+    if not raw:
+        path = os.environ.get(RULEPACK_FILE_ENV)
+        if not path:
+            return None
+        try:
+            raw = Path(path).read_text(encoding="utf-8")
+        except OSError:
+            return None
+    try:
+        data = json.loads(raw)
+        return data if isinstance(data, dict) else None
+    except (ValueError, TypeError):
+        return None
+
+
+def effective_rulepack() -> Dict[str, Any]:
+    """当前生效规则包：服务端有注入则用它，否则用公开 demo 默认值。"""
+    return _load_runtime_rulepack() or dict(DEMO_DEFAULTS)
+
+
+def is_production_rules() -> bool:
+    """是否加载了真实生产规则包（决策数据只在服务端存在时为 True）。"""
+    return _load_runtime_rulepack() is not None
 
 
 def issue_rulepack(
     trust: TrustRoot,
     overrides: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """服务端签发规则包：内容 + Ed25519 签名 + 公钥。"""
-    pack = dict(PRODUCTION_RULEPACK)
+    """服务端签发规则包：内容 + Ed25519 签名 + 公钥。
+
+    在服务端调用时读取环境变量里的真实规则；缺环境变量时签发的只是 demo 默认值，
+    且 mode=demo（签名带 DEMO: 前缀），公开验真端会拒绝——安全地失败。
+    """
+    pack = effective_rulepack()
+    pack = dict(pack)
     if overrides:
         pack.update(overrides)
-    envelope = {
-        "kind": "sentinel.rulepack",
-        "v": 1,
-        "pack": pack,
-    }
+    envelope = {"kind": "sentinel.rulepack", "v": 1, "pack": pack}
+    prod_rules = is_production_rules()
     return {
         "pack": pack,
         "public_key": trust.public_key_hex,
         "signature": trust.sign_json(envelope),
-        "mode": "production" if trust.is_production else "demo",
+        "mode": "production" if (trust.is_production and prod_rules) else "demo",
     }
 
 
 def verify_rulepack(envelope: Dict[str, Any], trusted_public_key: Optional[str] = None) -> bool:
-    """客户端校验规则包签名；签名不符或公钥不匹配均拒绝。"""
+    """客户端校验规则包签名；签名不符、公钥不匹配或 demo 签名均拒绝。"""
     try:
         sig = envelope["signature"]
         if sig.startswith("DEMO:"):
@@ -113,3 +139,14 @@ def to_policy_kwargs(pack: Dict[str, Any]) -> Dict[str, Any]:
         "allowed_status_tools": tuple(pack.get("status_tool_whitelist", [])),
         "max_steps": pack.get("max_steps", 100),
     }
+
+
+def to_detector_kwargs(pack: Dict[str, Any]) -> Dict[str, Any]:
+    """把规则包转成 CompletionDetector 可用的构造参数（含信号权重）。"""
+    kw = to_policy_kwargs(pack)
+    weights = pack.get("signal_weights") or {}
+    if weights:
+        kw["signal_weights"] = weights
+    return {k: v for k, v in kw.items() if k in {
+        "stop_threshold", "warn_threshold", "pending_limit", "signal_weights"
+    }}

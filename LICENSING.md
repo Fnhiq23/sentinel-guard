@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 SPDX-License-Identifier: MIT
 SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-File-ID: 8c07f06d41556030
+File-ID: 338f379af23860f7
 -->
 
 <!--
@@ -32,7 +32,7 @@ SENTINEL 采用"**开源门面 + 专有核心**"的双层结构。目标不是�
 |---|---|---|---|
 | **开源核心** | MIT（见 `LICENSE`） | `guard/detector.py`、`guard/gateway.py`、`guard/policy.py`、`guard/providers.py`、`guard/audit.py`、`cts/*`、`examples/*`、`app.py`、`web/*`、`tools/*`、`tests/*` | 自由使用、修改、再分发、商用；保留版权声明 |
 | **CTS 协议规范** | CC-BY 4.0 | `docs/infrastructure/CTS-SPEC.md` | 允许实现，须署名 "Completion Truthiness Semantics (CTS) v0.1, Fnhiq23" |
-| **专有核心** | Proprietary（保留所有权利） | `guard/trust.py`、`guard/rules.py`（含其源码）、服务端私钥、生产规则包内容、验真服务实现 | 源码随仓库公开**仅供审计与接口参考**，**不构成 MIT 授权**；任何复用、再分发或商业化需单独书面许可。真正不可复制的是服务端私钥与持续更新的规则数据 |
+| **专有核心** | Proprietary（保留所有权利） | `guard/trust.py`、`guard/rules.py`、`guard/license.py`、`guard/decision.py`（含其源码）、服务端私钥、**运行时注入的生产决策数据**、验真服务实现 | 源码随仓库公开**仅供审计与接口参考**，**不构成 MIT 授权**；任何复用、再分发或商业化需单独书面许可。真正不可复制的是服务端私钥、外置决策数据（不入库）与持续签名更新 |
 | **文档** | MIT 或 CC-BY 4.0（按载体头部标注） | `README.md`、`docs/**`、`立项书.md` 等 | 按各自头部 |
 
 每个文件的 `SPDX-License-Identifier` 头是权威标识。`LICENSE` 全文仅覆盖标为 MIT 的文件；标为 Proprietary 的文件不适用 MIT。
@@ -49,13 +49,16 @@ SENTINEL 采用"**开源门面 + 专有核心**"的双层结构。目标不是�
 
 | 能复制 | 复制不了 |
 |---|---|
-| 检测算法（simhash / 加权评分 / 阈值逻辑） | 服务端 Ed25519 私钥（环境变量持有，不入库） |
-| 水印工具与 merkle 算法 | 能通过该私钥验真的签名凭证 |
-| 演示页面与 CTS 协议规范 | 持续更新的生产规则包（版本 v2026.12+，服务端下发） |
+| 检测算法（simhash / jaccard / 加权评分） | 服务端 Ed25519 私钥（环境变量持有，不入库） |
+| 水印工具与 merkle 算法 | 能通过私钥验真的 license / 规则包 / verdict 凭证 |
+| 演示页面与 CTS 协议规范 | **生产决策数据**（阈值/权重/白名单/模式库，运行时从环境变量注入，不入库） |
+| ReferenceBackend（演示阈值，能跑 demo） | ProductionBackend（需 license + 签名规则包激活） |
 | 全部已开源文件 | OpenTimestamps 锚定的优先权时间证据 |
-| — | 商标权、责任主体、托管审计链 |
+| — | 商标权、责任主体、托管审计链、服务端判定状态 |
 
-**结论**：开源仓库是一个"没有腿的壳"——算法能跑演示，但要做生产级、可验真、可持续更新的服务，必须回到持有私钥与规则库的托管端。这就是"融合开源与闭源、让克隆者复刻不了模式"的技术实现。
+**关键修正（v2）**：早期版本把生产规则硬编码在公开 `rules.py`，克隆者可复刻出相同判定——已物理修正。现在公开文件只有演示默认值，真实决策数据只在服务端运行时加载。开源仓库是一个"能跑但判不准的壳"：算法完整、演示可用，但要做生产级判定、可验真凭证、持续更新的服务，必须回到持有私钥与决策数据的托管端。
+
+**诚实边界**：客户端没有绝对安全——有 root 权限者可改本地判断分支。License 门控与可插拔后端是"威慑 + 体验分层"，不是密码学铁墙。真正护城河是"决策数据与验真权不出服务端"。
 
 ## 5. 商业授权
 

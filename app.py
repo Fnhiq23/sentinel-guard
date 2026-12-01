@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Fnhiq23 <80306495@qq.com>
 # SPDX-License-Identifier: MIT
 # SENTINEL provenance marker: SENTINEL-CREATIVE-2026-FNHIQ23
-# File-ID: 03d07e961c151e5c
+# File-ID: 341788534f189212
 
 """SENTINEL FastAPI 服务：完成判定 + 资源放大防护网关的演示控制台。"""
 from __future__ import annotations
@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
 
 from guard.audit import AuditChain
@@ -455,4 +455,95 @@ def ip_seal() -> Dict[str, Any]:
         "seal": seal,
         "verify_url": "/api/trust/verify",
         "note": "签名凭证证明该 root 由信任根签发；配合外部时间戳锚定构成优先权证据链。",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 深度融合：能力分层 / License 门控 / 服务端判定（专有护城河）
+# --------------------------------------------------------------------------- #
+@app.get("/api/capabilities")
+def capabilities() -> Dict[str, Any]:
+    """公开的能力分层矩阵：开源参考版 vs 托管生产版。
+
+    这是"导购闭环"——让使用者清楚看到免费层能做什么、升级点在哪，
+    边界公开写死（避免 open-core 的"诱饵"指责）。
+    """
+    from guard.rules import is_production_rules
+    from guard.license import FEATURES
+
+    return {
+        "open_source": {
+            "algorithm": "complete (simhash/jaccard/8-signal weighted scoring)",
+            "decision_data": "demo baseline only (stop=0.65, pending_limit=3)",
+            "backend": "ReferenceBackend (pure Python, offline)",
+            "cts": "CTS v0.1 collection + local provisional verdict",
+            "watermark": "SPDX + merkle (tools/watermark.py)",
+            "license_url": "LICENSE (MIT)",
+        },
+        "hosted": {
+            "decision_data": "production ruleset, continuously updated, Ed25519-signed",
+            "backend": "ProductionBackend (license-gated, signed rulepack injected)",
+            "trust": "Ed25519 signing key server-side only; public verification",
+            "cts": "CTS v0.2 verified verdicts via /api/cts/decide",
+            "audit": "hosted audit chain + compliance attestation",
+            "features": list(FEATURES),
+        },
+        "server_state": {
+            "production_rules_loaded": is_production_rules(),
+            "trust_mode": "production" if _server_trust().is_production else "demo",
+        },
+        "upgrade": "/subscribe",
+        "note": "决策数据（阈值/权重/白名单/模式库）只在服务端运行时持有，不随开源仓库分发；fork 只能得到演示基线。",
+    }
+
+
+@app.get("/api/license/verify")
+def license_verify(token: str = "") -> Dict[str, Any]:
+    """公开许可证验真：给定 token 判断是否官方签发、功能位与有效期。"""
+    from guard.license import verify_license, features_of
+
+    if not token:
+        return {"valid": False, "reason": "缺少 token"}
+    ok, payload, reason = verify_license(token, require_production=True)
+    return {
+        "valid": ok,
+        "reason": reason,
+        "features": sorted(features_of(payload)) if ok else [],
+        "tier": payload.get("tier") if ok else None,
+        "expires_at": payload.get("exp") if ok else None,
+    }
+
+
+@app.post("/api/cts/decide", include_in_schema=False)
+async def cts_decide(events: list = Body(default_factory=list)) -> Dict[str, Any]:
+    """CTS v0.2 服务端判定：接收采集事件序列，服务端持有判定状态与生产规则。
+
+    这是"无状态客户端 + 有状态服务端"的核心：fork 的客户端能采集，
+    但判定状态机（history/streak/signatures）与生产决策数据留在这里。
+    返回带 Ed25519 签名的 verdict_ref，客户端可验真但无法伪造。
+    """
+    from guard.decision import load_backend
+    from guard.providers import GuardEvent
+
+    try:
+        parsed = [GuardEvent.from_dict(e) for e in events]
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=400, detail=f"事件解析失败: {exc}")
+
+    backend = load_backend("", license_token="")
+    verdicts = [backend.observe(e).to_dict() for e in parsed]
+    final = verdicts[-1] if verdicts else {"kind": "CONTINUE", "score": 0.0}
+
+    tr = _server_trust()
+    signed = {"kind": "sentinel.verdict", "v": 1, "verdict": final, "steps": len(parsed)}
+    return {
+        "verdict": final,
+        "backend_mode": backend.mode,
+        "verdict_ref": {
+            "payload": signed,
+            "signature": tr.sign_json(signed),
+            "public_key": tr.public_key_hex,
+            "mode": "production" if tr.is_production else "demo",
+        },
+        "note": "正式可验真凭证（非 demo 签名）仅在托管生产环境签发。",
     }
